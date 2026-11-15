@@ -31,8 +31,9 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Inter', 'sans-serif'],
-        sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Inter', 'sans-serif'],
+        sans: ['var(--font-system)'],
+        serif: ['var(--font-system)'],
+        mono: ['var(--font-system)'],
       },
       boxShadow: {
         'gold-glow': '0 0 25px -5px rgba(181, 148, 73, 0.3)',

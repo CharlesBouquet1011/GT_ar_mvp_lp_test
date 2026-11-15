@@ -187,7 +187,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
               y="411"
               textAnchor="middle"
               fill="#B59449"
-              fontFamily="serif"
+              fontFamily="inherit"
               fontSize="16"
               fontWeight="bold"
               letterSpacing="2"
@@ -341,7 +341,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
               
               {/* Distance Tag */}
               <rect x="425" y="575" width="150" height="26" rx="6" fill="#040D1A" stroke="#38BDF8" strokeWidth="1" />
-              <text x="500" y="592" textAnchor="middle" fill="#38BDF8" fontFamily="monospace" fontSize="11" fontWeight="bold">
+              <text x="500" y="592" textAnchor="middle" fill="#38BDF8" fontFamily="inherit" fontSize="11" fontWeight="bold">
                 d = 2.0 cm [±1mm]
               </text>
             </g>
@@ -354,7 +354,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
               <circle cx="652" cy="490" r="3" fill="#B59449" />
               
               <rect x="670" y="500" width="140" height="22" rx="4" fill="#07172C" stroke="#B59449" strokeWidth="0.8" />
-              <text x="740" y="515" textAnchor="middle" fill="#E5D19C" fontFamily="monospace" fontSize="10">
+              <text x="740" y="515" textAnchor="middle" fill="#E5D19C" fontFamily="inherit" fontSize="10">
                 {t('Axe de base : 2.0 cm')}
               </text>
             </g>
@@ -378,7 +378,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
               <circle cx="680" cy="205" r="18" fill="none" stroke="#38BDF8" strokeWidth="1" strokeDasharray="3 3" />
 
               <rect x="600" y="145" width="125" height="22" rx="4" fill="#07172C" stroke="#38BDF8" strokeWidth="0.8" />
-              <text x="662.5" y="160" textAnchor="middle" fill="#38BDF8" fontFamily="monospace" fontSize="10">
+              <text x="662.5" y="160" textAnchor="middle" fill="#38BDF8" fontFamily="inherit" fontSize="10">
                 {t('Axe Verrerie : 45°')}
               </text>
             </g>
@@ -389,13 +389,13 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
 
             {/* Distance from Plate to Main Knife */}
             <line x1="615" y1="405" x2="648" y2="405" stroke="#38BDF8" strokeWidth="1" />
-            <text x="631" y="398" textAnchor="middle" fill="#38BDF8" fontFamily="monospace" fontSize="9">
+            <text x="631" y="398" textAnchor="middle" fill="#38BDF8" fontFamily="inherit" fontSize="9">
               1.5 cm
             </text>
 
             {/* Distance from Plate to Main Fork */}
             <line x1="352" y1="405" x2="385" y2="405" stroke="#38BDF8" strokeWidth="1" />
-            <text x="368" y="398" textAnchor="middle" fill="#38BDF8" fontFamily="monospace" fontSize="9">
+            <text x="368" y="398" textAnchor="middle" fill="#38BDF8" fontFamily="inherit" fontSize="9">
               1.5 cm
             </text>
 
@@ -418,13 +418,13 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
                 <circle cx="22" cy="26" r="10" fill="#EF4444" />
                 <text x="22" y="30" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="bold">!</text>
                 
-                <text x="40" y="24" fill="#EF4444" fontFamily="monospace" fontSize="11" fontWeight="bold">
+                <text x="40" y="24" fill="#EF4444" fontFamily="inherit" fontSize="11" fontWeight="bold">
                   {t('ERREUR D’ALIGNEMENT : -1.5 cm')}
                 </text>
-                <text x="40" y="40" fill="#FCA5A5" fontSize="10" fontFamily="sans-serif">
+                <text x="40" y="40" fill="#FCA5A5" fontSize="10" fontFamily="inherit">
                   {t('Écart axe diagonal non conforme')}
                 </text>
-                <text x="40" y="56" fill="#94A3B8" fontSize="9" fontFamily="monospace">
+                <text x="40" y="56" fill="#94A3B8" fontSize="9" fontFamily="inherit">
                   {t('Correction haptique assistée...')}
                 </text>
 
@@ -441,13 +441,13 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
                 <circle cx="22" cy="24" r="10" fill="#10B981" />
                 <text x="22" y="28" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="bold">✓</text>
 
-                <text x="40" y="24" fill="#10B981" fontFamily="monospace" fontSize="12" fontWeight="bold">
+                <text x="40" y="24" fill="#10B981" fontFamily="inherit" fontSize="12" fontWeight="bold">
                   {t('ALIGNEMENT VALIDÉ')}
                 </text>
-                <text x="40" y="40" fill="#A7F3D0" fontSize="10" fontFamily="sans-serif">
+                <text x="40" y="40" fill="#A7F3D0" fontSize="10" fontFamily="inherit">
                   {t('Tolérance Palace respectée (±0.0 mm)')}
                 </text>
-                <text x="40" y="54" fill="#D1FAE5" fontSize="9" fontFamily="monospace">
+                <text x="40" y="54" fill="#D1FAE5" fontSize="9" fontFamily="inherit">
                   {t('Geste enregistré en mémoire')}
                 </text>
               </g>

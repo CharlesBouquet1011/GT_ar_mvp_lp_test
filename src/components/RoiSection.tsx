@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, ShieldAlert, Sparkles, Award, GraduationCap } from 'lucide-react';
+import { Clock, ShieldAlert, Sparkles, Award, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { analytics } from '../utils/analytics';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -7,35 +7,31 @@ import { useLanguage } from '../contexts/LanguageContext';
 const STATS = [
   {
     icon: Clock,
-    metric: '-42%',
-    label: "Temps d'occupation des salles",
-    secondaryMetric: "Jusqu'à 4×",
-    secondaryLabel: 'Plus rapide en prise en main',
-    description: "Standard mesuré sur les formations immersives : l'étudiant arrive en salle de TP en maîtrisant déjà le protocole.",
+    metric: "Jusqu'à 4×",
+    label: 'Plus rapide en prise en main',
+    description: 'Inspiré des standards de la formation immersive (PwC) : les étudiants arrivent en salle de travaux pratiques en maîtrisant déjà le protocole de dressage.',
+    highlight: 'Préparation avant le passage en salle',
   },
   {
     icon: ShieldAlert,
-    metric: '0 Casse',
-    label: 'Économie jusqu’à 18 000 €',
-    secondaryMetric: '0 Matériel',
-    secondaryLabel: 'Immobilisé pour s’entraîner',
-    description: 'Répétition illimitée sans mobiliser le restaurant d’application ni risquer la verrerie fine.',
+    metric: '0 Matériel',
+    label: "Immobilisé pour s'entraîner",
+    description: "Répétez les gestes sans mobiliser le restaurant d'application ni exposer la verrerie fine et la vaisselle de prestige durant l'apprentissage initial.",
+    highlight: 'Aucune contrainte logistique',
   },
   {
     icon: Sparkles,
-    metric: 'x3.4',
-    label: 'Volume de répétitions',
-    secondaryMetric: 'Illimité',
-    secondaryLabel: 'Répétitions en autonomie',
-    description: 'Correction millimétrique en temps réel à domicile ou en salle d’étude, sans attendre la disponibilité d’un enseignant.',
+    metric: 'Illimité',
+    label: 'Répétitions en autonomie',
+    description: "Entraînement guidé avec correction géométrique en temps réel, à domicile ou en salle d'étude, sans attendre la disponibilité d'un enseignant.",
+    highlight: 'Ancrage gestuel accéléré',
   },
   {
     icon: Award,
-    metric: '+88%',
-    label: 'Conformité aux grilles d’État',
-    secondaryMetric: '100 %',
-    secondaryLabel: 'Aligné sur les référentiels',
-    description: 'Protocoles calibrés sur les grilles d’évaluation des concours et examens hôteliers.',
+    metric: '100 %',
+    label: 'Aligné sur les référentiels',
+    description: "Les règles d'espacement, d'alignement et de disposition suivent directement les grilles d'évaluation des examens hôteliers et concours de service.",
+    highlight: 'Conforme aux exigences du métier',
   },
 ];
 
@@ -72,21 +68,19 @@ export const RoiSection: React.FC = () => {
                   <div className="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center mb-4 text-gold-400">
                     <IconComp className="w-6 h-6" />
                   </div>
-                  <div className="text-3xl sm:text-4xl font-serif font-black text-gold-400 mb-2">
+                  <div className="mb-2 whitespace-nowrap text-3xl font-serif font-black text-gold-400 sm:text-4xl">
                     {t(stat.metric)}
                   </div>
                   <h3 className="text-base font-semibold text-white mb-2">
                     {t(stat.label)}
                   </h3>
-                  <p className="text-sm font-semibold text-gold-300">
-                    {t(stat.secondaryMetric)}
-                  </p>
-                  <p className="text-xs font-medium text-white mb-2">
-                    {t(stat.secondaryLabel)}
-                  </p>
                   <p className="text-xs text-slate-300 leading-relaxed mb-4">
                     {t(stat.description)}
                   </p>
+                </div>
+                <div className="mt-auto flex items-center gap-1.5 border-t border-slate-800 pt-3 text-[11px] font-mono text-emerald-400">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                  <span>{t(stat.highlight)}</span>
                 </div>
               </div>
             );
