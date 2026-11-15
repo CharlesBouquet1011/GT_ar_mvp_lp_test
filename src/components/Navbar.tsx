@@ -32,7 +32,7 @@ export const Navbar: React.FC = () => {
                   XR Suite
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 font-medium tracking-tight">
+              <p className="text-[10px] sm:text-[11px] text-slate-400 font-medium tracking-tight truncate max-w-[170px] sm:max-w-none">
                 Mixed Reality for Hospitality Excellence
               </p>
             </div>
@@ -44,7 +44,7 @@ export const Navbar: React.FC = () => {
               href="/#method"
               className="text-slate-300 hover:text-gold-300 transition-colors flex items-center gap-1.5"
             >
-              <span>Cycle 4 É tapes</span>
+              <span>Cycle 4 Étapes</span>
               <span className="w-1.5 h-1.5 rounded-full bg-gold-500/60"></span>
             </a>
             <a

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -8,14 +8,19 @@ import { ComingSoonPage } from './pages/ComingSoonPage';
 import { StatsPage } from './pages/StatsPage';
 import { analytics } from './utils/analytics';
 
-// Automatically scroll to top AND fire pageview on route change
+// Automatically scroll to top AND fire pageview on route change (with StrictMode deduplication)
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const fullPath = location.pathname + location.search;
+  const lastTrackedRef = useRef<string | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    analytics.trackPageView(pathname);
-  }, [pathname]);
+    if (lastTrackedRef.current !== fullPath) {
+      lastTrackedRef.current = fullPath;
+      analytics.trackPageView(fullPath);
+    }
+  }, [fullPath]);
 
   return null;
 }

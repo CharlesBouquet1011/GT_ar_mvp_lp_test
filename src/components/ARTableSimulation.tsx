@@ -17,7 +17,7 @@ interface ARTableSimulationProps {
   progress: number; // 0 to 1
 }
 
-export const ARTableSimulation: React.FC<ARTableSimulationProps> = ({ progress }) => {
+export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({ progress }) => {
   // Clamp progress between 0 and 1
   const p = Math.min(Math.max(progress, 0), 1);
 
@@ -466,11 +466,11 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = ({ progress }
       {/* HTML / TAILWIND HUD WIDGETS OVERLAY */}
       {/* ========================================================= */}
 
-      {/* Top Left Headset Telemetry Pill */}
-      <div className="absolute top-4 left-4 right-4 sm:right-auto z-20 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-midnight-950/90 border border-gold-500/30 text-[10px] sm:text-xs font-mono text-slate-300 backdrop-blur-md shadow-lg overflow-hidden">
+      {/* Top Left Headset Telemetry Pill (Safely positioned below header on mobile) */}
+      <div className="absolute top-16 sm:top-5 left-4 right-auto z-20 flex items-center gap-2.5 px-3.5 py-1.5 sm:py-2 rounded-xl bg-midnight-950/90 border border-gold-500/30 text-[10px] sm:text-xs font-mono text-slate-300 backdrop-blur-md shadow-lg overflow-hidden">
         <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
         <span className="font-bold text-gold-400 shrink-0">XR :</span>
-        <span className="text-white truncate">
+        <span className="text-white truncate max-w-[200px] sm:max-w-none">
           {phaseIndex === 0 && '01. PREPARE — Repères 6DoF'}
           {phaseIndex === 1 && '02. REHEARSE — Correction'}
           {phaseIndex === 2 && '03. PERFORM — Réel'}
@@ -478,9 +478,9 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = ({ progress }
         </span>
       </div>
 
-      {/* PHASE 3 (PERFORM) : SERVICE TIMER CARD */}
+      {/* PHASE 3 (PERFORM) : SERVICE TIMER CARD (Non-overlapping on mobile) */}
       {p >= 0.5 && p < 0.75 && (
-        <div className="absolute top-1/2 -translate-y-1/2 right-4 sm:right-6 z-20 w-[min(280px,calc(100vw-2rem))] p-4 sm:p-5 rounded-2xl bg-midnight-950/95 border-2 border-emerald-500/50 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-right duration-300">
+        <div className="absolute bottom-16 lg:top-1/2 lg:-translate-y-1/2 lg:bottom-auto right-4 sm:right-6 z-20 w-[min(280px,calc(100vw-2rem))] p-4 sm:p-5 rounded-2xl bg-midnight-950/95 border-2 border-emerald-500/50 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-right duration-300">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-emerald-400" />
@@ -519,13 +519,13 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = ({ progress }
         </div>
       )}
 
-      {/* PHASE 4 (REVIEW) : INSTRUCTOR SCORECARD */}
+      {/* PHASE 4 (REVIEW) : INSTRUCTOR SCORECARD (Scrollable on small mobile heights) */}
       {p >= 0.75 && (
         <div 
           className="absolute inset-0 flex items-center justify-center p-4 z-30 transition-all duration-500"
           style={{ opacity: Math.min((p - 0.75) * 4, 1) }}
         >
-          <div className="w-full max-w-lg p-6 sm:p-8 rounded-3xl bg-midnight-950/95 border-2 border-gold-500/80 shadow-[0_0_50px_rgba(181,148,73,0.35)] backdrop-blur-2xl">
+          <div className="w-full max-w-lg p-5 sm:p-8 rounded-3xl bg-midnight-950/95 border-2 border-gold-500/80 shadow-[0_0_50px_rgba(181,148,73,0.35)] backdrop-blur-2xl max-h-[82vh] overflow-y-auto">
             
             {/* Header */}
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-gold-500/30">
@@ -633,4 +633,4 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = ({ progress }
 
     </div>
   );
-};
+});

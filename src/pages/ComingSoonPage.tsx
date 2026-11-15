@@ -24,6 +24,15 @@ export const ComingSoonPage: React.FC = () => {
     planParam === 'individual' ? 'individual' : 'school'
   );
 
+  // Sync plan state when URL parameter changes (e.g. direct nav or back/forward)
+  React.useEffect(() => {
+    if (planParam === 'individual' || planParam === 'school') {
+      setSelectedPlan(planParam);
+    } else {
+      setSelectedPlan('school');
+    }
+  }, [planParam]);
+
   // Form inputs
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
@@ -126,11 +135,11 @@ export const ComingSoonPage: React.FC = () => {
             </div>
 
             {/* Plan switcher */}
-            <div className="flex items-center gap-2 bg-midnight-950 p-1 rounded-xl border border-slate-800 shrink-0 text-xs font-medium">
+            <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1.5 bg-midnight-950 p-1.5 rounded-xl border border-slate-800 shrink-0 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => handlePlanChange('school')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${
+                className={`px-3 py-2 sm:py-1.5 rounded-lg transition-all text-center justify-center flex items-center ${
                   selectedPlan === 'school'
                     ? 'bg-gold-500 text-midnight-950 font-bold'
                     : 'text-slate-400 hover:text-white'
@@ -141,7 +150,7 @@ export const ComingSoonPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handlePlanChange('individual')}
-                className={`px-3 py-1.5 rounded-lg transition-all ${
+                className={`px-3 py-2 sm:py-1.5 rounded-lg transition-all text-center justify-center flex items-center ${
                   selectedPlan === 'individual'
                     ? 'bg-gold-500 text-midnight-950 font-bold'
                     : 'text-slate-400 hover:text-white'

@@ -13,7 +13,7 @@
       "destination": "https://eu.i.posthog.com/:path*"
     },
     {
-      "source": "/((?!ingest/).*)",
+      "source": "/((?!ingest(?:/|$)).*)",
       "destination": "/index.html"
     }
   ]

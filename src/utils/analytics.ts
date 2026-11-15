@@ -16,28 +16,38 @@ function getSessionId(): string {
 }
 
 // Initialize PostHog — guarded against StrictMode / HMR double-execution
-const posthogKey = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
+const rawPosthogKey = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
+const posthogKey =
+  rawPosthogKey &&
+  typeof rawPosthogKey === 'string' &&
+  rawPosthogKey.trim() !== '' &&
+  rawPosthogKey.trim() !== 'phc_votre_cle_ici'
+    ? rawPosthogKey.trim()
+    : undefined;
 
 let posthogReady = false;
-if (typeof window !== 'undefined' && posthogKey) {
-  // Guard: posthog-js sets __loaded on its instance after init
-  if (!(posthog as any).__loaded) {
-    try {
-      posthog.init(posthogKey, {
-        api_host: '/ingest',
-        ui_host: 'https://eu.posthog.com',
-        person_profiles: 'always',
-        autocapture: false,
-        capture_pageview: false,
-      });
+
+if (typeof window !== 'undefined') {
+  const win = window as any;
+  if (posthogKey) {
+    if (!win.__VIRTUOHOST_POSTHOG_INITIALIZED__ && !(posthog as any).__loaded) {
+      try {
+        posthog.init(posthogKey, {
+          api_host: '/ingest',
+          ui_host: 'https://eu.posthog.com',
+          person_profiles: 'always',
+          autocapture: false,
+          capture_pageview: false,
+        });
+        win.__VIRTUOHOST_POSTHOG_INITIALIZED__ = true;
+        posthogReady = true;
+        console.info('[Analytics] PostHog initialized via reverse proxy (/ingest)');
+      } catch (err) {
+        console.warn('[Analytics] Failed to initialize PostHog:', err);
+      }
+    } else {
       posthogReady = true;
-      console.info('[Analytics] PostHog initialized via reverse proxy (/ingest)');
-    } catch (err) {
-      console.warn('[Analytics] Failed to initialize PostHog:', err);
     }
-  } else {
-    // Already initialized (HMR / re-import)
-    posthogReady = true;
   }
 }
 
@@ -96,13 +106,13 @@ class AnalyticsService {
   }
 
   public trackPageView(path?: string, extra: Record<string, any> = {}) {
-    const resolvedPath = path || (typeof window !== 'undefined' ? window.location.pathname : '/');
+    const resolvedPath = path || (typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/');
 
     // Fire the standard PostHog $pageview so it appears natively in dashboards
     if (posthogReady) {
       try {
         posthog.capture('$pageview', {
-          $current_url: typeof window !== 'undefined' ? window.location.href : resolvedPath,
+          $current_url: typeof window !== 'undefined' ? window.location.origin + resolvedPath : resolvedPath,
         });
       } catch (_) { /* swallow */ }
     }

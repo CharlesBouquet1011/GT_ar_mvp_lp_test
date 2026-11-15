@@ -5,7 +5,7 @@ import fs from 'fs';
 
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const EDGE_PATH = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const BROWSER_PATH = fs.existsSync(CHROME_PATH) ? CHROME_PATH : EDGE_PATH;
+const BROWSER_PATH = fs.existsSync(EDGE_PATH) ? EDGE_PATH : CHROME_PATH;
 
 const PORT = 5174;
 const BASE_URL = `http://localhost:${PORT}`;
@@ -36,6 +36,8 @@ async function runE2ETest() {
         '--disable-setuid-sandbox',
         '--disable-gpu',
         '--disable-dev-shm-usage',
+        '--no-first-run',
+        '--no-default-browser-check',
         '--window-size=1280,900',
       ],
     });
@@ -188,6 +190,55 @@ async function runE2ETest() {
       }
     }
     console.log('✅ Tous les événements clés sont validés dans le tracking.');
+
+    // -------------------------------------------------------------
+    // ÉTAPE 7 : Test navigation directe vers /coming-soon (sans ?plan=)
+    // -------------------------------------------------------------
+    console.log('\n--- 7. TEST NAVIGATION DIRECTE /coming-soon SANS PARAMÈTRE ---');
+    await page.goto(`${BASE_URL}/coming-soon`, { waitUntil: 'networkidle0' });
+    const directPlanTitle = await page.$eval('h3', (el) => el.innerText);
+    console.log(`Plan par défaut détecté: "${directPlanTitle}"`);
+    if (!directPlanTitle.includes('School') && !directPlanTitle.includes('Hospitality')) {
+      throw new Error(`Plan par défaut inattendu: ${directPlanTitle}`);
+    }
+    console.log('✅ Route /coming-soon sans paramètre gérée proprement (repli sans crash).');
+
+    // -------------------------------------------------------------
+    // ÉTAPE 8 : Test Mobile Responsive (375px) — Vérification overflow-x
+    // -------------------------------------------------------------
+    console.log('\n--- 8. TEST RESPONSIVE MOBILE (375px) ---');
+    await page.setViewport({ width: 375, height: 667, isMobile: true });
+    
+    // Tester HomePage sur mobile
+    await page.goto(BASE_URL, { waitUntil: 'networkidle0' });
+    const mobileOverflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    console.log(`Débordement horizontal (HomePage mobile 375px): ${mobileOverflow}`);
+    if (mobileOverflow) {
+      throw new Error("Débordement horizontal détecté sur HomePage (375px) !");
+    }
+
+    // Tester ComingSoonPage sur mobile
+    await page.goto(`${BASE_URL}/coming-soon`, { waitUntil: 'networkidle0' });
+    const csMobileOverflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    console.log(`Débordement horizontal (ComingSoonPage mobile 375px): ${csMobileOverflow}`);
+    if (csMobileOverflow) {
+      throw new Error("Débordement horizontal détecté sur ComingSoonPage (375px) !");
+    }
+
+    // Tester PlansPage sur mobile
+    await page.goto(`${BASE_URL}/plans`, { waitUntil: 'networkidle0' });
+    const plansMobileOverflow = await page.evaluate(() => {
+      return document.documentElement.scrollWidth > window.innerWidth;
+    });
+    console.log(`Débordement horizontal (PlansPage mobile 375px): ${plansMobileOverflow}`);
+    if (plansMobileOverflow) {
+      throw new Error("Débordement horizontal détecté sur PlansPage (375px) !");
+    }
+    console.log('✅ Rendu mobile 375px validé : zéro débordement horizontal (overflow-x).');
 
     // -------------------------------------------------------------
     // VÉRIFICATION DES ERREURS JAVASCRIPT RUNTIME

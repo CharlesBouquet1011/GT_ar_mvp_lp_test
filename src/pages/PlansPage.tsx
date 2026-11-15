@@ -279,6 +279,7 @@ export const PlansPage: React.FC = () => {
           </p>
           <Link
             to="/coming-soon?plan=school"
+            onClick={() => analytics.trackSelectPlan('school', 'plans_faq_link')}
             className="text-gold-400 hover:text-gold-300 font-semibold text-sm underline underline-offset-4"
           >
             Contactez notre responsable pédagogique pour une démonstration privée →
