@@ -79,6 +79,13 @@ async function runE2ETest() {
     const svgSim = await page.$('svg');
     if (!svgSim) throw new Error("Simulation AR SVG absente de la page");
     console.log('✅ Simulation AR SVG bien détectée et rendue sur la page.');
+    const desktopDescriptionOverflow = await page.$eval(
+      '#method > div > div:nth-child(2) > div:nth-child(2)',
+      (el) => getComputedStyle(el).overflowY
+    );
+    if (desktopDescriptionOverflow !== 'visible') {
+      throw new Error(`Défilement interne inattendu sur grand écran : ${desktopDescriptionOverflow}`);
+    }
     const tableCanvas = await page.$eval('#physicalItems', (el) => {
       const bounds = el.getBBox();
       return { opacity: Number(getComputedStyle(el).opacity), width: bounds.width, height: bounds.height };
@@ -218,6 +225,13 @@ async function runE2ETest() {
     
     // Tester HomePage sur mobile
     await page.goto(BASE_URL, { waitUntil: 'networkidle0' });
+    const mobileDescriptionOverflow = await page.$eval(
+      '#method > div > div:nth-child(2) > div:nth-child(2)',
+      (el) => getComputedStyle(el).overflowY
+    );
+    if (mobileDescriptionOverflow !== 'auto') {
+      throw new Error(`Défilement nécessaire indisponible sur mobile : ${mobileDescriptionOverflow}`);
+    }
     const mobileOverflow = await page.evaluate(() => {
       return document.documentElement.scrollWidth > window.innerWidth;
     });

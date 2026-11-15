@@ -295,7 +295,7 @@ export const ScrollShowcase: React.FC = () => {
             <ARTableSimulation progress={scrollProgress} />
           </div>
 
-          <div className="min-h-0 overflow-y-auto overscroll-contain lg:col-span-5">
+          <div className="min-h-0 overflow-y-auto overscroll-contain lg:col-span-5 lg:overflow-visible">
             <div className="space-y-4 pb-8">
               <ActivePhaseCard phaseIndex={activePhaseIndex} />
               <PhaseShortcuts phaseIndex={activePhaseIndex} />

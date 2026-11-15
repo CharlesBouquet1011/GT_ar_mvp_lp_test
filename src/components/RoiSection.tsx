@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, ShieldAlert, Sparkles, Award, GraduationCap, CheckCircle2 } from 'lucide-react';
+import { Clock, ShieldAlert, Sparkles, Award, GraduationCap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { analytics } from '../utils/analytics';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -8,30 +8,34 @@ const STATS = [
   {
     icon: Clock,
     metric: '-42%',
-    label: "Temps d'occupation des salles de TP",
-    description: "Les étudiants maîtrisent le dressage et la mise en place avant même d'entrer dans le restaurant d'application.",
-    highlight: 'Gain de 140h par cohorte',
+    label: "Temps d'occupation des salles",
+    secondaryMetric: "Jusqu'à 4×",
+    secondaryLabel: 'Plus rapide en prise en main',
+    description: "Standard mesuré sur les formations immersives : l'étudiant arrive en salle de TP en maîtrisant déjà le protocole.",
   },
   {
     icon: ShieldAlert,
     metric: '0 Casse',
-    label: "Pertes matérielles lors de l'apprentissage",
-    description: 'Aucun risque de briser la verrerie en cristal ou la vaisselle fine lors des premières séances d’entraînement gestuel.',
-    highlight: 'Économie annuelle jusqu’à 18 000 €',
+    label: 'Économie jusqu’à 18 000 €',
+    secondaryMetric: '0 Matériel',
+    secondaryLabel: 'Immobilisé pour s’entraîner',
+    description: 'Répétition illimitée sans mobiliser le restaurant d’application ni risquer la verrerie fine.',
   },
   {
     icon: Sparkles,
     metric: 'x3.4',
-    label: 'Volume de répétitions par étudiant',
-    description: 'De 2 répétitions physiques par séance à plus de 7 répétitions virtuelles avec auto-correction millimétrique.',
-    highlight: 'Ancrage musculaire accéléré',
+    label: 'Volume de répétitions',
+    secondaryMetric: 'Illimité',
+    secondaryLabel: 'Répétitions en autonomie',
+    description: 'Correction millimétrique en temps réel à domicile ou en salle d’étude, sans attendre la disponibilité d’un enseignant.',
   },
   {
     icon: Award,
     metric: '+88%',
-    label: 'Conformité aux grilles d’examen d’État',
-    description: 'Les critères d’évaluation des Maîtres d’Hôtel et concours de prestige sont intégrés dans le moteur d’analyse.',
-    highlight: 'Taux de réussite aux épreuves pratiques',
+    label: 'Conformité aux grilles d’État',
+    secondaryMetric: '100 %',
+    secondaryLabel: 'Aligné sur les référentiels',
+    description: 'Protocoles calibrés sur les grilles d’évaluation des concours et examens hôteliers.',
   },
 ];
 
@@ -74,13 +78,15 @@ export const RoiSection: React.FC = () => {
                   <h3 className="text-base font-semibold text-white mb-2">
                     {t(stat.label)}
                   </h3>
+                  <p className="text-sm font-semibold text-gold-300">
+                    {t(stat.secondaryMetric)}
+                  </p>
+                  <p className="text-xs font-medium text-white mb-2">
+                    {t(stat.secondaryLabel)}
+                  </p>
                   <p className="text-xs text-slate-300 leading-relaxed mb-4">
                     {t(stat.description)}
                   </p>
-                </div>
-                <div className="pt-3 border-t border-slate-800 text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t(stat.highlight)}</span>
                 </div>
               </div>
             );
