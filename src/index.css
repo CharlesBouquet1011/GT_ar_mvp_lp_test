@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: #040d1a;
+    color: #f1f5f9;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Glassmorphism Luxury Styling */
+.glass-panel {
+  background: rgba(11, 37, 69, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(181, 148, 73, 0.22);
+}
+
+.glass-panel-subtle {
+  background: rgba(7, 23, 44, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(181, 148, 73, 0.5);
+  box-shadow: 0 16px 32px -8px rgba(11, 37, 69, 0.6), 0 0 20px -2px rgba(181, 148, 73, 0.25);
+}
+
+/* Gold Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F9F5E9 0%, #D8BD78 50%, #B59449 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-silver-gradient {
+  background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 60%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Luxury button */
+.btn-gold {
+  background: linear-gradient(135deg, #C5A55D 0%, #B59449 50%, #9D7C33 100%);
+  color: #040D1A;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(181, 148, 73, 0.35);
+  transition: all 0.25s ease;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #D8BD78 0%, #C5A55D 50%, #B59449 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(181, 148, 73, 0.5);
+}
+
+/* Grid & HUD Overlay */
+.xr-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(181, 148, 73, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(181, 148, 73, 0.05) 1px, transparent 1px);
+}

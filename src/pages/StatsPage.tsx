@@ -1,0 +1,413 @@
+import React, { useEffect, useState } from 'react';
+import { 
+  RefreshCw, 
+  Trash2, 
+  Download, 
+  Database, 
+  Users, 
+  MousePointerClick, 
+  Eye, 
+  CheckCircle2, 
+  Layers, 
+  TrendingUp, 
+  Sparkles,
+  Activity
+} from 'lucide-react';
+import { analytics } from '../utils/analytics';
+import { AnalyticsEvent, FunnelStats, WaitlistLead } from '../types';
+
+export const StatsPage: React.FC = () => {
+  const [stats, setStats] = useState<FunnelStats>(analytics.getFunnelStats());
+  const [events, setEvents] = useState<AnalyticsEvent[]>(analytics.getEvents());
+  const [leads, setLeads] = useState<WaitlistLead[]>(analytics.getLeads());
+  const [lastRefreshed, setLastRefreshed] = useState<Date>(new Date());
+
+  const refreshData = () => {
+    setStats(analytics.getFunnelStats());
+    setEvents(analytics.getEvents());
+    setLeads(analytics.getLeads());
+    setLastRefreshed(new Date());
+  };
+
+  useEffect(() => {
+    // Initial fetch
+    refreshData();
+
+    // Listen to analytics events fired in current tab
+    const handleCustomEvent = () => refreshData();
+    window.addEventListener('virtuohost_analytics_event', handleCustomEvent);
+    window.addEventListener('virtuohost_lead_saved', handleCustomEvent);
+
+    return () => {
+      window.removeEventListener('virtuohost_analytics_event', handleCustomEvent);
+      window.removeEventListener('virtuohost_lead_saved', handleCustomEvent);
+    };
+  }, []);
+
+  const handleClear = () => {
+    if (window.confirm('Voulez-vous vraiment réinitialiser toutes les données de tracking locales ?')) {
+      analytics.clearAll();
+      refreshData();
+    }
+  };
+
+  const handleSeedDemo = () => {
+    analytics.seedDemoData();
+    refreshData();
+  };
+
+  const handleExportJson = () => {
+    const data = {
+      exportedAt: new Date().toISOString(),
+      stats,
+      leads,
+      events,
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `virtuohost_smoke_test_export_${Date.now()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="min-h-screen bg-midnight-950 text-slate-100 py-12 px-4 sm:px-6 lg:px-8 selection:bg-gold-500/30">
+      <div className="max-w-7xl mx-auto space-y-10">
+        
+        {/* Top Control Bar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gold-600/20">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                <Activity className="w-5 h-5 animate-pulse" />
+              </div>
+              <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                Console de Validation & Smoke Test
+              </h1>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-400 font-mono">
+              Suivi en direct sans backend (Local Storage + PostHog Ready) • Dernière synchro : {lastRefreshed.toLocaleTimeString()}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              onClick={refreshData}
+              className="px-3.5 py-2 rounded-xl text-xs font-mono bg-midnight-900 hover:bg-midnight-800 text-slate-300 hover:text-white border border-slate-700 flex items-center gap-1.5 transition-colors"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Actualiser</span>
+            </button>
+
+            <button
+              onClick={handleExportJson}
+              className="px-3.5 py-2 rounded-xl text-xs font-mono bg-midnight-900 hover:bg-midnight-800 text-gold-400 border border-gold-500/30 flex items-center gap-1.5 transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Exporter JSON</span>
+            </button>
+
+            <button
+              onClick={handleSeedDemo}
+              className="px-3.5 py-2 rounded-xl text-xs font-mono bg-gold-500/15 text-gold-300 hover:bg-gold-500/25 border border-gold-500/40 flex items-center gap-1.5 transition-colors"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Injecter Démo</span>
+            </button>
+
+            <button
+              onClick={handleClear}
+              className="px-3.5 py-2 rounded-xl text-xs font-mono bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 flex items-center gap-1.5 transition-colors"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Vider</span>
+            </button>
+          </div>
+        </div>
+
+        {/* ========================================================= */}
+        {/* FUNNEL OVERVIEW CARDS */}
+        {/* ========================================================= */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          
+          {/* Step 1: Page Views */}
+          <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
+            <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
+              <span>Étape 1 : Vues</span>
+              <Eye className="w-4 h-4 text-sky-400" />
+            </div>
+            <div className="text-3xl font-serif font-black text-white">
+              {stats.pageViews}
+            </div>
+            <p className="text-[11px] text-slate-400 font-mono">Total pages visitées</p>
+          </div>
+
+          {/* Step 2: Showcase Engagement */}
+          <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
+            <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
+              <span>Étape 2 : Scroll 100%</span>
+              <Layers className="w-4 h-4 text-purple-400" />
+            </div>
+            <div className="text-3xl font-serif font-black text-white">
+              {stats.scrollMilestones['100%']}
+            </div>
+            <p className="text-[11px] text-slate-400 font-mono">
+              25%: {stats.scrollMilestones['25%']} | 50%: {stats.scrollMilestones['50%']}
+            </p>
+          </div>
+
+          {/* Step 3: Get Now Clicks */}
+          <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
+            <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
+              <span>Étape 3 : Clics CTA</span>
+              <MousePointerClick className="w-4 h-4 text-gold-400" />
+            </div>
+            <div className="text-3xl font-serif font-black text-gold-400">
+              {stats.clicksGetNow}
+            </div>
+            <p className="text-[11px] text-slate-400 font-mono">Clics sur "Get Now"</p>
+          </div>
+
+          {/* Step 4: Plan Selections */}
+          <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
+            <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
+              <span>Étape 4 : Plans</span>
+              <Users className="w-4 h-4 text-indigo-400" />
+            </div>
+            <div className="text-3xl font-serif font-black text-white">
+              {stats.plansSelected.school + stats.plansSelected.individual}
+            </div>
+            <p className="text-[11px] text-slate-400 font-mono">
+              École: {stats.plansSelected.school} | Étudiant: {stats.plansSelected.individual}
+            </p>
+          </div>
+
+          {/* Step 5: Waitlist Leads & Conversion */}
+          <div className="glass-panel p-5 rounded-2xl border-2 border-emerald-500/40 bg-midnight-900/80 space-y-2 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
+            <div className="flex items-center justify-between text-emerald-400 text-xs font-mono">
+              <span>Étape 5 : Leads</span>
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
+            <div className="text-3xl font-serif font-black text-emerald-400">
+              {stats.waitlistSubmissions}
+            </div>
+            <p className="text-[11px] text-emerald-300 font-mono font-bold">
+              Taux conversion : {stats.conversionRate}%
+            </p>
+          </div>
+
+        </div>
+
+        {/* ========================================================= */}
+        {/* FUNNEL DROP-OFF PROGRESSION BAR */}
+        {/* ========================================================= */}
+        <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-gold-500/20">
+          <h2 className="text-lg font-serif font-bold text-white mb-6 flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-gold-400" />
+            <span>Visualisation du Funnel de Validation (Smoke Test)</span>
+          </h2>
+
+          <div className="space-y-4">
+            
+            {/* Stage 1 */}
+            <div>
+              <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span>1. Visiteurs Accueil (Page Views)</span>
+                <span className="font-bold text-white">{stats.pageViews} sessions (100%)</span>
+              </div>
+              <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-full bg-sky-400 rounded-full" style={{ width: '100%' }} />
+              </div>
+            </div>
+
+            {/* Stage 2 */}
+            <div>
+              <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span>2. Exploration Scroll Showcase (50%+)</span>
+                <span className="font-bold text-white">
+                  {stats.scrollMilestones['50%']} ({stats.pageViews > 0 ? Math.round((stats.scrollMilestones['50%'] / stats.pageViews) * 100) : 0}%)
+                </span>
+              </div>
+              <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-purple-400 rounded-full"
+                  style={{
+                    width: `${stats.pageViews > 0 ? Math.min(100, Math.round((stats.scrollMilestones['50%'] / stats.pageViews) * 100)) : 0}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Stage 3 */}
+            <div>
+              <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span>3. Intention d'Achat (Clics "Get Now")</span>
+                <span className="font-bold text-white">
+                  {stats.clicksGetNow} ({stats.pageViews > 0 ? Math.round((stats.clicksGetNow / stats.pageViews) * 100) : 0}%)
+                </span>
+              </div>
+              <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-gold-400 rounded-full"
+                  style={{
+                    width: `${stats.pageViews > 0 ? Math.min(100, Math.round((stats.clicksGetNow / stats.pageViews) * 100)) : 0}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Stage 4 */}
+            <div>
+              <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span>4. Intention Qualifiée (Sélection Plan École ou Étudiant)</span>
+                <span className="font-bold text-white">
+                  {stats.plansSelected.school + stats.plansSelected.individual} ({stats.pageViews > 0 ? Math.round(((stats.plansSelected.school + stats.plansSelected.individual) / stats.pageViews) * 100) : 0}%)
+                </span>
+              </div>
+              <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-indigo-400 rounded-full"
+                  style={{
+                    width: `${stats.pageViews > 0 ? Math.min(100, Math.round(((stats.plansSelected.school + stats.plansSelected.individual) / stats.pageViews) * 100)) : 0}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Stage 5 */}
+            <div>
+              <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                <span>5. Conversion Finale (Soumission Formulaire Liste Prioritaire)</span>
+                <span className="font-bold text-emerald-400">
+                  {stats.waitlistSubmissions} leads ({stats.conversionRate}%)
+                </span>
+              </div>
+              <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-emerald-400 rounded-full shadow-[0_0_12px_#10B981]"
+                  style={{
+                    width: `${Math.min(100, stats.conversionRate)}%`,
+                  }}
+                />
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        {/* ========================================================= */}
+        {/* LEADS LIST TABLE */}
+        {/* ========================================================= */}
+        <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-gold-500/20">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h2 className="text-lg font-serif font-bold text-white flex items-center gap-2">
+                <Users className="w-5 h-5 text-gold-400" />
+                <span>Candidatures & Leads Liste d'Attente ({leads.length})</span>
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Données collectées via le formulaire `/coming-soon`
+              </p>
+            </div>
+          </div>
+
+          {leads.length === 0 ? (
+            <div className="text-center py-12 border border-dashed border-slate-800 rounded-2xl">
+              <p className="text-sm text-slate-400 mb-2">Aucun lead enregistré pour le moment.</p>
+              <button
+                onClick={handleSeedDemo}
+                className="text-xs font-mono text-gold-400 underline underline-offset-4 cursor-pointer hover:text-gold-300"
+              >
+                Cliquez ici pour injecter 4 leads de démonstration
+              </button>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm text-slate-300">
+                <thead>
+                  <tr className="border-b border-slate-800 text-xs font-mono uppercase text-slate-400">
+                    <th className="py-3 px-3">Date</th>
+                    <th className="py-3 px-3">Contact</th>
+                    <th className="py-3 px-3">Organisation</th>
+                    <th className="py-3 px-3">Rôle</th>
+                    <th className="py-3 px-3">Offre Choisie</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/60 text-xs font-mono">
+                  {leads.map((lead) => (
+                    <tr key={lead.id} className="hover:bg-midnight-900/50 transition-colors">
+                      <td className="py-3 px-3 text-slate-400 whitespace-nowrap">
+                        {new Date(lead.createdAt).toLocaleDateString()} {new Date(lead.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </td>
+                      <td className="py-3 px-3 text-white font-medium">
+                        <div>{lead.email}</div>
+                        {lead.name && <div className="text-[11px] text-slate-400">{lead.name}</div>}
+                      </td>
+                      <td className="py-3 px-3 text-gold-300">
+                        {lead.schoolName || <span className="text-slate-600">—</span>}
+                      </td>
+                      <td className="py-3 px-3 text-slate-300">
+                        {lead.role || <span className="text-slate-600">—</span>}
+                      </td>
+                      <td className="py-3 px-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                            lead.plan === 'school'
+                              ? 'bg-gold-500/20 text-gold-300 border border-gold-500/40'
+                              : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
+                          }`}
+                        >
+                          {lead.plan === 'school' ? 'École / Enterprise' : 'Étudiant'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        {/* ========================================================= */}
+        {/* REAL-TIME EVENT LOG */}
+        {/* ========================================================= */}
+        <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-slate-800">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-serif font-bold text-white flex items-center gap-2">
+              <Database className="w-5 h-5 text-sky-400" />
+              <span>Journal des 30 derniers événements tracés</span>
+            </h2>
+            <span className="text-xs font-mono text-slate-400">Total stocké : {events.length}</span>
+          </div>
+
+          <div className="max-h-72 overflow-y-auto space-y-2 pr-2 font-mono text-xs">
+            {events.slice(0, 30).map((evt) => (
+              <div
+                key={evt.id}
+                className="p-2.5 rounded-lg bg-midnight-950/70 border border-slate-800/80 flex items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="text-[10px] text-slate-500 whitespace-nowrap">
+                    {new Date(evt.timestamp).toLocaleTimeString()}
+                  </span>
+                  <span className="font-bold text-gold-400 px-1.5 py-0.5 rounded bg-midnight-900 border border-gold-500/20 text-[11px]">
+                    {evt.name}
+                  </span>
+                  <span className="text-slate-400 truncate">
+                    {evt.path}
+                  </span>
+                </div>
+                <div className="text-slate-500 text-[11px] truncate max-w-xs text-right">
+                  {evt.properties ? JSON.stringify(evt.properties) : ''}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  );
+};
