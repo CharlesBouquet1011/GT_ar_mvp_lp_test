@@ -79,6 +79,13 @@ async function runE2ETest() {
     const svgSim = await page.$('svg');
     if (!svgSim) throw new Error("Simulation AR SVG absente de la page");
     console.log('✅ Simulation AR SVG bien détectée et rendue sur la page.');
+    const tableCanvas = await page.$eval('#physicalItems', (el) => {
+      const bounds = el.getBBox();
+      return { opacity: Number(getComputedStyle(el).opacity), width: bounds.width, height: bounds.height };
+    });
+    if (tableCanvas.opacity < 0.6 || tableCanvas.width === 0 || tableCanvas.height === 0) {
+      throw new Error(`Simulation AR trop sombre ou vide : ${JSON.stringify(tableCanvas)}`);
+    }
 
     // -------------------------------------------------------------
     // ÉTAPE 2 : Simulation du scroll sur le showcase (Section #method)

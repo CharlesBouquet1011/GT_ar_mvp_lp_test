@@ -25,7 +25,7 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-midnight-950 text-slate-100 flex flex-col selection:bg-gold-500/30">
+    <div className="dark-section min-h-screen bg-midnight-950 text-slate-100 flex flex-col selection:bg-gold-500/30">
       
       {/* ========================================================= */}
       {/* HERO SECTION ORIENTÉE ROI & EXCELLENCE PÉDAGOGIQUE */}

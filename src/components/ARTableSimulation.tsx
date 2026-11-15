@@ -48,14 +48,10 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
 
   // Phase 3 & 4 overlay transparency (AR guides fade out to reveal real table)
   const arGuideOpacity = p < 0.5 ? 1 : Math.max(1 - (p - 0.5) * 4, 0);
-  const realTableOpacity = p < 0.5 ? 0.35 + p * 0.5 : 1;
+  const realTableOpacity = p < 0.5 ? 0.75 + p * 0.5 : 1;
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center select-none overflow-hidden">
-      
-      {/* Dynamic Ambient Spatial Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-midnight-950/80 via-midnight-900/60 to-midnight-950/90 pointer-events-none" />
-
+    <div className="relative w-full h-full flex items-center justify-center select-none overflow-hidden bg-[#08080a]">
       {/* Main SVG Simulation Canvas */}
       <svg
         viewBox="0 0 1000 700"

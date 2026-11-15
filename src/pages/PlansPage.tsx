@@ -22,7 +22,7 @@ export const PlansPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-midnight-950 text-slate-100 py-16 selection:bg-gold-500/30">
+    <div className="dark-section min-h-screen bg-midnight-950 text-slate-100 py-16 selection:bg-gold-500/30">
       
       {/* Background accents */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

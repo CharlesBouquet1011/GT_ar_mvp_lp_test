@@ -177,7 +177,7 @@ export const UseCasesSection: React.FC = () => {
   };
 
   return (
-    <section id="use-cases" className="relative overflow-hidden border-t border-white/[0.08] bg-black py-28">
+    <section id="use-cases" className="dark-section relative overflow-hidden border-t border-white/[0.08] bg-black py-28">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

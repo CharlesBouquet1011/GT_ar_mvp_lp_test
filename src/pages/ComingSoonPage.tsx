@@ -81,7 +81,7 @@ export const ComingSoonPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-midnight-950 text-slate-100 py-16 selection:bg-gold-500/30">
+    <div className="dark-section min-h-screen bg-midnight-950 text-slate-100 py-16 selection:bg-gold-500/30">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Breadcrumb */}
