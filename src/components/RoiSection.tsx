@@ -2,6 +2,7 @@ import React from 'react';
 import { Clock, ShieldAlert, Sparkles, Award, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { analytics } from '../utils/analytics';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const STATS = [
   {
@@ -35,21 +36,22 @@ const STATS = [
 ];
 
 export const RoiSection: React.FC = () => {
+  const { t } = useLanguage();
   return (
-    <section id="roi" className="py-24 bg-midnight-950 relative border-t border-gold-600/15">
+    <section id="roi" className="dark-section relative border-t border-white/10 bg-black py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/20 text-gold-400 text-xs font-mono font-bold tracking-wider uppercase mb-3">
             <GraduationCap className="w-4 h-4" />
-            <span>ROI Institutionnel & Pédagogique</span>
+            <span>{t('ROI Institutionnel & Pédagogique')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white mb-4">
-            Optimisez chaque mètre carré de vos restaurants d’application
+            {t('Optimisez chaque mètre carré de vos restaurants d’application')}
           </h2>
           <p className="text-slate-300 text-base sm:text-lg">
-            Permettez à vos étudiants de faire leurs 50 premières erreurs en réalité mixte, pour qu’ils soient irréprochables dès leur premier service face aux clients.
+            {t('Permettez à vos étudiants de faire leurs 50 premières erreurs en réalité mixte, pour qu’ils soient irréprochables dès leur premier service face aux clients.')}
           </p>
         </div>
 
@@ -67,18 +69,18 @@ export const RoiSection: React.FC = () => {
                     <IconComp className="w-6 h-6" />
                   </div>
                   <div className="text-3xl sm:text-4xl font-serif font-black text-gold-400 mb-2">
-                    {stat.metric}
+                    {t(stat.metric)}
                   </div>
                   <h3 className="text-base font-semibold text-white mb-2">
-                    {stat.label}
+                    {t(stat.label)}
                   </h3>
                   <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                    {stat.description}
+                    {t(stat.description)}
                   </p>
                 </div>
                 <div className="pt-3 border-t border-slate-800 text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                  <span>{stat.highlight}</span>
+                  <span>{t(stat.highlight)}</span>
                 </div>
               </div>
             );
@@ -90,18 +92,18 @@ export const RoiSection: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <span className="text-xs font-mono uppercase tracking-widest text-gold-400 font-bold">
-                Témoignage Déploiement Pilote
+                {t('Témoignage Déploiement Pilote')}
               </span>
               <blockquote className="text-lg sm:text-xl font-serif italic text-slate-100 leading-relaxed">
-                « En réalité mixte sur Apple Vision Pro, nos élèves ont visualisé les axes de symétrie et les distances en 3D. Le jour où ils ont dressé leur première vraie table pour le dîner de gala, nous avons gagné 40 minutes de briefing et zéro verre de cristal n’a été ébréché. »
+                {t('« En réalité mixte sur Apple Vision Pro, nos élèves ont visualisé les axes de symétrie et les distances en 3D. Le jour où ils ont dressé leur première vraie table pour le dîner de gala, nous avons gagné 40 minutes de briefing et zéro verre de cristal n’a été ébréché. »')}
               </blockquote>
               <div className="flex items-center gap-3 pt-2">
                 <div className="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center font-serif font-bold text-gold-300">
                   HP
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">Henri de Pascal</p>
-                  <p className="text-xs text-slate-400">Directeur de l’Enseignement Pratique, Académie Hôtelière Internationale</p>
+                  <p className="text-sm font-semibold text-white">{t('Henri de Pascal')}</p>
+                  <p className="text-xs text-slate-400">{t('Directeur de l’Enseignement Pratique, Académie Hôtelière Internationale')}</p>
                 </div>
               </div>
             </div>
@@ -110,12 +112,12 @@ export const RoiSection: React.FC = () => {
               <Link
                 to="/plans"
                 onClick={() => analytics.trackClickGetNow('roi_banner')}
-                className="btn-gold px-6 py-3.5 rounded-xl text-sm font-bold text-center inline-flex items-center gap-2 shadow-gold-glow cursor-pointer"
+                className="btn-gold inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3.5 text-center text-sm font-semibold shadow-gold-glow"
               >
-                <span>Découvrir l'Offre Institutionnelle</span>
+                <span>{t("Découvrir l'Offre Institutionnelle")}</span>
               </Link>
               <p className="text-[11px] text-slate-400 mt-2 font-mono">
-                Pilotes limités à 15 écoles partenaires pour la rentrée
+                {t('Pilotes limités à 15 écoles partenaires pour la rentrée')}
               </p>
             </div>
           </div>

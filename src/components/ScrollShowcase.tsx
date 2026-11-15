@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { ARTableSimulation } from './ARTableSimulation';
 import { analytics } from '../utils/analytics';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface PhaseConfig {
   number: string;
@@ -76,19 +77,20 @@ const PHASES: PhaseConfig[] = [
 // Memoized Header Ribbon (only re-renders on phase change, not on every pixel)
 const HeaderRibbon: React.FC<{ phaseIndex: number }> = React.memo(({ phaseIndex }) => {
   const currentPhase = PHASES[phaseIndex];
+  const { t } = useLanguage();
   return (
-    <div className="absolute top-4 sm:top-6 left-0 right-0 z-30 px-4 sm:px-8 max-w-7xl mx-auto flex flex-col gap-2.5 sm:gap-3">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-2.5 px-1 sm:gap-3 sm:px-4">
       <div className="flex items-center justify-between text-xs sm:text-sm">
         <div className="flex items-center gap-2">
           <span className="px-2.5 py-1 rounded bg-gold-500/15 text-gold-400 font-mono font-bold border border-gold-500/30 text-[10px] sm:text-xs">
-            SCROLL-SCRUBBING PRODUIT
+            {t('SCROLL-SCRUBBING PRODUIT')}
           </span>
           <span className="text-slate-300 font-medium hidden sm:inline">
-            Simulation Réalité Mixte Haute Précision
+            {t('Simulation Réalité Mixte Haute Précision')}
           </span>
         </div>
         <div className="font-mono text-gold-400 font-semibold text-xs sm:text-sm">
-          Phase {phaseIndex + 1} de 4 : <span className="text-white">{currentPhase.step}</span>
+          {t('Phase')} {phaseIndex + 1} {t('de')} 4 : <span className="text-white">{t(currentPhase.step)}</span>
         </div>
       </div>
 
@@ -118,9 +120,10 @@ const HeaderRibbon: React.FC<{ phaseIndex: number }> = React.memo(({ phaseIndex 
 // Memoized Active Phase Card (re-renders only when phase changes)
 const ActivePhaseCard: React.FC<{ phaseIndex: number }> = React.memo(({ phaseIndex }) => {
   const currentPhase = PHASES[phaseIndex];
+  const { t } = useLanguage();
   return (
-    <div className="lg:col-span-5 xl:col-span-5 pointer-events-auto">
-      <div className="glass-panel p-4 sm:p-7 rounded-2xl border border-gold-500/30 shadow-2xl relative overflow-hidden backdrop-blur-2xl transition-all duration-300">
+    <div className="pointer-events-auto">
+      <div className="glass-panel relative overflow-hidden rounded-3xl border border-white/10 p-4 shadow-xl backdrop-blur-2xl transition-all duration-300 sm:p-6">
         {/* Top Accent line */}
         <div 
           className="absolute top-0 left-0 right-0 h-1 transition-colors duration-500"
@@ -134,36 +137,36 @@ const ActivePhaseCard: React.FC<{ phaseIndex: number }> = React.memo(({ phaseInd
               {currentPhase.number}
             </span>
             <span className="px-2.5 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase bg-midnight-900 border border-gold-500/20 text-gold-300">
-              {currentPhase.step}
+              {t(currentPhase.step)}
             </span>
           </div>
           <div className="text-[9px] sm:text-[10px] font-mono text-slate-400 px-2 sm:px-2.5 py-0.5 rounded bg-slate-900/80 border border-slate-700/50">
-            {currentPhase.hardwareBadge}
+            {t(currentPhase.hardwareBadge)}
           </div>
         </div>
 
         {/* Title & Tagline */}
         <h3 className="text-base sm:text-xl font-serif font-bold text-white mb-1 sm:mb-1.5 leading-snug">
-          {currentPhase.title}
+          {t(currentPhase.title)}
         </h3>
         <p className="text-gold-300 text-xs sm:text-sm font-medium mb-2 sm:mb-3 italic">
-          « {currentPhase.tagline} »
+          « {t(currentPhase.tagline)} »
         </p>
 
         {/* Description */}
-        <p className="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3 sm:mb-5 line-clamp-3 sm:line-clamp-none">
-          {currentPhase.description}
+        <p className="mb-3 text-xs leading-relaxed text-slate-300 sm:mb-5 sm:text-sm">
+          {t(currentPhase.description)}
         </p>
 
         {/* KPIs Grid */}
         <div className="grid grid-cols-2 gap-2 sm:gap-2.5 pt-2.5 sm:pt-3 border-t border-slate-800">
           {currentPhase.kpis.map((kpi, kIdx) => (
             <div key={kIdx} className="p-2 sm:p-2.5 rounded-xl bg-midnight-900/60 border border-slate-800/80">
-              <p className="text-[10px] sm:text-[11px] text-slate-400 font-mono">{kpi.label}</p>
+              <p className="text-[10px] sm:text-[11px] text-slate-400 font-mono">{t(kpi.label)}</p>
               <p className="text-sm sm:text-lg font-bold font-serif text-white tracking-tight my-0.5" style={{ color: currentPhase.color }}>
-                {kpi.value}
+                {t(kpi.value)}
               </p>
-              <p className="text-[9px] sm:text-[10px] text-slate-400">{kpi.detail}</p>
+              <p className="text-[9px] sm:text-[10px] text-slate-400">{t(kpi.detail)}</p>
             </div>
           ))}
         </div>
@@ -174,11 +177,12 @@ const ActivePhaseCard: React.FC<{ phaseIndex: number }> = React.memo(({ phaseInd
 
 // Memoized Right Area Phase Shortcuts
 const PhaseShortcuts: React.FC<{ phaseIndex: number }> = React.memo(({ phaseIndex }) => {
+  const { t } = useLanguage();
   return (
-    <div className="hidden lg:flex lg:col-span-7 flex-col items-end gap-3 pointer-events-auto">
-      <div className="space-y-2 w-64">
+    <div className="hidden flex-col gap-3 pointer-events-auto lg:flex">
+      <div className="w-full space-y-2">
         <p className="text-right text-[11px] uppercase font-mono tracking-widest text-slate-400 pr-2">
-          Cycle Pédagogique XR
+          {t('Cycle Pédagogique XR')}
         </p>
         {PHASES.map((phase, pIdx) => {
           const isActive = phaseIndex === pIdx;
@@ -196,7 +200,7 @@ const PhaseShortcuts: React.FC<{ phaseIndex: number }> = React.memo(({ phaseInde
                   {phase.number}
                 </span>
                 <span className={`text-xs ${isActive ? 'text-white font-semibold' : 'text-slate-400'}`}>
-                  {phase.step}
+                  {t(phase.step)}
                 </span>
               </div>
               {isActive ? (
@@ -213,6 +217,7 @@ const PhaseShortcuts: React.FC<{ phaseIndex: number }> = React.memo(({ phaseInde
 });
 
 export const ScrollShowcase: React.FC = () => {
+  const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
@@ -307,41 +312,31 @@ export const ScrollShowcase: React.FC = () => {
   }, []);
 
   return (
-    <section id="method" ref={containerRef} className="relative w-full h-[360vh] bg-midnight-950">
-      
-      {/* Sticky Fullscreen Container */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
-        
-        {/* Fullscreen AR Interactive Simulation Component */}
-        <div className="absolute inset-0 w-full h-full block z-0">
-          <ARTableSimulation progress={scrollProgress} />
-        </div>
-
-        {/* Ambient Overlay for text readability on left side */}
-        <div className="absolute inset-0 bg-gradient-to-r from-midnight-950/85 via-midnight-950/30 to-midnight-950/80 pointer-events-none z-10" />
-
-        {/* Header Ribbon with Progression Bar (Memoized) */}
+    <section id="method" ref={containerRef} className="dark-section relative h-[360vh] w-full bg-black">
+      <div className="sticky top-[72px] flex h-[calc(100svh-72px)] min-h-[460px] w-full flex-col gap-3 overflow-hidden px-4 py-3 lg:min-h-[560px] lg:gap-5 lg:px-8 lg:py-5">
         <HeaderRibbon phaseIndex={activePhaseIndex} />
 
-        {/* Interactive Floating Card Overlay (Synced with Scroll) */}
-        <div className="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pointer-events-none">
-          {/* Active Phase Card (Memoized) */}
-          <ActivePhaseCard phaseIndex={activePhaseIndex} />
+        <div className="mx-auto grid min-h-0 w-full max-w-7xl flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-3 lg:grid-cols-12 lg:grid-rows-1 lg:items-start lg:gap-8">
+          <div className="relative aspect-video min-h-[190px] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#08080a] shadow-2xl lg:col-span-7 lg:aspect-auto lg:h-full lg:min-h-0">
+            <ARTableSimulation progress={scrollProgress} />
+          </div>
 
-          {/* Right Area: Phase Shortcuts (Memoized) */}
-          <PhaseShortcuts phaseIndex={activePhaseIndex} />
+          <div className="min-h-0 overflow-y-auto overscroll-contain lg:col-span-5">
+            <div className="space-y-4 pb-8">
+              <ActivePhaseCard phaseIndex={activePhaseIndex} />
+              <PhaseShortcuts phaseIndex={activePhaseIndex} />
+            </div>
+          </div>
         </div>
 
-        {/* Scroll helper indicator at bottom (auto-fades when user scrolls) */}
         <div
-          className={`absolute bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 pointer-events-none text-slate-400 text-[10px] sm:text-[11px] font-mono transition-opacity duration-300 ${
-            scrollProgress > 0.05 ? 'opacity-0' : 'opacity-100 animate-bounce'
+          className={`pointer-events-none flex shrink-0 flex-col items-center gap-0.5 text-[10px] font-mono text-slate-400 transition-opacity duration-300 sm:text-[11px] ${
+            scrollProgress > 0.05 ? 'opacity-0' : 'animate-bounce opacity-100'
           }`}
         >
-          <span>FAIRE DÉFILER POUR VOIR L'ANIMATION XR</span>
-          <ChevronDown className="w-4 h-4 text-gold-400" />
+          <span>{t("FAIRE DÉFILER POUR VOIR L'ANIMATION XR")}</span>
+          <ChevronDown className="h-4 w-4 text-gold-400" />
         </div>
-
       </div>
     </section>
   );

@@ -198,7 +198,12 @@ async function runE2ETest() {
     await page.goto(`${BASE_URL}/coming-soon`, { waitUntil: 'networkidle0' });
     const directPlanTitle = await page.$eval('h3', (el) => el.innerText);
     console.log(`Plan par défaut détecté: "${directPlanTitle}"`);
-    if (!directPlanTitle.includes('School') && !directPlanTitle.includes('Hospitality')) {
+    if (
+      !directPlanTitle.includes('School') &&
+      !directPlanTitle.includes('Hospitality') &&
+      !directPlanTitle.includes('École') &&
+      !directPlanTitle.includes('Entreprise')
+    ) {
       throw new Error(`Plan par défaut inattendu: ${directPlanTitle}`);
     }
     console.log('✅ Route /coming-soon sans paramètre gérée proprement (repli sans crash).');

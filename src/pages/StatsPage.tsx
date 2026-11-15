@@ -15,8 +15,18 @@ import {
 } from 'lucide-react';
 import { analytics } from '../utils/analytics';
 import { AnalyticsEvent, FunnelStats, WaitlistLead } from '../types';
+import { useLanguage } from '../contexts/LanguageContext';
+
+const roleLabels: Record<string, string> = {
+  directeur: "Directeur(trice) Pédagogique / Directeur d'École",
+  instructeur: 'Instructeur(trice) / Professeur de Service & Arts de la Table',
+  etudiant: 'Étudiant(e) / Apprenti(e) en Hôtellerie-Restauration',
+  maitre_hotel: 'Maître d’Hôtel / Sommelier en exercice',
+  autre: "Autre profession de l'hôtellerie",
+};
 
 export const StatsPage: React.FC = () => {
+  const { language, t } = useLanguage();
   const [stats, setStats] = useState<FunnelStats>(analytics.getFunnelStats());
   const [events, setEvents] = useState<AnalyticsEvent[]>(analytics.getEvents());
   const [leads, setLeads] = useState<WaitlistLead[]>(analytics.getLeads());
@@ -45,7 +55,7 @@ export const StatsPage: React.FC = () => {
   }, []);
 
   const handleClear = () => {
-    if (window.confirm('Voulez-vous vraiment réinitialiser toutes les données de tracking locales ?')) {
+    if (window.confirm(t('Voulez-vous vraiment réinitialiser toutes les données de tracking locales ?'))) {
       analytics.clearAll();
       refreshData();
     }
@@ -84,11 +94,11 @@ export const StatsPage: React.FC = () => {
                 <Activity className="w-5 h-5 animate-pulse" />
               </div>
               <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white">
-                Console de Validation & Smoke Test
+                {t('Console de Validation & Smoke Test')}
               </h1>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 font-mono">
-              Suivi en direct sans backend (Local Storage + PostHog Ready) • Dernière synchro : {lastRefreshed.toLocaleTimeString()}
+              {t('Suivi en direct sans backend (Local Storage + PostHog Ready) • Dernière synchro :')} {lastRefreshed.toLocaleTimeString(language === 'fr' ? 'fr-FR' : 'en-US')}
             </p>
           </div>
 
@@ -98,7 +108,7 @@ export const StatsPage: React.FC = () => {
               className="px-3.5 py-2 rounded-xl text-xs font-mono bg-midnight-900 hover:bg-midnight-800 text-slate-300 hover:text-white border border-slate-700 flex items-center gap-1.5 transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              <span>Actualiser</span>
+              <span>{t('Actualiser')}</span>
             </button>
 
             <button
@@ -106,7 +116,7 @@ export const StatsPage: React.FC = () => {
               className="px-3.5 py-2 rounded-xl text-xs font-mono bg-midnight-900 hover:bg-midnight-800 text-gold-400 border border-gold-500/30 flex items-center gap-1.5 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Exporter JSON</span>
+              <span>{t('Exporter JSON')}</span>
             </button>
 
             <button
@@ -114,7 +124,7 @@ export const StatsPage: React.FC = () => {
               className="px-3.5 py-2 rounded-xl text-xs font-mono bg-gold-500/15 text-gold-300 hover:bg-gold-500/25 border border-gold-500/40 flex items-center gap-1.5 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Injecter Démo</span>
+              <span>{t('Injecter Démo')}</span>
             </button>
 
             <button
@@ -122,7 +132,7 @@ export const StatsPage: React.FC = () => {
               className="px-3.5 py-2 rounded-xl text-xs font-mono bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 border border-rose-500/30 flex items-center gap-1.5 transition-colors"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span>Vider</span>
+              <span>{t('Vider')}</span>
             </button>
           </div>
         </div>
@@ -135,19 +145,19 @@ export const StatsPage: React.FC = () => {
           {/* Step 1: Page Views */}
           <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
             <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
-              <span>Étape 1 : Vues</span>
+              <span>{t('Étape 1 : Vues')}</span>
               <Eye className="w-4 h-4 text-sky-400" />
             </div>
             <div className="text-3xl font-serif font-black text-white">
               {stats.pageViews}
             </div>
-            <p className="text-[11px] text-slate-400 font-mono">Total pages visitées</p>
+            <p className="text-[11px] text-slate-400 font-mono">{t('Total pages visitées')}</p>
           </div>
 
           {/* Step 2: Showcase Engagement */}
           <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
             <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
-              <span>Étape 2 : Scroll 100%</span>
+              <span>{t('Étape 2 : Scroll 100%')}</span>
               <Layers className="w-4 h-4 text-purple-400" />
             </div>
             <div className="text-3xl font-serif font-black text-white">
@@ -161,40 +171,40 @@ export const StatsPage: React.FC = () => {
           {/* Step 3: Get Now Clicks */}
           <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
             <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
-              <span>Étape 3 : Clics CTA</span>
+              <span>{t('Étape 3 : Clics CTA')}</span>
               <MousePointerClick className="w-4 h-4 text-gold-400" />
             </div>
             <div className="text-3xl font-serif font-black text-gold-400">
               {stats.clicksGetNow}
             </div>
-            <p className="text-[11px] text-slate-400 font-mono">Clics sur "Get Now"</p>
+            <p className="text-[11px] text-slate-400 font-mono">{t('Clics sur "Get Now"')}</p>
           </div>
 
           {/* Step 4: Plan Selections */}
           <div className="glass-panel p-5 rounded-2xl border border-slate-800 space-y-2">
             <div className="flex items-center justify-between text-slate-400 text-xs font-mono">
-              <span>Étape 4 : Plans</span>
+              <span>{t('Étape 4 : Plans')}</span>
               <Users className="w-4 h-4 text-indigo-400" />
             </div>
             <div className="text-3xl font-serif font-black text-white">
               {stats.plansSelected.school + stats.plansSelected.individual}
             </div>
             <p className="text-[11px] text-slate-400 font-mono">
-              École: {stats.plansSelected.school} | Étudiant: {stats.plansSelected.individual}
+              {t('École:')} {stats.plansSelected.school} | {t('Étudiant:')} {stats.plansSelected.individual}
             </p>
           </div>
 
           {/* Step 5: Waitlist Leads & Conversion */}
           <div className="glass-panel p-5 rounded-2xl border-2 border-emerald-500/40 bg-midnight-900/80 space-y-2 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
             <div className="flex items-center justify-between text-emerald-400 text-xs font-mono">
-              <span>Étape 5 : Leads</span>
+              <span>{t('Étape 5 : Leads')}</span>
               <CheckCircle2 className="w-4 h-4" />
             </div>
             <div className="text-3xl font-serif font-black text-emerald-400">
               {stats.waitlistSubmissions}
             </div>
             <p className="text-[11px] text-emerald-300 font-mono font-bold">
-              Taux conversion : {stats.conversionRate}%
+              {t('Taux conversion :')} {stats.conversionRate}%
             </p>
           </div>
 
@@ -206,7 +216,7 @@ export const StatsPage: React.FC = () => {
         <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-gold-500/20">
           <h2 className="text-lg font-serif font-bold text-white mb-6 flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-gold-400" />
-            <span>Visualisation du Funnel de Validation (Smoke Test)</span>
+            <span>{t('Visualisation du Funnel de Validation (Smoke Test)')}</span>
           </h2>
 
           <div className="space-y-4">
@@ -214,8 +224,8 @@ export const StatsPage: React.FC = () => {
             {/* Stage 1 */}
             <div>
               <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
-                <span>1. Visiteurs Accueil (Page Views)</span>
-                <span className="font-bold text-white">{stats.pageViews} sessions (100%)</span>
+                <span>{t('1. Visiteurs Accueil (Page Views)')}</span>
+                <span className="font-bold text-white">{stats.pageViews} {t('sessions')} (100%)</span>
               </div>
               <div className="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
                 <div className="h-full bg-sky-400 rounded-full" style={{ width: '100%' }} />
@@ -225,7 +235,7 @@ export const StatsPage: React.FC = () => {
             {/* Stage 2 */}
             <div>
               <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
-                <span>2. Exploration Scroll Showcase (50%+)</span>
+                <span>{t('2. Exploration Scroll Showcase (50%+)')}</span>
                 <span className="font-bold text-white">
                   {stats.scrollMilestones['50%']} ({stats.pageViews > 0 ? Math.round((stats.scrollMilestones['50%'] / stats.pageViews) * 100) : 0}%)
                 </span>
@@ -243,7 +253,7 @@ export const StatsPage: React.FC = () => {
             {/* Stage 3 */}
             <div>
               <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
-                <span>3. Intention d'Achat (Clics "Get Now")</span>
+                <span>{t('3. Intention d’Achat (Clics "Get Now")')}</span>
                 <span className="font-bold text-white">
                   {stats.clicksGetNow} ({stats.pageViews > 0 ? Math.round((stats.clicksGetNow / stats.pageViews) * 100) : 0}%)
                 </span>
@@ -261,7 +271,7 @@ export const StatsPage: React.FC = () => {
             {/* Stage 4 */}
             <div>
               <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
-                <span>4. Intention Qualifiée (Sélection Plan École ou Étudiant)</span>
+                <span>{t('4. Intention Qualifiée (Sélection Plan École ou Étudiant)')}</span>
                 <span className="font-bold text-white">
                   {stats.plansSelected.school + stats.plansSelected.individual} ({stats.pageViews > 0 ? Math.round(((stats.plansSelected.school + stats.plansSelected.individual) / stats.pageViews) * 100) : 0}%)
                 </span>
@@ -279,7 +289,7 @@ export const StatsPage: React.FC = () => {
             {/* Stage 5 */}
             <div>
               <div className="flex justify-between text-xs font-mono text-slate-300 mb-1">
-                <span>5. Conversion Finale (Soumission Formulaire Liste Prioritaire)</span>
+                <span>{t('5. Conversion Finale (Soumission Formulaire Liste Prioritaire)')}</span>
                 <span className="font-bold text-emerald-400">
                   {stats.waitlistSubmissions} leads ({stats.conversionRate}%)
                 </span>
@@ -305,22 +315,22 @@ export const StatsPage: React.FC = () => {
             <div>
               <h2 className="text-lg font-serif font-bold text-white flex items-center gap-2">
                 <Users className="w-5 h-5 text-gold-400" />
-                <span>Candidatures & Leads Liste d'Attente ({leads.length})</span>
+                <span>{t("Candidatures & Leads Liste d'Attente")} ({leads.length})</span>
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
-                Données collectées via le formulaire `/coming-soon`
+                {t('Données collectées via le formulaire `/coming-soon`')}
               </p>
             </div>
           </div>
 
           {leads.length === 0 ? (
             <div className="text-center py-12 border border-dashed border-slate-800 rounded-2xl">
-              <p className="text-sm text-slate-400 mb-2">Aucun lead enregistré pour le moment.</p>
+              <p className="text-sm text-slate-400 mb-2">{t('Aucun lead enregistré pour le moment.')}</p>
               <button
                 onClick={handleSeedDemo}
                 className="text-xs font-mono text-gold-400 underline underline-offset-4 cursor-pointer hover:text-gold-300"
               >
-                Cliquez ici pour injecter 4 leads de démonstration
+                {t('Cliquez ici pour injecter 4 leads de démonstration')}
               </button>
             </div>
           ) : (
@@ -328,18 +338,18 @@ export const StatsPage: React.FC = () => {
               <table className="w-full text-left text-sm text-slate-300">
                 <thead>
                   <tr className="border-b border-slate-800 text-xs font-mono uppercase text-slate-400">
-                    <th className="py-3 px-3">Date</th>
-                    <th className="py-3 px-3">Contact</th>
-                    <th className="py-3 px-3">Organisation</th>
-                    <th className="py-3 px-3">Rôle</th>
-                    <th className="py-3 px-3">Offre Choisie</th>
+                    <th className="py-3 px-3">{t('Date')}</th>
+                    <th className="py-3 px-3">{t('Contact')}</th>
+                    <th className="py-3 px-3">{t('Organisation')}</th>
+                    <th className="py-3 px-3">{t('Rôle')}</th>
+                    <th className="py-3 px-3">{t('Offre Choisie')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60 text-xs font-mono">
                   {leads.map((lead) => (
                     <tr key={lead.id} className="hover:bg-midnight-900/50 transition-colors">
                       <td className="py-3 px-3 text-slate-400 whitespace-nowrap">
-                        {new Date(lead.createdAt).toLocaleDateString()} {new Date(lead.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                        {new Date(lead.createdAt).toLocaleDateString(language === 'fr' ? 'fr-FR' : 'en-US')} {new Date(lead.createdAt).toLocaleTimeString(language === 'fr' ? 'fr-FR' : 'en-US', { hour: '2-digit', minute: '2-digit' })}
                       </td>
                       <td className="py-3 px-3 text-white font-medium">
                         <div>{lead.email}</div>
@@ -349,7 +359,7 @@ export const StatsPage: React.FC = () => {
                         {lead.schoolName || <span className="text-slate-600">—</span>}
                       </td>
                       <td className="py-3 px-3 text-slate-300">
-                        {lead.role || <span className="text-slate-600">—</span>}
+                        {lead.role ? t(roleLabels[lead.role] ?? lead.role) : <span className="text-slate-600">—</span>}
                       </td>
                       <td className="py-3 px-3">
                         <span
@@ -359,7 +369,7 @@ export const StatsPage: React.FC = () => {
                               : 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
                           }`}
                         >
-                          {lead.plan === 'school' ? 'École / Enterprise' : 'Étudiant'}
+                          {lead.plan === 'school' ? t('École / Enterprise') : t('Étudiant')}
                         </span>
                       </td>
                     </tr>
@@ -377,9 +387,9 @@ export const StatsPage: React.FC = () => {
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-serif font-bold text-white flex items-center gap-2">
               <Database className="w-5 h-5 text-sky-400" />
-              <span>Journal des 30 derniers événements tracés</span>
+              <span>{t('Journal des 30 derniers événements tracés')}</span>
             </h2>
-            <span className="text-xs font-mono text-slate-400">Total stocké : {events.length}</span>
+            <span className="text-xs font-mono text-slate-400">{t('Total stocké :')} {events.length}</span>
           </div>
 
           <div className="max-h-72 overflow-y-auto space-y-2 pr-2 font-mono text-xs">

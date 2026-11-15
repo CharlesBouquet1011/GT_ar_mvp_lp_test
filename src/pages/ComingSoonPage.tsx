@@ -14,8 +14,10 @@ import {
 } from 'lucide-react';
 import { analytics } from '../utils/analytics';
 import { PlanType, WaitlistLead } from '../types';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const ComingSoonPage: React.FC = () => {
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const planParam = searchParams.get('plan') as PlanType | null;
 
@@ -88,20 +90,20 @@ export const ComingSoonPage: React.FC = () => {
             to="/plans"
             className="inline-flex items-center gap-1.5 text-xs font-mono text-gold-400 hover:text-gold-300 mb-4 transition-colors"
           >
-            ← Retour aux offres & tarifs
+            {t('← Retour aux offres & tarifs')}
           </Link>
           
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-mono font-bold tracking-wider uppercase block mx-auto w-fit mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Déploiement Rentrée 2026/2027</span>
+            <span>{t('Déploiement Rentrée 2026/2027')}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-serif font-black text-white mb-4">
-            L'accès anticipé VirtuoHost arrive pour la rentrée
+            {t("L'accès anticipé VirtuoHost arrive pour la rentrée")}
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-            Nous intégrons actuellement les 15 premiers établissements pilotes et cohortes d'élèves pour calibrer les grilles de notation avec les Meilleurs Ouvriers de France.
+            {t("Nous intégrons actuellement les 15 premiers établissements pilotes et cohortes d'élèves pour calibrer les grilles de notation avec les Meilleurs Ouvriers de France.")}
           </p>
         </div>
 
@@ -119,17 +121,17 @@ export const ComingSoonPage: React.FC = () => {
               </div>
               <div>
                 <p className="text-xs font-mono uppercase tracking-wider text-gold-400 font-semibold">
-                  Offre sélectionnée
+                  {t('Offre sélectionnée')}
                 </p>
                 <h3 className="text-lg font-serif font-bold text-white">
                   {selectedPlan === 'school'
-                    ? 'Plan Hospitality School / Enterprise'
-                    : 'Plan Individual / Student'}
+                    ? t('Plan Hospitality School / Enterprise')
+                    : t('Plan Individual / Student')}
                 </h3>
                 <p className="text-xs text-slate-400">
                   {selectedPlan === 'school'
-                    ? 'Scénarios sur-mesure, gestion de flotte Vision Pro/Meta, grilles d’évaluation'
-                    : 'Accès individuel aux scénarios standards et entraînement illimité'}
+                    ? t('Scénarios sur-mesure, gestion de flotte Vision Pro/Meta, grilles d’évaluation')
+                    : t('Accès individuel aux scénarios standards et entraînement illimité')}
                 </p>
               </div>
             </div>
@@ -145,7 +147,7 @@ export const ComingSoonPage: React.FC = () => {
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                École / Établissement
+                {t('École / Établissement')}
               </button>
               <button
                 type="button"
@@ -156,7 +158,7 @@ export const ComingSoonPage: React.FC = () => {
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                Étudiant individuel
+                {t('Étudiant individuel')}
               </button>
             </div>
 
@@ -169,10 +171,10 @@ export const ComingSoonPage: React.FC = () => {
             
             <div className="mb-8">
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mb-2">
-                Rejoignez la liste d’attente prioritaire
+                {t('Rejoignez la liste d’attente prioritaire')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-300">
-                Remplissez ce formulaire pour être prioritaire lors des invitations aux sessions pilotes et recevoir les fiches techniques du moteur spatial.
+                {t('Remplissez ce formulaire pour être prioritaire lors des invitations aux sessions pilotes et recevoir les fiches techniques du moteur spatial.')}
               </p>
             </div>
 
@@ -181,7 +183,7 @@ export const ComingSoonPage: React.FC = () => {
               {/* Email Address (Required) */}
               <div>
                 <label htmlFor="email" className="block text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold mb-2">
-                  Adresse Email Institutionnelle ou Personnelle <span className="text-gold-400">*</span>
+                  {t('Adresse Email Institutionnelle ou Personnelle')} <span className="text-gold-400">*</span>
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -193,7 +195,7 @@ export const ComingSoonPage: React.FC = () => {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="directeur.pedagogique@ecole-hoteliere.com"
+                    placeholder={t('directeur.pedagogique@ecole-hoteliere.com')}
                     className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-white placeholder-slate-500 transition-all outline-none"
                   />
                 </div>
@@ -205,7 +207,7 @@ export const ComingSoonPage: React.FC = () => {
                 {/* Full Name */}
                 <div>
                   <label htmlFor="name" className="block text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold mb-2">
-                    Votre Nom & Prénom <span className="text-slate-400 font-normal">(Optionnel)</span>
+                    {t('Votre Nom & Prénom')} <span className="text-slate-400 font-normal">({t('Optionnel')})</span>
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -216,7 +218,7 @@ export const ComingSoonPage: React.FC = () => {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Jean-Marc Valmont"
+                      placeholder={t('Jean-Marc Valmont')}
                       className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-white placeholder-slate-500 transition-all outline-none"
                     />
                   </div>
@@ -225,7 +227,7 @@ export const ComingSoonPage: React.FC = () => {
                 {/* School Name */}
                 <div>
                   <label htmlFor="schoolName" className="block text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold mb-2">
-                    Nom de l'École ou Organisation <span className="text-slate-400 font-normal">(Optionnel)</span>
+                    {t("Nom de l'École ou Organisation")} <span className="text-slate-400 font-normal">({t('Optionnel')})</span>
                   </label>
                   <div className="relative">
                     <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
@@ -236,7 +238,7 @@ export const ComingSoonPage: React.FC = () => {
                       type="text"
                       value={schoolName}
                       onChange={(e) => setSchoolName(e.target.value)}
-                      placeholder="Institut Paul Bocuse / EHL / Ferrandi..."
+                      placeholder={t('Institut Paul Bocuse / EHL / Ferrandi...')}
                       className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-white placeholder-slate-500 transition-all outline-none"
                     />
                   </div>
@@ -247,7 +249,7 @@ export const ComingSoonPage: React.FC = () => {
               {/* Role selection */}
               <div>
                 <label htmlFor="role" className="block text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold mb-2">
-                  Votre Rôle <span className="text-slate-400 font-normal">(Optionnel)</span>
+                  {t('Votre Rôle')} <span className="text-slate-400 font-normal">({t('Optionnel')})</span>
                 </label>
                 <select
                   id="role"
@@ -255,26 +257,26 @@ export const ComingSoonPage: React.FC = () => {
                   onChange={(e) => setRole(e.target.value)}
                   className="w-full px-4 py-3.5 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-slate-200 transition-all outline-none"
                 >
-                  <option value="">Sélectionnez votre rôle...</option>
-                  <option value="directeur">Directeur(trice) Pédagogique / Directeur d'École</option>
-                  <option value="instructeur">Instructeur(trice) / Professeur de Service & Arts de la Table</option>
-                  <option value="etudiant">Étudiant(e) / Apprenti(e) en Hôtellerie-Restauration</option>
-                  <option value="maitre_hotel">Maître d’Hôtel / Sommelier en exercice</option>
-                  <option value="autre">Autre profession de l'hôtellerie</option>
+                  <option value="">{t('Sélectionnez votre rôle...')}</option>
+                  <option value="directeur">{t("Directeur(trice) Pédagogique / Directeur d'École")}</option>
+                  <option value="instructeur">{t('Instructeur(trice) / Professeur de Service & Arts de la Table')}</option>
+                  <option value="etudiant">{t('Étudiant(e) / Apprenti(e) en Hôtellerie-Restauration')}</option>
+                  <option value="maitre_hotel">{t('Maître d’Hôtel / Sommelier en exercice')}</option>
+                  <option value="autre">{t("Autre profession de l'hôtellerie")}</option>
                 </select>
               </div>
 
               {/* Optional Notes */}
               <div>
                 <label htmlFor="notes" className="block text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold mb-2">
-                  Avez-vous déjà du matériel ou des attentes précises ? <span className="text-slate-400 font-normal">(Optionnel)</span>
+                  {t('Avez-vous déjà du matériel ou des attentes précises ?')} <span className="text-slate-400 font-normal">({t('Optionnel')})</span>
                 </label>
                 <textarea
                   id="notes"
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Ex : Nous prévoyons une flotte de 4 Apple Vision Pro pour la rentrée de septembre..."
+                  placeholder={t('Ex : Nous prévoyons une flotte de 4 Apple Vision Pro pour la rentrée de septembre...')}
                   className="w-full px-4 py-3 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-white placeholder-slate-500 transition-all outline-none"
                 />
               </div>
@@ -284,13 +286,13 @@ export const ComingSoonPage: React.FC = () => {
                 data-testid="submit-waitlist"
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-gold w-full py-4 rounded-xl text-base font-bold flex items-center justify-center gap-2 group cursor-pointer shadow-gold-glow"
+                className="btn-gold group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-4 text-base font-semibold shadow-gold-glow"
               >
                 {isSubmitting ? (
-                  <span>Enregistrement en cours...</span>
+                  <span>{t('Enregistrement en cours...')}</span>
                 ) : (
                   <>
-                    <span>Rejoindre la Liste Prioritaire</span>
+                    <span>{t('Rejoindre la Liste Prioritaire')}</span>
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
                   </>
                 )}
@@ -299,11 +301,11 @@ export const ComingSoonPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 pt-2 font-mono">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  Aucune donnée revendue
+                  {t('Aucune donnée revendue')}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Calendar className="w-4 h-4 text-gold-400" />
-                  Démarrage des pilotes : Septembre
+                  {t('Démarrage des pilotes : Septembre')}
                 </span>
               </div>
 
@@ -321,39 +323,39 @@ export const ComingSoonPage: React.FC = () => {
             </div>
 
             <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">
-              Demande Validée avec Succès
+              {t('Demande Validée avec Succès')}
             </span>
 
             <h2 className="text-2xl sm:text-4xl font-serif font-bold text-white mt-2 mb-4">
-              Vous êtes sur la liste prioritaire !
+              {t('Vous êtes sur la liste prioritaire !')}
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed">
-              Merci <strong className="text-white">{submittedLead?.name || submittedLead?.email}</strong>. Votre candidature pour le <strong className="text-gold-400">{submittedLead?.plan === 'school' ? 'Plan École / Enterprise' : 'Plan Étudiant'}</strong> a bien été enregistrée.
+              {t('Merci')} <strong className="text-white">{submittedLead?.name || submittedLead?.email}</strong>. {t('Votre candidature pour le')} <strong className="text-gold-400">{submittedLead?.plan === 'school' ? t('Plan École / Enterprise') : t('Plan Étudiant')}</strong> {t('a bien été enregistrée.')}
             </p>
 
             {/* Next Steps Box */}
             <div className="max-w-md mx-auto p-5 rounded-2xl bg-midnight-950/80 border border-slate-800 text-left space-y-3 mb-8">
               <p className="text-xs font-mono uppercase tracking-wider text-gold-400 font-bold">
-                Prochaines étapes de déploiement :
+                {t('Prochaines étapes de déploiement :')}
               </p>
               <div className="flex items-start gap-3 text-xs text-slate-300">
                 <div className="w-4 h-4 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center shrink-0 mt-0.5 text-gold-400 text-[10px] font-bold">
                   1
                 </div>
-                <span>Validation technique de compatibilité de votre parc (Vision Pro / Meta).</span>
+                <span>{t('Validation technique de compatibilité de votre parc (Vision Pro / Meta).')}</span>
               </div>
               <div className="flex items-start gap-3 text-xs text-slate-300">
                 <div className="w-4 h-4 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center shrink-0 mt-0.5 text-gold-400 text-[10px] font-bold">
                   2
                 </div>
-                <span>Envoi des identifiants TestFlight / APK pour la rentrée.</span>
+                <span>{t('Envoi des identifiants TestFlight / APK pour la rentrée.')}</span>
               </div>
               <div className="flex items-start gap-3 text-xs text-slate-300">
                 <div className="w-4 h-4 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center shrink-0 mt-0.5 text-gold-400 text-[10px] font-bold">
                   3
                 </div>
-                <span>Accès au webinaire exclusif de prise en main avec les formateurs MOF.</span>
+                <span>{t('Accès au webinaire exclusif de prise en main avec les formateurs MOF.')}</span>
               </div>
             </div>
 
@@ -362,13 +364,13 @@ export const ComingSoonPage: React.FC = () => {
                 to="/"
                 className="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold shadow-gold-glow"
               >
-                Retour à l'accueil
+                {t("Retour à l'accueil")}
               </Link>
               <Link
                 to="/stats"
                 className="px-6 py-3.5 rounded-xl text-xs font-mono text-slate-300 bg-midnight-950 hover:bg-slate-900 border border-slate-800 hover:border-gold-500/40 transition-colors"
               >
-                Consulter les statistiques du test (/stats)
+                {t('Consulter les statistiques du test (/stats)')}
               </Link>
             </div>
 

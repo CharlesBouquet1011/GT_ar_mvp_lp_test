@@ -9,9 +9,11 @@ import {
 } from 'lucide-react';
 import { analytics } from '../utils/analytics';
 import { PlanType } from '../types';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const PlansPage: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [billingCycle, setBillingCycle] = useState<'annual' | 'monthly'>('annual');
 
   const handleSelectPlan = (planType: PlanType) => {
@@ -29,15 +31,15 @@ export const PlansPage: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-mono font-bold tracking-wider uppercase mb-4">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Offres & Licences Pédagogiques</span>
+            <span>{t('Offres & Licences Pédagogiques')}</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-serif font-black text-white mb-6">
-            Investissez dans l'excellence pratique de vos équipes
+            {t("Investissez dans l'excellence pratique de vos équipes")}
           </h1>
 
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            Choisissez l'offre adaptée à votre statut : licence personnelle pour les élèves et apprentis ou déploiement institutionnel complet avec flotte de casques et scénarios personnalisés.
+            {t("Choisissez l'offre adaptée à votre statut : licence personnelle pour les élèves et apprentis ou déploiement institutionnel complet avec flotte de casques et scénarios personnalisés.")}
           </p>
 
           {/* Billing toggle */}
@@ -50,7 +52,7 @@ export const PlansPage: React.FC = () => {
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Engagement Annuel Pédagogique <span className="ml-1 text-[11px] font-bold px-1.5 py-0.5 rounded bg-midnight-950 text-gold-300">-20%</span>
+              {t('Engagement Annuel Pédagogique')} <span className="ml-1 rounded bg-midnight-950 px-1.5 py-0.5 text-[11px] font-bold text-gold-300">-20%</span>
             </button>
             <button
               onClick={() => setBillingCycle('monthly')}
@@ -60,7 +62,7 @@ export const PlansPage: React.FC = () => {
                   : 'text-slate-400 hover:text-white'
               }`}
             >
-              Semestre Académique
+              {t('Semestre Académique')}
             </button>
           </div>
         </div>
@@ -78,15 +80,15 @@ export const PlansPage: React.FC = () => {
                   <GraduationCap className="w-6 h-6 text-gold-400" />
                 </div>
                 <span className="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300">
-                  Accès Autonome
+                  {t('Accès Autonome')}
                 </span>
               </div>
 
               <h2 className="text-2xl font-serif font-bold text-white mb-2">
-                Plan Individual / Student
+                {t('Plan Individual / Student')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 mb-6">
-                Pour étudiants d'écoles hôtelières, commis et maîtres d'hôtel souhaitant s'entraîner individuellement sur leur propre casque.
+                {t("Pour étudiants d'écoles hôtelières, commis et maîtres d'hôtel souhaitant s'entraîner individuellement sur leur propre casque.")}
               </p>
 
               {/* Price */}
@@ -95,17 +97,17 @@ export const PlansPage: React.FC = () => {
                   <span className="text-4xl sm:text-5xl font-serif font-bold text-white">
                     {billingCycle === 'annual' ? '29 €' : '39 €'}
                   </span>
-                  <span className="text-slate-400 text-sm">/ mois par étudiant</span>
+                  <span className="text-slate-400 text-sm">{t('/ mois par étudiant')}</span>
                 </div>
                 <p className="text-[11px] text-gold-400 mt-1 font-mono">
-                  {billingCycle === 'annual' ? 'Facturé annuellement (348 €/an)' : 'Facturé par semestre'}
+                  {t(billingCycle === 'annual' ? 'Facturé annuellement (348 €/an)' : 'Facturé par semestre')}
                 </p>
               </div>
 
               {/* Features List */}
               <div className="space-y-3 mb-8">
                 <p className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
-                  Inclus dans la licence individuelle :
+                  {t('Inclus dans la licence individuelle :')}
                 </p>
                 {[
                   'Accès illimité aux 15 scénarios standards (Dressage, Service, Débarrassage)',
@@ -117,7 +119,7 @@ export const PlansPage: React.FC = () => {
                 ].map((feat, i) => (
                   <div key={i} className="flex items-start gap-3 text-sm text-slate-300">
                     <Check className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-                    <span>{feat}</span>
+                    <span>{t(feat)}</span>
                   </div>
                 ))}
               </div>
@@ -128,13 +130,13 @@ export const PlansPage: React.FC = () => {
               <button
                 data-testid="select-plan-individual"
                 onClick={() => handleSelectPlan('individual')}
-                className="w-full py-4 rounded-xl text-sm font-bold text-slate-200 bg-midnight-800 hover:bg-midnight-700 hover:text-white border border-slate-700 hover:border-gold-500/50 transition-all flex items-center justify-center gap-2 group cursor-pointer"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-[#F5F5F7] py-4 text-sm font-bold text-[#1D1D1F] transition-all hover:border-[#0071E3]/40 hover:bg-white"
               >
-                <span>Select Plan — Accès Étudiant</span>
+                <span>{t('Select Plan — Accès Étudiant')}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
               <p className="text-center text-[11px] text-slate-400 mt-2 font-mono">
-                Réservation sans engagement immédiat
+                {t('Réservation sans engagement immédiat')}
               </p>
             </div>
           </div>
@@ -146,7 +148,7 @@ export const PlansPage: React.FC = () => {
             
             {/* Top Recommended Pill */}
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-midnight-950 text-xs font-bold tracking-wider uppercase font-mono shadow-md">
-              Recommandé pour Établissements & CFA
+              {t('Recommandé pour Établissements & CFA')}
             </div>
 
             <div>
@@ -155,34 +157,34 @@ export const PlansPage: React.FC = () => {
                   <Building2 className="w-6 h-6" />
                 </div>
                 <span className="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-xs font-mono text-gold-300 font-bold">
-                  Pilote Institutionnel
+                  {t('Pilote Institutionnel')}
                 </span>
               </div>
 
               <h2 className="text-2xl font-serif font-bold text-white mb-2">
-                Hospitality School / Enterprise
+                {t('Hospitality School / Enterprise')}
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 mb-6">
-                Pour écoles hôtelières, lycées professionnels, instituts de gastronomie et groupes de restauration haut de gamme.
+                {t('Pour écoles hôtelières, lycées professionnels, instituts de gastronomie et groupes de restauration haut de gamme.')}
               </p>
 
               {/* Price */}
               <div className="mb-8 p-4 rounded-2xl bg-midnight-950/80 border border-gold-500/30">
                 <div className="flex items-baseline gap-2">
                   <span className="text-4xl sm:text-5xl font-serif font-bold text-white text-gold-gradient">
-                    Sur-Mesure
+                    {t('Sur-Mesure')}
                   </span>
-                  <span className="text-slate-400 text-sm">/ établissement</span>
+                  <span className="text-slate-400 text-sm">{t('/ établissement')}</span>
                 </div>
                 <p className="text-[11px] text-gold-400 mt-1 font-mono">
-                  Dès 10 casques • Tarifs adaptés au nombre de cohortes d'élèves
+                  {t("Dès 10 casques • Tarifs adaptés au nombre de cohortes d'élèves")}
                 </p>
               </div>
 
               {/* Features List */}
               <div className="space-y-3 mb-8">
                 <p className="text-xs font-mono uppercase tracking-wider text-gold-400 font-bold">
-                  Tout le plan Étudiant, plus les outils École :
+                  {t('Tout le plan Étudiant, plus les outils École :')}
                 </p>
                 {[
                   'Éditeur Studio : Création de scénarios sur-mesure par les instructeurs',
@@ -197,7 +199,7 @@ export const PlansPage: React.FC = () => {
                     <div className="w-4 h-4 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3 text-gold-400" />
                     </div>
-                    <span className="font-medium">{feat}</span>
+                    <span className="font-medium">{t(feat)}</span>
                   </div>
                 ))}
               </div>
@@ -208,13 +210,13 @@ export const PlansPage: React.FC = () => {
               <button
                 data-testid="select-plan-school"
                 onClick={() => handleSelectPlan('school')}
-                className="btn-gold w-full py-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 group cursor-pointer shadow-gold-glow"
+                className="btn-gold group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-4 text-sm font-semibold shadow-gold-glow"
               >
-                <span>Select Plan — Candidater au Pilote École</span>
+                <span>{t('Select Plan — Candidater au Pilote École')}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
               <p className="text-center text-[11px] text-gold-300/80 mt-2 font-mono">
-                Priorité rentrée 2026/2027 • 15 établissements retenus
+                {t('Priorité rentrée 2026/2027 • 15 établissements retenus')}
               </p>
             </div>
           </div>
@@ -224,48 +226,48 @@ export const PlansPage: React.FC = () => {
         {/* Feature Comparison Table */}
         <div className="max-w-5xl mx-auto rounded-3xl bg-midnight-900/50 border border-slate-800 p-6 sm:p-8 mb-16">
           <h3 className="text-xl font-serif font-bold text-white mb-6 text-center">
-            Tableau Comparatif Détaillé
+            {t('Tableau Comparatif Détaillé')}
           </h3>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm text-slate-300">
               <thead>
                 <tr className="border-b border-slate-800 text-xs font-mono uppercase text-slate-400">
-                  <th className="py-3 px-4">Capacités & Modules</th>
-                  <th className="py-3 px-4 text-center">Individual / Student</th>
-                  <th className="py-3 px-4 text-center text-gold-400">School / Enterprise</th>
+                  <th className="py-3 px-4">{t('Capacités & Modules')}</th>
+                  <th className="py-3 px-4 text-center">{t('Individual / Student')}</th>
+                  <th className="py-3 px-4 text-center text-gold-400">{t('School / Enterprise')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/60 text-xs sm:text-sm">
                 <tr>
-                  <td className="py-3 px-4 font-medium text-white">Casques compatibles</td>
-                  <td className="py-3 px-4 text-center">Vision Pro, Quest 3</td>
-                  <td className="py-3 px-4 text-center text-gold-400 font-semibold">Vision Pro, Quest 3/Pro, Ray-Ban Meta</td>
+                  <td className="py-3 px-4 font-medium text-white">{t('Casques compatibles')}</td>
+                  <td className="py-3 px-4 text-center">{t('Vision Pro, Quest 3')}</td>
+                  <td className="py-3 px-4 text-center text-gold-400 font-semibold">{t('Vision Pro, Quest 3/Pro, Ray-Ban Meta')}</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-medium text-white">Scénarios standards inclus</td>
-                  <td className="py-3 px-4 text-center">15 modules</td>
-                  <td className="py-3 px-4 text-center text-gold-400 font-semibold">Bibliothèque complète (50+)</td>
+                  <td className="py-3 px-4 font-medium text-white">{t('Scénarios standards inclus')}</td>
+                  <td className="py-3 px-4 text-center">{t('15 modules')}</td>
+                  <td className="py-3 px-4 text-center text-gold-400 font-semibold">{t('Bibliothèque complète (50+)')}</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-medium text-white">Création de scénarios personnalisés</td>
-                  <td className="py-3 px-4 text-center text-slate-600">—</td>
-                  <td className="py-3 px-4 text-center text-emerald-400 font-bold">✓ Illimité via Studio</td>
+                  <td className="py-3 px-4 font-medium text-white">{t('Création de scénarios personnalisés')}</td>
+                  <td className="py-3 px-4 text-center text-slate-600">{t('—')}</td>
+                  <td className="py-3 px-4 text-center text-emerald-400 font-bold">{t('✓ Illimité via Studio')}</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-medium text-white">Grilles d'évaluation sur-mesure</td>
-                  <td className="py-3 px-4 text-center text-slate-600">—</td>
-                  <td className="py-3 px-4 text-center text-emerald-400 font-bold">✓ Intégrées aux référentiels</td>
+                  <td className="py-3 px-4 font-medium text-white">{t("Grilles d'évaluation sur-mesure")}</td>
+                  <td className="py-3 px-4 text-center text-slate-600">{t('—')}</td>
+                  <td className="py-3 px-4 text-center text-emerald-400 font-bold">{t('✓ Intégrées aux référentiels')}</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-medium text-white">Gestion de flotte multi-casques</td>
-                  <td className="py-3 px-4 text-center text-slate-600">—</td>
-                  <td className="py-3 px-4 text-center text-emerald-400 font-bold">✓ MDM Pédagogique</td>
+                  <td className="py-3 px-4 font-medium text-white">{t('Gestion de flotte multi-casques')}</td>
+                  <td className="py-3 px-4 text-center text-slate-600">{t('—')}</td>
+                  <td className="py-3 px-4 text-center text-emerald-400 font-bold">{t('✓ MDM Pédagogique')}</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 font-medium text-white">Analytics de cohorte en temps réel</td>
-                  <td className="py-3 px-4 text-center text-slate-600">—</td>
-                  <td className="py-3 px-4 text-center text-emerald-400 font-bold">✓ Tableau de bord classe</td>
+                  <td className="py-3 px-4 font-medium text-white">{t('Analytics de cohorte en temps réel')}</td>
+                  <td className="py-3 px-4 text-center text-slate-600">{t('—')}</td>
+                  <td className="py-3 px-4 text-center text-emerald-400 font-bold">{t('✓ Tableau de bord classe')}</td>
                 </tr>
               </tbody>
             </table>
@@ -275,14 +277,14 @@ export const PlansPage: React.FC = () => {
         {/* FAQ Preview */}
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-slate-400 text-sm mb-4">
-            Vous avez des questions sur l'équipement matériel ou le financement de la formation professionnelle ?
+            {t("Vous avez des questions sur l'équipement matériel ou le financement de la formation professionnelle ?")}
           </p>
           <Link
             to="/coming-soon?plan=school"
             onClick={() => analytics.trackSelectPlan('school', 'plans_faq_link')}
             className="text-gold-400 hover:text-gold-300 font-semibold text-sm underline underline-offset-4"
           >
-            Contactez notre responsable pédagogique pour une démonstration privée →
+            {t('Contactez notre responsable pédagogique pour une démonstration privée →')}
           </Link>
         </div>
 

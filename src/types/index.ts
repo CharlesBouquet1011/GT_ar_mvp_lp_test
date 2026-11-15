@@ -7,7 +7,8 @@ export type AnalyticsEventType =
   | 'select_plan'
   | 'submit_waitlist'
   | 'view_use_case'
-  | 'explore_phase';
+  | 'explore_phase'
+  | 'change_language';
 
 export interface AnalyticsEvent {
   id: string;

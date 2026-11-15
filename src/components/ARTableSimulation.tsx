@@ -12,12 +12,14 @@ import {
   Flame,
   ShieldCheck
 } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface ARTableSimulationProps {
   progress: number; // 0 to 1
 }
 
 export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({ progress }) => {
+  const { t } = useLanguage();
   // Clamp progress between 0 and 1
   const p = Math.min(Math.max(progress, 0), 1);
 
@@ -360,7 +362,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
               
               <rect x="670" y="500" width="140" height="22" rx="4" fill="#07172C" stroke="#B59449" strokeWidth="0.8" />
               <text x="740" y="515" textAnchor="middle" fill="#E5D19C" fontFamily="monospace" fontSize="10">
-                Axe de base : 2.0 cm
+                {t('Axe de base : 2.0 cm')}
               </text>
             </g>
 
@@ -384,7 +386,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
 
               <rect x="600" y="145" width="125" height="22" rx="4" fill="#07172C" stroke="#38BDF8" strokeWidth="0.8" />
               <text x="662.5" y="160" textAnchor="middle" fill="#38BDF8" fontFamily="monospace" fontSize="10">
-                Axe Verrerie : 45°
+                {t('Axe Verrerie : 45°')}
               </text>
             </g>
 
@@ -424,13 +426,13 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
                 <text x="22" y="30" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="bold">!</text>
                 
                 <text x="40" y="24" fill="#EF4444" fontFamily="monospace" fontSize="11" fontWeight="bold">
-                  ERREUR D’ALIGNEMENT : -1.5 cm
+                  {t('ERREUR D’ALIGNEMENT : -1.5 cm')}
                 </text>
                 <text x="40" y="40" fill="#FCA5A5" fontSize="10" fontFamily="sans-serif">
-                  Écart axe diagonal non conforme
+                  {t('Écart axe diagonal non conforme')}
                 </text>
                 <text x="40" y="56" fill="#94A3B8" fontSize="9" fontFamily="monospace">
-                  Correction haptique assistée...
+                  {t('Correction haptique assistée...')}
                 </text>
 
                 {/* Arrow Vector pointing from misaligned to target */}
@@ -447,13 +449,13 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
                 <text x="22" y="28" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="bold">✓</text>
 
                 <text x="40" y="24" fill="#10B981" fontFamily="monospace" fontSize="12" fontWeight="bold">
-                  ALIGNEMENT VALIDÉ
+                  {t('ALIGNEMENT VALIDÉ')}
                 </text>
                 <text x="40" y="40" fill="#A7F3D0" fontSize="10" fontFamily="sans-serif">
-                  Tolérance Palace respectée (±0.0 mm)
+                  {t('Tolérance Palace respectée (±0.0 mm)')}
                 </text>
                 <text x="40" y="54" fill="#D1FAE5" fontSize="9" fontFamily="monospace">
-                  Geste enregistré en mémoire
+                  {t('Geste enregistré en mémoire')}
                 </text>
               </g>
             )}
@@ -471,29 +473,29 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
         <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
         <span className="font-bold text-gold-400 shrink-0">XR :</span>
         <span className="text-white truncate max-w-[200px] sm:max-w-none">
-          {phaseIndex === 0 && '01. PREPARE — Repères 6DoF'}
-          {phaseIndex === 1 && '02. REHEARSE — Correction'}
-          {phaseIndex === 2 && '03. PERFORM — Réel'}
-          {phaseIndex === 3 && '04. REVIEW — Fiche'}
+          {phaseIndex === 0 && t('01. PREPARE — Repères 6DoF')}
+          {phaseIndex === 1 && t('02. REHEARSE — Correction')}
+          {phaseIndex === 2 && t('03. PERFORM — Réel')}
+          {phaseIndex === 3 && t('04. REVIEW — Fiche')}
         </span>
       </div>
 
       {/* PHASE 3 (PERFORM) : SERVICE TIMER CARD (Non-overlapping on mobile) */}
       {p >= 0.5 && p < 0.75 && (
-        <div className="absolute bottom-16 lg:top-1/2 lg:-translate-y-1/2 lg:bottom-auto right-4 sm:right-6 z-20 w-[min(280px,calc(100vw-2rem))] p-4 sm:p-5 rounded-2xl bg-midnight-950/95 border-2 border-emerald-500/50 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-right duration-300">
+        <div className="absolute bottom-16 right-4 z-20 hidden w-[min(280px,calc(100vw-2rem))] rounded-2xl border-2 border-emerald-500/50 bg-midnight-950/95 p-4 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-right duration-300 sm:right-6 sm:p-5 lg:bottom-auto lg:top-1/2 lg:block lg:-translate-y-1/2">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-emerald-400" />
-              <span className="text-xs font-mono font-bold uppercase text-white">Chronomètre de Service</span>
+              <span className="text-xs font-mono font-bold uppercase text-white">{t('Chronomètre de Service')}</span>
             </div>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-              Live Salle
+              {t('Live Salle')}
             </span>
           </div>
 
           <div className="space-y-3">
             <div>
-              <p className="text-[11px] text-slate-400 font-mono">Temps d'exécution :</p>
+              <p className="text-[11px] text-slate-400 font-mono">{t("Temps d'exécution :")}</p>
               <p className="text-3xl font-mono font-black text-emerald-400 tracking-tight">
                 01:42
               </p>
@@ -501,19 +503,19 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
 
             <div className="p-2.5 rounded-xl bg-midnight-900 border border-slate-800 space-y-1">
               <div className="flex justify-between text-xs font-mono">
-                <span className="text-slate-400">Objectif Palace :</span>
+                <span className="text-slate-400">{t('Objectif Palace :')}</span>
                 <span className="font-bold text-white">&lt; 02:00</span>
               </div>
               <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div className="h-full bg-emerald-400 rounded-full" style={{ width: '85%' }} />
               </div>
               <p className="text-[10px] text-emerald-300 font-mono">
-                ✓ Cadence optimale atteinte (-18s d'avance)
+                {t("✓ Cadence optimale atteinte (-18s d'avance)")}
               </p>
             </div>
 
             <p className="text-[11px] text-slate-300 italic">
-              « L'élève reproduit sans hésitation la gestuelle mémorisée en réalité mixte. »
+              {t('« L’élève reproduit sans hésitation la gestuelle mémorisée en réalité mixte. »')}
             </p>
           </div>
         </div>
@@ -522,7 +524,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
       {/* PHASE 4 (REVIEW) : INSTRUCTOR SCORECARD (Scrollable on small mobile heights) */}
       {p >= 0.75 && (
         <div 
-          className="absolute inset-0 flex items-center justify-center p-4 z-30 transition-all duration-500"
+          className="absolute inset-0 z-30 hidden items-center justify-center p-4 transition-all duration-500 lg:flex"
           style={{ opacity: Math.min((p - 0.75) * 4, 1) }}
         >
           <div className="w-full max-w-lg p-5 sm:p-8 rounded-3xl bg-midnight-950/95 border-2 border-gold-500/80 shadow-[0_0_50px_rgba(181,148,73,0.35)] backdrop-blur-2xl max-h-[82vh] overflow-y-auto">
@@ -535,15 +537,15 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
                 </div>
                 <div>
                   <h4 className="text-sm font-serif font-bold text-white">
-                    Fiche d'Évaluation Instructeur
+                    {t("Fiche d'Évaluation Instructeur")}
                   </h4>
                   <p className="text-[11px] font-mono text-gold-400">
-                    Protocole Concours & Palace 3*
+                    {t('Protocole Concours & Palace 3*')}
                   </p>
                 </div>
               </div>
               <div className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-mono font-bold border border-emerald-500/40">
-                Prêt pour le service
+                {t('Prêt pour le service')}
               </div>
             </div>
 
@@ -551,7 +553,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
             <div className="grid grid-cols-2 gap-4 mb-5 p-4 rounded-2xl bg-midnight-900/90 border border-slate-800">
               <div>
                 <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                  Score d'Excellence :
+                  {t('Score d’Excellence :')}
                 </p>
                 <div className="flex items-baseline gap-1 mt-1">
                   <span className="text-4xl sm:text-5xl font-serif font-black text-gold-400">
@@ -563,13 +565,13 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
 
               <div className="flex flex-col justify-center border-l border-slate-800 pl-4">
                 <p className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                  Gain de Pratique :
+                  {t('Gain de Pratique :')}
                 </p>
                 <p className="text-2xl sm:text-3xl font-serif font-black text-emerald-400 mt-1">
                   -40%
                 </p>
                 <p className="text-[11px] text-slate-400 font-mono">
-                  de gestes répétés parasites
+                  {t('de gestes répétés parasites')}
                 </p>
               </div>
             </div>
@@ -578,7 +580,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
             <div className="space-y-2.5 mb-6 text-xs">
               <div>
                 <div className="flex justify-between font-mono mb-1 text-slate-300">
-                  <span>Précision d'alignement & symétrie (±1mm)</span>
+                  <span>{t("Précision d'alignement & symétrie (±1mm)")}</span>
                   <span className="font-bold text-gold-300">98 / 100</span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -588,7 +590,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
 
               <div>
                 <div className="flex justify-between font-mono mb-1 text-slate-300">
-                  <span>Temps de dressage (01:42 vs 02:00)</span>
+                  <span>{t('Temps de dressage (01:42 vs 02:00)')}</span>
                   <span className="font-bold text-emerald-400">95 / 100</span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -598,7 +600,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
 
               <div>
                 <div className="flex justify-between font-mono mb-1 text-slate-300">
-                  <span>Posture et fluidité de pose</span>
+                  <span>{t('Posture et fluidité de pose')}</span>
                   <span className="font-bold text-purple-400">96 / 100</span>
                 </div>
                 <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -611,9 +613,9 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
             <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400 font-mono">
               <span className="flex items-center gap-1.5 text-emerald-400">
                 <ShieldCheck className="w-4 h-4" />
-                Grille conforme référentiel d’État
+                {t('Grille conforme référentiel d’État')}
               </span>
-              <span className="text-gold-400">Validation : Reçu avec félicitations</span>
+              <span className="text-gold-400">{t('Validation : Reçu avec félicitations')}</span>
             </div>
 
           </div>
@@ -621,9 +623,9 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
       )}
 
       {/* Bottom Phase Indicator Bar */}
-      <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between px-4 py-2 rounded-xl bg-midnight-950/80 border border-slate-800 text-[11px] font-mono text-slate-400 backdrop-blur-md overflow-x-auto">
-        <span className="shrink-0">Progression : {Math.round(p * 100)}%</span>
-        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+      <div className="absolute bottom-2 left-2 right-2 z-20 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-xl border border-slate-800 bg-midnight-950/80 px-2 py-2 text-[9px] font-mono text-slate-400 backdrop-blur-md sm:bottom-4 sm:left-4 sm:right-4 sm:flex-nowrap sm:px-4 sm:text-[11px]">
+        <span className="shrink-0">{t('Progression :')} {Math.round(p * 100)}%</span>
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 sm:flex-nowrap sm:gap-4">
           <span className={phaseIndex === 0 ? 'text-sky-400 font-bold' : ''}>1. Prep</span>
           <span className={phaseIndex === 1 ? 'text-gold-400 font-bold' : ''}>2. Rehrs</span>
           <span className={phaseIndex === 2 ? 'text-emerald-400 font-bold' : ''}>3. Perf</span>

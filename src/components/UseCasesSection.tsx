@@ -12,6 +12,7 @@ import {
   Clock
 } from 'lucide-react';
 import { analytics } from '../utils/analytics';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface UseCase {
   id: string;
@@ -165,6 +166,7 @@ const USE_CASES: UseCase[] = [
 ];
 
 export const UseCasesSection: React.FC = () => {
+  const { t } = useLanguage();
   const [selectedId, setSelectedId] = useState<string>(USE_CASES[0].id);
 
   const activeUseCase = USE_CASES.find((uc) => uc.id === selectedId) || USE_CASES[0];
@@ -175,7 +177,7 @@ export const UseCasesSection: React.FC = () => {
   };
 
   return (
-    <section id="use-cases" className="py-28 bg-midnight-950 relative border-t border-gold-600/15 overflow-hidden">
+    <section id="use-cases" className="relative overflow-hidden border-t border-black/[0.06] bg-[#FBFBFD] py-28">
       
       {/* Background spatial glow */}
       <div className="absolute top-1/4 -left-48 w-96 h-96 bg-gold-600/5 rounded-full blur-3xl pointer-events-none" />
@@ -187,13 +189,13 @@ export const UseCasesSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/25 text-gold-400 text-xs font-mono font-bold tracking-wider uppercase mb-4">
             <Compass className="w-3.5 h-3.5" />
-            <span>Cas d'Usage Pédagogiques Clés</span>
+            <span>{t("Cas d'Usage Pédagogiques Clés")}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white mb-6">
-            Des simulations immersives conçues pour l’exigence des Palaces
+            {t('Des simulations immersives conçues pour l’exigence des Palaces')}
           </h2>
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            De la rigueur géométrique du dressage au tumulte d’un service complet, nos scénarios XR reproduisent fidèlement la réalité sans mobiliser les restaurants d’application en permanence.
+            {t('De la rigueur géométrique du dressage au tumulte d’un service complet, nos scénarios XR reproduisent fidèlement la réalité sans mobiliser les restaurants d’application en permanence.')}
           </p>
         </div>
 
@@ -229,17 +231,17 @@ export const UseCasesSection: React.FC = () => {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="text-[11px] font-mono uppercase tracking-wider text-gold-400 font-semibold">
-                        {uc.badge}
+                        {t(uc.badge)}
                       </span>
                       <span className="text-[11px] text-slate-400 font-mono">
-                        {uc.difficulty}
+                        {t(uc.difficulty)}
                       </span>
                     </div>
                     <h3 className={`text-base font-serif font-bold truncate ${isSelected ? 'text-white' : 'text-slate-300'}`}>
-                      {uc.title}
+                      {t(uc.title)}
                     </h3>
                     <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
-                      {uc.subtitle}
+                      {t(uc.subtitle)}
                     </p>
                   </div>
 
@@ -261,40 +263,40 @@ export const UseCasesSection: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-6 border-b border-slate-800">
                 <div>
                   <span className="text-xs font-mono font-bold tracking-widest text-gold-400 uppercase">
-                    Scénario Sélectionné
+                    {t('Scénario Sélectionné')}
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white mt-1">
-                    {activeUseCase.title}
+                    {t(activeUseCase.title)}
                   </h3>
                   <p className="text-gold-300 text-sm mt-0.5">
-                    {activeUseCase.subtitle}
+                    {t(activeUseCase.subtitle)}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <div className="px-3 py-1.5 rounded-lg bg-midnight-900 border border-slate-700 text-xs font-mono text-slate-300 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5 text-gold-400" />
-                    <span>{activeUseCase.timeEstimate}</span>
+                    <span>{t(activeUseCase.timeEstimate)}</span>
                   </div>
                 </div>
               </div>
 
               {/* Description */}
               <p className="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
-                {activeUseCase.description}
+                {t(activeUseCase.description)}
               </p>
 
               {/* Objectives List */}
               <div className="space-y-2.5 mb-8">
                 <p className="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
-                  Objectifs Pédagogiques Évalués :
+                  {t('Objectifs Pédagogiques Évalués :')}
                 </p>
                 {activeUseCase.objectives.map((obj, oIdx) => (
                   <div key={oIdx} className="flex items-start gap-3 text-sm text-slate-300">
                     <div className="w-5 h-5 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
                       <Check className="w-3 h-3 text-emerald-400" />
                     </div>
-                    <span>{obj}</span>
+                    <span>{t(obj)}</span>
                   </div>
                 ))}
               </div>
@@ -305,11 +307,11 @@ export const UseCasesSection: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="text-xs font-mono font-bold uppercase text-slate-300">
-                      {activeUseCase.mockHud.title}
+                      {t(activeUseCase.mockHud.title)}
                     </span>
                   </div>
                   <span className="text-[10px] font-mono text-gold-400/90 bg-gold-500/10 px-2 py-0.5 rounded border border-gold-500/20">
-                    {activeUseCase.headsetSupport}
+                    {t(activeUseCase.headsetSupport)}
                   </span>
                 </div>
 
@@ -317,9 +319,9 @@ export const UseCasesSection: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                   {activeUseCase.mockHud.metrics.map((m, mIdx) => (
                     <div key={mIdx} className="p-3 rounded-xl bg-midnight-900/80 border border-slate-800">
-                      <p className="text-[11px] text-slate-400 font-mono">{m.name}</p>
+                      <p className="text-[11px] text-slate-400 font-mono">{t(m.name)}</p>
                       <p className="text-sm font-bold text-white font-serif mt-1 text-gold-200">
-                        {m.val}
+                        {t(m.val)}
                       </p>
                     </div>
                   ))}
@@ -328,7 +330,7 @@ export const UseCasesSection: React.FC = () => {
                 {/* Hint banner */}
                 <div className="p-3 rounded-lg bg-gold-500/10 border border-gold-500/20 text-xs text-gold-300 italic flex items-center gap-2">
                   <Volume2 className="w-4 h-4 shrink-0 text-gold-400" />
-                  <span>Prompt vocal instructeur : {activeUseCase.mockHud.hint}</span>
+                  <span>{t('Prompt vocal instructeur :')} {t(activeUseCase.mockHud.hint)}</span>
                 </div>
               </div>
 
