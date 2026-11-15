@@ -5,12 +5,8 @@
       "destination": "https://eu-assets.i.posthog.com/static/:path*"
     },
     {
-      "source": "/ingest/decide",
-      "destination": "https://eu.i.posthog.com/decide"
-    },
-    {
-      "source": "/ingest/decide/:path*",
-      "destination": "https://eu.i.posthog.com/decide/:path*"
+      "source": "/ingest/:path*/",
+      "destination": "https://eu.i.posthog.com/:path*/"
     },
     {
       "source": "/ingest/:path*",
