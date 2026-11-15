@@ -1,8 +1,21 @@
 import posthog from 'posthog-js';
 import { AnalyticsEvent, AnalyticsEventType, FunnelStats, PlanType, WaitlistLead } from '../types';
 
-const STORAGE_KEY_EVENTS = 'virtuohost_analytics_events_v1';
-const STORAGE_KEY_LEADS = 'virtuohost_leads_v1';
+const LEGACY_TRACKING_STORAGE_KEYS = [
+  'virtuohost_analytics_events_v1',
+  'virtuohost_leads_v1',
+  'virtuohost_session_id',
+];
+
+if (typeof window !== 'undefined') {
+  for (const key of LEGACY_TRACKING_STORAGE_KEYS) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch (error) {
+      console.warn(`[Analytics] Could not remove legacy storage key "${key}":`, error);
+    }
+  }
+}
 
 function getSessionId(): string {
   return 'sess_' + Math.random().toString(36).substring(2, 9) + '_' + Date.now();
@@ -50,6 +63,8 @@ if (typeof window !== 'undefined') {
 class AnalyticsService {
   private sessionId: string;
   private milestoneReached: Set<number> = new Set();
+  private events: AnalyticsEvent[] = [];
+  private leads: WaitlistLead[] = [];
 
   constructor() {
     this.sessionId = typeof window !== 'undefined' ? getSessionId() : 'ssr';
@@ -57,7 +72,7 @@ class AnalyticsService {
 
   /**
    * Main tracking method:
-   * Dispatches event simultaneously to PostHog and localStorage
+   * Dispatches event to PostHog and keeps it in memory for the current page session.
    */
   public track(name: AnalyticsEventType, properties: Record<string, any> = {}): AnalyticsEvent {
     const event: AnalyticsEvent = {
@@ -72,10 +87,8 @@ class AnalyticsService {
       userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
     };
 
-    // 1. Local Storage persistence (for /stats dashboard)
-    this.saveEventLocally(event);
+    this.addEventInMemory(event);
 
-    // 2. PostHog forwarding if key is configured
     if (posthogReady) {
       try {
         posthog.capture(name, event.properties);
@@ -84,7 +97,6 @@ class AnalyticsService {
       }
     }
 
-    // 3. Console logger in dev mode
     if (import.meta.env.DEV) {
       console.log(
         `%c[Analytics] 📊 ${name}`,
@@ -93,7 +105,6 @@ class AnalyticsService {
       );
     }
 
-    // 4. Dispatch event for UI listeners (e.g. /stats page real-time refresh)
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('virtuohost_analytics_event', { detail: event }));
     }
@@ -153,82 +164,37 @@ class AnalyticsService {
   public trackSubmitWaitlist(lead: WaitlistLead) {
     this.saveLead(lead);
 
-    // If PostHog is initialized, identify the lead
-    if (posthogReady && lead.email) {
-      try {
-        posthog.identify(lead.email, {
-          email: lead.email,
-          name: lead.name,
-          school: lead.schoolName,
-          role: lead.role,
-          plan: lead.plan,
-        });
-      } catch (e) {
-        console.warn('[Analytics] PostHog identify error:', e);
-      }
-    }
-
     return this.track('submit_waitlist', {
       plan_type: lead.plan,
       has_school_name: Boolean(lead.schoolName),
       has_role: Boolean(lead.role),
-      lead_id: lead.id,
       email: lead.email,
+      name: lead.name,
       school_name: lead.schoolName,
+      role: lead.role,
+      notes: lead.notes,
     });
   }
 
-  // --- Local Storage Management ---
-
-  private saveEventLocally(event: AnalyticsEvent) {
-    if (typeof window === 'undefined') return;
-    try {
-      const localEvent = (storedEvent: AnalyticsEvent) => {
-        const eventWithoutSessionId = { ...storedEvent, properties: { ...storedEvent.properties } };
-        delete eventWithoutSessionId.properties.sessionId;
-        return eventWithoutSessionId;
-      };
-
-      const existing = this.getEvents().map(localEvent);
-      existing.unshift(localEvent(event));
-      // Keep up to 500 events
-      const trimmed = existing.slice(0, 500);
-      localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(trimmed));
-    } catch (e) {
-      console.warn('Could not save analytics event to localStorage', e);
-    }
+  private addEventInMemory(event: AnalyticsEvent) {
+    this.events.unshift(event);
+    this.events = this.events.slice(0, 500);
   }
 
   public getEvents(): AnalyticsEvent[] {
-    if (typeof window === 'undefined') return [];
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_EVENTS);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
+    return [...this.events];
   }
 
   public saveLead(lead: WaitlistLead) {
-    if (typeof window === 'undefined') return;
-    try {
-      const leads = this.getLeads();
-      leads.unshift(lead);
-      localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(leads));
+    this.leads.unshift(lead);
+    this.leads = this.leads.slice(0, 500);
+    if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('virtuohost_lead_saved', { detail: lead }));
-    } catch (e) {
-      console.warn('Could not save lead to localStorage', e);
     }
   }
 
   public getLeads(): WaitlistLead[] {
-    if (typeof window === 'undefined') return [];
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY_LEADS);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
+    return [...this.leads];
   }
 
   public getFunnelStats(): FunnelStats {
@@ -273,11 +239,12 @@ class AnalyticsService {
   }
 
   public clearAll() {
-    if (typeof window === 'undefined') return;
-    localStorage.removeItem(STORAGE_KEY_EVENTS);
-    localStorage.removeItem(STORAGE_KEY_LEADS);
+    this.events = [];
+    this.leads = [];
     this.milestoneReached.clear();
-    window.dispatchEvent(new CustomEvent('virtuohost_analytics_event'));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('virtuohost_analytics_event'));
+    }
   }
 
   public seedDemoData() {
@@ -385,7 +352,7 @@ class AnalyticsService {
     ];
 
     for (const evt of sampleEvents) {
-      this.saveEventLocally(evt);
+      this.addEventInMemory(evt);
     }
   }
 }

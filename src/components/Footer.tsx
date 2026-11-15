@@ -101,7 +101,9 @@ export const Footer: React.FC = () => {
         <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
           <p>{t("© 2026 Aurelia XR — Initiative étudiante d'innovation pédagogique. Tous droits réservés.")}</p>
           <div className="flex items-center gap-6">
-            <span>{t('Confidentialité Pédagogique')}</span>
+            <Link to="/privacy" className="hover:text-gold-300 transition-colors">
+              {t('Confidentialité Pédagogique')}
+            </Link>
             <span>{t("Conditions d'Expérimentation Pilote")}</span>
             <span className="text-gold-500/80">“{t('Learning, by doing.')}”</span>
           </div>

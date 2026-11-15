@@ -6,6 +6,7 @@ import { HomePage } from './pages/HomePage';
 import { PlansPage } from './pages/PlansPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 import { StatsPage } from './pages/StatsPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { analytics } from './utils/analytics';
 import { LanguageProvider } from './contexts/LanguageContext';
 
@@ -38,6 +39,7 @@ export function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/plans" element={<PlansPage />} />
               <Route path="/coming-soon" element={<ComingSoonPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/stats" element={<StatsPage />} />
               <Route path="*" element={<HomePage />} />
             </Routes>

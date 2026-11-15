@@ -55,7 +55,7 @@ export const StatsPage: React.FC = () => {
   }, []);
 
   const handleClear = () => {
-    if (window.confirm(t('Voulez-vous vraiment réinitialiser toutes les données de tracking locales ?'))) {
+    if (window.confirm(t('Voulez-vous vraiment effacer les événements et les candidatures conservés en mémoire ?'))) {
       analytics.clearAll();
       refreshData();
     }
@@ -98,7 +98,7 @@ export const StatsPage: React.FC = () => {
               </h1>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 font-mono">
-              {t('Suivi en direct sans backend (Local Storage + PostHog Ready) • Dernière synchro :')} {lastRefreshed.toLocaleTimeString(language === 'fr' ? 'fr-FR' : 'en-US')}
+              {t('Suivi en direct en mémoire (PostHog opérationnel) • Dernière synchronisation :')} {lastRefreshed.toLocaleTimeString(language === 'fr' ? 'fr-FR' : 'en-US')}
             </p>
           </div>
 

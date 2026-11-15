@@ -60,12 +60,31 @@ async function runE2ETest() {
       console.error(`[Browser Uncaught Error]`, err.message);
     });
 
+    await page.evaluateOnNewDocument(() => {
+      localStorage.setItem('virtuohost_analytics_events_v1', '[]');
+      localStorage.setItem('virtuohost_leads_v1', '[]');
+      localStorage.setItem('virtuohost_session_id', 'legacy');
+      window.__virtuohostAnalyticsEventNames = [];
+      window.addEventListener('virtuohost_analytics_event', (event) => {
+        if (event.detail?.name) {
+          window.__virtuohostAnalyticsEventNames.push(event.detail.name);
+        }
+      });
+    });
+
     // -------------------------------------------------------------
     // ÉTAPE 1 : Chargement de la page d'accueil (/)
     // -------------------------------------------------------------
     console.log('\n--- 1. TEST PAGE ACCUEIL (/) ---');
     await page.goto(BASE_URL, { waitUntil: 'networkidle0' });
-    
+
+    const initialTrackingStorageKeys = await page.evaluate(() =>
+      Object.keys(localStorage).filter((key) => /analytics|leads|session/i.test(key))
+    );
+    if (initialTrackingStorageKeys.length > 0) {
+      throw new Error(`Clés locales de suivi inattendues au chargement : ${initialTrackingStorageKeys.join(', ')}`);
+    }
+
     const pageTitle = await page.title();
     console.log(`Titre de page: "${pageTitle}"`);
     if (!pageTitle.includes('Aurelia XR')) {
@@ -159,6 +178,10 @@ async function runE2ETest() {
     // -------------------------------------------------------------
     console.log('\n--- 5. TEST SOUMISSION FORMULAIRE LISTE D\'ATTENTE ---');
     await page.waitForSelector('#email');
+    const frenchConsentNotice = await page.$eval('form > p', (element) => element.innerText);
+    if (!frenchConsentNotice.includes('Vous pouvez demander leur suppression à tout moment')) {
+      throw new Error('La mention française de confidentialité est absente du formulaire.');
+    }
     await page.type('#email', 'direction.hotellerie@academie-prestige.fr');
     await page.type('#name', 'Professeur Édouard de Saint-Germain');
     await page.type('#schoolName', 'École Supérieure des Arts de la Table');
@@ -176,34 +199,37 @@ async function runE2ETest() {
     );
     console.log('✅ Soumission confirmée avec affichage du message de confirmation.');
 
+    const trackingStorageKeys = await page.evaluate(() =>
+      Object.keys(localStorage).filter((key) => /analytics|leads|session/i.test(key))
+    );
+    if (trackingStorageKeys.length > 0) {
+      throw new Error(`Clés locales de suivi inattendues : ${trackingStorageKeys.join(', ')}`);
+    }
+    console.log('✅ Aucune clé localStorage analytique ou de candidatures après soumission.');
+
     // -------------------------------------------------------------
-    // ÉTAPE 6 : Vérification du panneau /stats
+    // ÉTAPE 6 : Vérification du funnel en mémoire et du panneau /stats
     // -------------------------------------------------------------
     console.log('\n--- 6. TEST VÉRIFICATION DU PANNEAU /stats ---');
-    await page.goto(`${BASE_URL}/stats`, { waitUntil: 'networkidle0' });
+    const recordedEventNames = await page.evaluate(() => window.__virtuohostAnalyticsEventNames);
+    console.log('Événements capturés dans le funnel:', [...new Set(recordedEventNames)]);
 
-    const statsText = await page.evaluate(() => document.body.innerText);
-
-    if (!statsText.includes('direction.hotellerie@academie-prestige.fr')) {
-      throw new Error("Le lead soumis n'apparaît pas sur /stats");
-    }
-    console.log('✅ Lead bien visible dans le tableau des candidatures sur /stats.');
-
-    const statsData = await page.evaluate(() => {
-      const raw = localStorage.getItem('virtuohost_analytics_events_v1');
-      return raw ? JSON.parse(raw) : [];
-    });
-
-    const recordedEventNames = [...new Set(statsData.map((e) => e.name))];
-    console.log('Événements capturés dans le funnel:', recordedEventNames);
-
-    const requiredEvents = ['page_view', 'click_get_now', 'select_plan', 'submit_waitlist'];
+    const requiredEvents = ['page_view', 'scroll_milestone', 'click_get_now', 'select_plan', 'submit_waitlist'];
     for (const req of requiredEvents) {
       if (!recordedEventNames.includes(req)) {
         throw new Error(`Événement requis non trouvé : ${req}`);
       }
     }
-    console.log('✅ Tous les événements clés sont validés dans le tracking.');
+
+    await page.evaluate(() => {
+      window.history.pushState({}, '', '/stats');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await page.waitForFunction(
+      () => document.body.innerText.includes('direction.hotellerie@academie-prestige.fr'),
+      { timeout: 5000 }
+    );
+    console.log('✅ Funnel complet et candidature visibles dans /stats sans stockage local.');
 
     // -------------------------------------------------------------
     // ÉTAPE 7 : Test navigation directe vers /coming-soon (sans ?plan=)
@@ -260,6 +286,48 @@ async function runE2ETest() {
       throw new Error("Débordement horizontal détecté sur PlansPage (375px) !");
     }
     console.log('✅ Rendu mobile 375px validé : zéro débordement horizontal (overflow-x).');
+
+    // -------------------------------------------------------------
+    // ÉTAPE 9 : Vérification de la politique de confidentialité bilingue
+    // -------------------------------------------------------------
+    console.log('\n--- 9. TEST POLITIQUE DE CONFIDENTIALITÉ FR / EN ---');
+    await page.evaluate(() => localStorage.setItem('virtuohost_lang', 'fr'));
+    await page.reload({ waitUntil: 'networkidle0' });
+    await page.click('footer a[href="/privacy"]');
+    await page.waitForFunction(() => window.location.pathname === '/privacy', { timeout: 5000 });
+    const frenchPrivacyText = await page.evaluate(() => document.body.innerText);
+    if (
+      !frenchPrivacyText.includes('Responsable du traitement') ||
+      !frenchPrivacyText.includes('Mesure d’audience sans cookies') ||
+      !frenchPrivacyText.includes('12 mois') ||
+      !frenchPrivacyText.includes('charlesbouquet1011@gmail.com')
+    ) {
+      throw new Error('La politique de confidentialité française est incomplète.');
+    }
+
+    await page.evaluate(() => localStorage.setItem('virtuohost_lang', 'en'));
+    await page.reload({ waitUntil: 'networkidle0' });
+    const englishPrivacyText = await page.evaluate(() => document.body.innerText);
+    if (
+      !englishPrivacyText.includes('Data controller') ||
+      !englishPrivacyText.includes('Cookie-free audience measurement') ||
+      !englishPrivacyText.includes('12 months') ||
+      !englishPrivacyText.includes('charlesbouquet1011@gmail.com')
+    ) {
+      throw new Error('The English privacy policy is incomplete.');
+    }
+
+    await page.goto(`${BASE_URL}/coming-soon`, { waitUntil: 'networkidle0' });
+    const englishConsentNotice = await page.$eval('form > p', (element) => element.innerText);
+    if (!englishConsentNotice.includes('By signing up, you agree to the processing of your data')) {
+      throw new Error('The English waitlist privacy notice is missing.');
+    }
+
+    const persistedKeys = await page.evaluate(() => Object.keys(localStorage));
+    if (persistedKeys.length !== 1 || persistedKeys[0] !== 'virtuohost_lang') {
+      throw new Error(`Unexpected localStorage keys remain: ${persistedKeys.join(', ')}`);
+    }
+    console.log('✅ Politique accessible et traduite ; seule la préférence de langue persiste.');
 
     // -------------------------------------------------------------
     // VÉRIFICATION DES ERREURS JAVASCRIPT RUNTIME

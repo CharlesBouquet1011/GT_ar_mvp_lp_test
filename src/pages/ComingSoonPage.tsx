@@ -299,7 +299,7 @@ export const ComingSoonPage: React.FC = () => {
               </button>
 
               <p className="text-center text-xs leading-relaxed text-slate-400">
-                {t("En vous inscrivant, vous acceptez d'être recontacté au sujet du pilote Aurelia XR. Vos données ne sont ni cédées ni revendues à des tiers.")}
+                {t('En vous inscrivant, vous acceptez le traitement de vos données par Aurelia XR (hébergées sur PostHog EU) uniquement pour vous recontacter au sujet du pilote. Vous pouvez demander leur suppression à tout moment à charlesbouquet1011@gmail.com.')}
               </p>
 
               <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 pt-2 font-mono">
