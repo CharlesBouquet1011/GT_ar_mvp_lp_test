@@ -9,6 +9,10 @@
       "destination": "https://eu.i.posthog.com/decide"
     },
     {
+      "source": "/ingest/decide/:path*",
+      "destination": "https://eu.i.posthog.com/decide/:path*"
+    },
+    {
       "source": "/ingest/:path*",
       "destination": "https://eu.i.posthog.com/:path*"
     },
