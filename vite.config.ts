@@ -11,6 +11,11 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/ingest/, ''),
       },
+      '/ingest/decide': {
+        target: 'https://eu.i.posthog.com',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/ingest/, ''),
+      },
       '/ingest': {
         target: 'https://eu.i.posthog.com',
         changeOrigin: true,

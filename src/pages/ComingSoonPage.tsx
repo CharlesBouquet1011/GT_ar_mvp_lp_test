@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { 
   Sparkles, 
@@ -35,10 +35,6 @@ export const ComingSoonPage: React.FC = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedLead, setSubmittedLead] = useState<WaitlistLead | null>(null);
-
-  useEffect(() => {
-    analytics.trackPageView('/coming-soon', { selected_plan: selectedPlan });
-  }, [selectedPlan]);
 
   const handlePlanChange = (newPlan: PlanType) => {
     setSelectedPlan(newPlan);

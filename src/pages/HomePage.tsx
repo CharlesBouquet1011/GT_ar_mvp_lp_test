@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
   ArrowRight, 
@@ -16,10 +16,6 @@ import { analytics } from '../utils/analytics';
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-
-  useEffect(() => {
-    analytics.trackPageView('/');
-  }, []);
 
   const handleGetNow = (source: string) => {
     analytics.trackClickGetNow(source);

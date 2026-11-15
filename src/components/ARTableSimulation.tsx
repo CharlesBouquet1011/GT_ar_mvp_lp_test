@@ -467,20 +467,20 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = ({ progress }
       {/* ========================================================= */}
 
       {/* Top Left Headset Telemetry Pill */}
-      <div className="absolute top-4 left-4 z-20 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-midnight-950/90 border border-gold-500/30 text-xs font-mono text-slate-300 backdrop-blur-md shadow-lg">
-        <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-        <span className="font-bold text-gold-400">XR SIMULATION :</span>
-        <span className="text-white">
-          {phaseIndex === 0 && '01. PREPARE — Repères Holographiques 6DoF'}
-          {phaseIndex === 1 && '02. REHEARSE — Correction Gestuelle Active'}
-          {phaseIndex === 2 && '03. PERFORM — Restaurant Réel'}
-          {phaseIndex === 3 && '04. REVIEW — Fiche Instructeur'}
+      <div className="absolute top-4 left-4 right-4 sm:right-auto z-20 flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-midnight-950/90 border border-gold-500/30 text-[10px] sm:text-xs font-mono text-slate-300 backdrop-blur-md shadow-lg overflow-hidden">
+        <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <span className="font-bold text-gold-400 shrink-0">XR :</span>
+        <span className="text-white truncate">
+          {phaseIndex === 0 && '01. PREPARE — Repères 6DoF'}
+          {phaseIndex === 1 && '02. REHEARSE — Correction'}
+          {phaseIndex === 2 && '03. PERFORM — Réel'}
+          {phaseIndex === 3 && '04. REVIEW — Fiche'}
         </span>
       </div>
 
       {/* PHASE 3 (PERFORM) : SERVICE TIMER CARD */}
       {p >= 0.5 && p < 0.75 && (
-        <div className="absolute top-1/2 -translate-y-1/2 right-6 z-20 max-w-xs p-5 rounded-2xl bg-midnight-950/95 border-2 border-emerald-500/50 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-right duration-300">
+        <div className="absolute top-1/2 -translate-y-1/2 right-4 sm:right-6 z-20 w-[min(280px,calc(100vw-2rem))] p-4 sm:p-5 rounded-2xl bg-midnight-950/95 border-2 border-emerald-500/50 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-right duration-300">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-emerald-400" />
@@ -621,13 +621,13 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = ({ progress }
       )}
 
       {/* Bottom Phase Indicator Bar */}
-      <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between px-4 py-2 rounded-xl bg-midnight-950/80 border border-slate-800 text-[11px] font-mono text-slate-400 backdrop-blur-md">
-        <span>Progression spatiale : {Math.round(p * 100)}%</span>
-        <div className="flex items-center gap-4">
-          <span className={phaseIndex === 0 ? 'text-sky-400 font-bold' : ''}>1. Prepare</span>
-          <span className={phaseIndex === 1 ? 'text-gold-400 font-bold' : ''}>2. Rehearse</span>
-          <span className={phaseIndex === 2 ? 'text-emerald-400 font-bold' : ''}>3. Perform</span>
-          <span className={phaseIndex === 3 ? 'text-purple-400 font-bold' : ''}>4. Review</span>
+      <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between px-4 py-2 rounded-xl bg-midnight-950/80 border border-slate-800 text-[11px] font-mono text-slate-400 backdrop-blur-md overflow-x-auto">
+        <span className="shrink-0">Progression : {Math.round(p * 100)}%</span>
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          <span className={phaseIndex === 0 ? 'text-sky-400 font-bold' : ''}>1. Prep</span>
+          <span className={phaseIndex === 1 ? 'text-gold-400 font-bold' : ''}>2. Rehrs</span>
+          <span className={phaseIndex === 2 ? 'text-emerald-400 font-bold' : ''}>3. Perf</span>
+          <span className={phaseIndex === 3 ? 'text-purple-400 font-bold' : ''}>4. Rev</span>
         </div>
       </div>
 

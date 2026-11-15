@@ -6,13 +6,15 @@ import { HomePage } from './pages/HomePage';
 import { PlansPage } from './pages/PlansPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 import { StatsPage } from './pages/StatsPage';
+import { analytics } from './utils/analytics';
 
-// Automatically scroll to top on route change
+// Automatically scroll to top AND fire pageview on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    analytics.trackPageView(pathname);
   }, [pathname]);
 
   return null;

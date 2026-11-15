@@ -1,2 +1,7 @@
 node_modules
-.test-browser-profile-1794750880667
+dist
+.env
+.env.local
+.env.*.local
+.test-browser-profile-*
+*.log

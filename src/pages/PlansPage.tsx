@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { 
   Check, 
@@ -13,10 +13,6 @@ import { PlanType } from '../types';
 export const PlansPage: React.FC = () => {
   const navigate = useNavigate();
   const [billingCycle, setBillingCycle] = useState<'annual' | 'monthly'>('annual');
-
-  useEffect(() => {
-    analytics.trackPageView('/plans');
-  }, []);
 
   const handleSelectPlan = (planType: PlanType) => {
     analytics.trackSelectPlan(planType, 'plans_page_button');

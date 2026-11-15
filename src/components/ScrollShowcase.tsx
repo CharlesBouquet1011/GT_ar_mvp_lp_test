@@ -78,9 +78,13 @@ export const ScrollShowcase: React.FC = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
 
-  // Scroll listener for 360vh container
+  // Scroll listener for 360vh container — throttled with rAF to avoid re-render on every pixel
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+    let ticking = false;
+
+    const updateProgress = () => {
+      ticking = false;
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
@@ -108,9 +112,19 @@ export const ScrollShowcase: React.FC = () => {
       }
     };
 
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        rafId = requestAnimationFrame(updateProgress);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateProgress(); // initial
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const currentPhase = PHASES[activePhaseIndex];

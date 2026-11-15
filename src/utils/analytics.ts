@@ -15,23 +15,29 @@ function getSessionId(): string {
   return sessionId;
 }
 
-// Initialize PostHog if API key is provided in environment
+// Initialize PostHog — guarded against StrictMode / HMR double-execution
 const posthogKey = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
 
 let posthogReady = false;
 if (typeof window !== 'undefined' && posthogKey) {
-  try {
-    posthog.init(posthogKey, {
-      api_host: '/ingest',
-      ui_host: 'https://eu.posthog.com',
-      person_profiles: 'always',
-      autocapture: false,
-      capture_pageview: false,
-    });
+  // Guard: posthog-js sets __loaded on its instance after init
+  if (!(posthog as any).__loaded) {
+    try {
+      posthog.init(posthogKey, {
+        api_host: '/ingest',
+        ui_host: 'https://eu.posthog.com',
+        person_profiles: 'always',
+        autocapture: false,
+        capture_pageview: false,
+      });
+      posthogReady = true;
+      console.info('[Analytics] PostHog initialized via reverse proxy (/ingest)');
+    } catch (err) {
+      console.warn('[Analytics] Failed to initialize PostHog:', err);
+    }
+  } else {
+    // Already initialized (HMR / re-import)
     posthogReady = true;
-    console.info('[Analytics] PostHog initialized via reverse proxy (/ingest)');
-  } catch (err) {
-    console.warn('[Analytics] Failed to initialize PostHog:', err);
   }
 }
 
@@ -90,8 +96,19 @@ class AnalyticsService {
   }
 
   public trackPageView(path?: string, extra: Record<string, any> = {}) {
+    const resolvedPath = path || (typeof window !== 'undefined' ? window.location.pathname : '/');
+
+    // Fire the standard PostHog $pageview so it appears natively in dashboards
+    if (posthogReady) {
+      try {
+        posthog.capture('$pageview', {
+          $current_url: typeof window !== 'undefined' ? window.location.href : resolvedPath,
+        });
+      } catch (_) { /* swallow */ }
+    }
+
     return this.track('page_view', {
-      url: path || (typeof window !== 'undefined' ? window.location.pathname : '/'),
+      url: resolvedPath,
       referrer: typeof document !== 'undefined' ? document.referrer : '',
       ...extra,
     });
