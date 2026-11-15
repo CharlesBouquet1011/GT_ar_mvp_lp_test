@@ -34,7 +34,6 @@ export const HomePage: React.FC = () => {
         
         {/* Subtle Spatial Mesh Background */}
         <div className="absolute inset-0 xr-grid-pattern opacity-30 pointer-events-none" />
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-b from-gold-500/10 via-midnight-700/20 to-transparent blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
@@ -66,7 +65,7 @@ export const HomePage: React.FC = () => {
               <button
                 data-testid="hero-get-now"
                 onClick={() => handleGetNow('hero_primary')}
-                className="btn-gold group flex w-full cursor-pointer items-center justify-center gap-3 rounded-full px-8 py-4 text-base font-semibold shadow-gold-glow sm:w-auto"
+                className="group flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#0071E3] px-8 py-4 text-base font-medium tracking-tight text-white transition-colors hover:bg-[#0077ED] sm:w-auto"
               >
                 <span>{t('Get Now — Réserver un Accès Pilote')}</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
@@ -74,7 +73,7 @@ export const HomePage: React.FC = () => {
 
               <a
                 href="#method"
-                className="flex w-full items-center justify-center gap-2.5 rounded-full border border-black/10 bg-white/80 px-7 py-4 text-sm font-semibold text-slate-300 transition-all hover:border-gold-500/40 hover:bg-white hover:text-white sm:w-auto"
+                className="flex w-full items-center justify-center gap-2.5 rounded-full bg-white/[0.1] px-7 py-4 text-sm font-medium tracking-tight text-white transition-colors hover:bg-white/[0.16] sm:w-auto"
               >
                 <Play className="w-4 h-4 text-gold-400 fill-gold-400/20" />
                 <span>{t('Voir le cycle 4 phases (Interactif)')}</span>
@@ -145,41 +144,41 @@ export const HomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             
-            <div className="p-6 rounded-2xl bg-midnight-950/80 border border-slate-800 space-y-3">
+            <div className="rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 space-y-3">
               <div className="w-10 h-10 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 font-bold font-mono">
                 1
               </div>
-              <h3 className="text-lg font-serif font-bold text-white">Prepare</h3>
+              <h3 className="text-lg font-serif font-bold text-white">{t('PREPARE')}</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 {t('Cartographie mentale de la table et du service. L’élève visualise l’ensemble du menu, des couverts nécessaires et des temps de dressage.')}
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-midnight-950/80 border border-slate-800 space-y-3">
+            <div className="rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 space-y-3">
               <div className="w-10 h-10 rounded-lg bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400 font-bold font-mono">
                 2
               </div>
-              <h3 className="text-lg font-serif font-bold text-white">Rehearse</h3>
+              <h3 className="text-lg font-serif font-bold text-white">{t('REHEARSE')}</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 {t("Répétition spatiale avec retour haptique et tolérance au millimètre. L’élève répète le geste 15 fois jusqu'à l'ancrage musculaire inconscient.")}
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-midnight-950/80 border border-slate-800 space-y-3">
+            <div className="rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 space-y-3">
               <div className="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold font-mono">
                 3
               </div>
-              <h3 className="text-lg font-serif font-bold text-white">Perform</h3>
+              <h3 className="text-lg font-serif font-bold text-white">{t('PERFORM')}</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 {t('Passage en salle sans casque. Le geste est naturel, rapide, précis et fluide. L’assurance acquise se ressent auprès des clients du restaurant.')}
               </p>
             </div>
 
-            <div className="p-6 rounded-2xl bg-midnight-950/80 border border-slate-800 space-y-3">
+            <div className="rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 space-y-3">
               <div className="w-10 h-10 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400 font-bold font-mono">
                 4
               </div>
-              <h3 className="text-lg font-serif font-bold text-white">Review</h3>
+              <h3 className="text-lg font-serif font-bold text-white">{t('REVIEW')}</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 {t("L'instructeur consulte la notation objective générée en arrière-plan. Heatmap des erreurs d'alignement et axes d'amélioration précis.")}
               </p>
@@ -193,10 +192,7 @@ export const HomePage: React.FC = () => {
       {/* ========================================================= */}
       {/* FINAL CTA SECTION (TRACKED) */}
       {/* ========================================================= */}
-      <section className="dark-section relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-black to-[#111113] py-24">
-        
-        {/* Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gold-500/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="dark-section relative overflow-hidden border-t border-white/10 bg-black py-24">
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           
@@ -216,7 +212,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
               onClick={() => handleGetNow('bottom_cta')}
-              className="btn-gold group flex w-full cursor-pointer items-center justify-center gap-3 rounded-full px-10 py-4 text-base font-semibold shadow-gold-glow sm:w-auto"
+              className="group flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#0071E3] px-10 py-4 text-base font-medium tracking-tight text-white transition-colors hover:bg-[#0077ED] sm:w-auto"
             >
               <span>{t('Get Now — Comparer les Offres & Tarifs')}</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />

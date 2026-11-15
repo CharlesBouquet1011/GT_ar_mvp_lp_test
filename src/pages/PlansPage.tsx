@@ -43,10 +43,10 @@ export const PlansPage: React.FC = () => {
           </p>
 
           {/* Billing toggle */}
-          <div className="mt-8 inline-flex items-center p-1 rounded-xl bg-midnight-900 border border-slate-800">
+          <div className="mt-8 inline-flex items-center rounded-full border border-white/[0.08] bg-[#1D1D1F] p-1">
             <button
               onClick={() => setBillingCycle('annual')}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors sm:text-sm ${
                 billingCycle === 'annual'
                   ? 'bg-gold-500 text-midnight-950 shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -56,7 +56,7 @@ export const PlansPage: React.FC = () => {
             </button>
             <button
               onClick={() => setBillingCycle('monthly')}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              className={`rounded-full px-4 py-2 text-xs font-medium transition-colors sm:text-sm ${
                 billingCycle === 'monthly'
                   ? 'bg-gold-500 text-midnight-950 shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -73,7 +73,7 @@ export const PlansPage: React.FC = () => {
           {/* ========================================================= */}
           {/* PLAN 1 : INDIVIDUAL / STUDENT */}
           {/* ========================================================= */}
-          <div className="glass-panel rounded-3xl p-8 sm:p-10 border border-slate-700/80 hover:border-gold-500/40 transition-all flex flex-col justify-between relative bg-midnight-900/60 shadow-xl">
+          <div className="relative flex flex-col justify-between rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 sm:p-10">
             <div>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300">
@@ -92,7 +92,7 @@ export const PlansPage: React.FC = () => {
               </p>
 
               {/* Price */}
-              <div className="mb-8 p-4 rounded-2xl bg-midnight-950/70 border border-slate-800">
+              <div className="mb-8 rounded-[28px] border border-white/[0.08] bg-black p-6">
                 <div className="flex items-baseline gap-2">
                   <span className="text-4xl sm:text-5xl font-serif font-bold text-white">
                     {billingCycle === 'annual' ? '29 €' : '39 €'}
@@ -130,7 +130,7 @@ export const PlansPage: React.FC = () => {
               <button
                 data-testid="select-plan-individual"
                 onClick={() => handleSelectPlan('individual')}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-[#F5F5F7] py-4 text-sm font-bold text-[#1D1D1F] transition-all hover:border-[#0071E3]/40 hover:bg-white"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white/[0.1] py-4 text-sm font-medium tracking-tight text-white transition-colors hover:bg-white/[0.16]"
               >
                 <span>{t('Select Plan — Accès Étudiant')}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -144,10 +144,10 @@ export const PlansPage: React.FC = () => {
           {/* ========================================================= */}
           {/* PLAN 2 : HOSPITALITY SCHOOL / ENTERPRISE (HIGHLIGHTED) */}
           {/* ========================================================= */}
-          <div className="glass-panel rounded-3xl p-8 sm:p-10 border-2 border-gold-500/80 shadow-gold-glow flex flex-col justify-between relative bg-midnight-900/90 transform lg:-translate-y-2">
+          <div className="relative flex flex-col justify-between rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 sm:p-10 lg:-translate-y-2">
             
             {/* Top Recommended Pill */}
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-400 text-midnight-950 text-xs font-bold tracking-wider uppercase font-mono shadow-md">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-[#D6B66A] px-4 py-1 text-xs font-bold tracking-wider uppercase font-mono text-[#1D1D1F]">
               {t('Recommandé pour Établissements & CFA')}
             </div>
 
@@ -169,7 +169,7 @@ export const PlansPage: React.FC = () => {
               </p>
 
               {/* Price */}
-              <div className="mb-8 p-4 rounded-2xl bg-midnight-950/80 border border-gold-500/30">
+              <div className="mb-8 rounded-[28px] border border-white/[0.08] bg-black p-6">
                 <div className="flex items-baseline gap-2">
                   <span className="text-4xl sm:text-5xl font-serif font-bold text-white text-gold-gradient">
                     {t('Sur-Mesure')}
@@ -210,7 +210,7 @@ export const PlansPage: React.FC = () => {
               <button
                 data-testid="select-plan-school"
                 onClick={() => handleSelectPlan('school')}
-                className="btn-gold group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-4 text-sm font-semibold shadow-gold-glow"
+                className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0071E3] py-4 text-sm font-medium tracking-tight text-white transition-colors hover:bg-[#0077ED]"
               >
                 <span>{t('Select Plan — Candidater au Pilote École')}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -224,7 +224,7 @@ export const PlansPage: React.FC = () => {
         </div>
 
         {/* Feature Comparison Table */}
-        <div className="max-w-5xl mx-auto rounded-3xl bg-midnight-900/50 border border-slate-800 p-6 sm:p-8 mb-16">
+        <div className="mx-auto mb-16 max-w-5xl rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 sm:p-10">
           <h3 className="text-xl font-serif font-bold text-white mb-6 text-center">
             {t('Tableau Comparatif Détaillé')}
           </h3>

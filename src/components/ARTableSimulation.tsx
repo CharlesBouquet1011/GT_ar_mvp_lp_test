@@ -39,12 +39,10 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
   const correctX = 635;
   const correctY = 235;
 
-  // Ease function for smooth glass correction in second half of Phase 2
   const correctionProgress = Math.min(Math.max((p2 - 0.45) / 0.45, 0), 1);
-  const smoothT = correctionProgress * correctionProgress * (3 - 2 * correctionProgress);
 
-  const glassX = misalignedX + (correctX - misalignedX) * smoothT;
-  const glassY = misalignedY + (correctY - misalignedY) * smoothT;
+  const glassX = misalignedX + (correctX - misalignedX) * correctionProgress;
+  const glassY = misalignedY + (correctY - misalignedY) * correctionProgress;
   const isCorrected = p2 >= 0.85 || p >= 0.5;
   const isCorrecting = p2 >= 0.45 && p2 < 0.85;
 
@@ -61,7 +59,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
       {/* Main SVG Simulation Canvas */}
       <svg
         viewBox="0 0 1000 700"
-        className="w-full h-full max-h-[85vh] object-contain drop-shadow-2xl transition-all duration-300"
+        className="w-full h-full max-h-[85vh] object-contain"
       >
         <defs>
           {/* Spatial Grid Pattern */}
@@ -283,7 +281,6 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
             fill="url(#redWineGlass)"
             stroke={isCorrected ? '#10B981' : p2 > 0 ? '#EF4444' : 'rgba(255, 255, 255, 0.85)'}
             strokeWidth={p2 > 0 ? '2.5' : '1.5'}
-            className="transition-colors duration-200"
           />
           {/* Liquid Core Reflection */}
           <circle cx="0" cy="0" r="12" fill="rgba(159, 18, 57, 0.7)" />
@@ -469,9 +466,9 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
       {/* ========================================================= */}
 
       {/* Top Left Headset Telemetry Pill (Safely positioned below header on mobile) */}
-      <div className="absolute top-16 sm:top-5 left-4 right-auto z-20 flex items-center gap-2.5 px-3.5 py-1.5 sm:py-2 rounded-xl bg-midnight-950/90 border border-gold-500/30 text-[10px] sm:text-xs font-mono text-slate-300 backdrop-blur-md shadow-lg overflow-hidden">
+      <div className="absolute top-16 sm:top-5 left-4 right-auto z-20 flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[#1D1D1F] px-3.5 py-1.5 text-[10px] font-mono text-slate-300 backdrop-blur-md overflow-hidden sm:py-2 sm:text-xs">
         <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-        <span className="font-bold text-gold-400 shrink-0">XR :</span>
+        <span className="font-bold text-gold-400 shrink-0">{t('Réalité étendue :')}</span>
         <span className="text-white truncate max-w-[200px] sm:max-w-none">
           {phaseIndex === 0 && t('01. PREPARE — Repères 6DoF')}
           {phaseIndex === 1 && t('02. REHEARSE — Correction')}
@@ -482,7 +479,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
 
       {/* PHASE 3 (PERFORM) : SERVICE TIMER CARD (Non-overlapping on mobile) */}
       {p >= 0.5 && p < 0.75 && (
-        <div className="absolute bottom-16 right-4 z-20 hidden w-[min(280px,calc(100vw-2rem))] rounded-2xl border-2 border-emerald-500/50 bg-midnight-950/95 p-4 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-right duration-300 sm:right-6 sm:p-5 lg:bottom-auto lg:top-1/2 lg:block lg:-translate-y-1/2">
+        <div className="absolute bottom-16 right-4 z-20 hidden w-[min(280px,calc(100vw-2rem))] rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-6 backdrop-blur-xl sm:right-6 lg:bottom-auto lg:top-1/2 lg:block lg:-translate-y-1/2">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4 text-emerald-400" />
@@ -524,10 +521,10 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
       {/* PHASE 4 (REVIEW) : INSTRUCTOR SCORECARD (Scrollable on small mobile heights) */}
       {p >= 0.75 && (
         <div 
-          className="absolute inset-0 z-30 hidden items-center justify-center p-4 transition-all duration-500 lg:flex"
+          className="absolute inset-0 z-30 hidden items-center justify-center p-4 lg:flex"
           style={{ opacity: Math.min((p - 0.75) * 4, 1) }}
         >
-          <div className="w-full max-w-lg p-5 sm:p-8 rounded-3xl bg-midnight-950/95 border-2 border-gold-500/80 shadow-[0_0_50px_rgba(181,148,73,0.35)] backdrop-blur-2xl max-h-[82vh] overflow-y-auto">
+          <div className="w-full max-w-lg rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-6 backdrop-blur-2xl max-h-[82vh] overflow-y-auto sm:p-8">
             
             {/* Header */}
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-gold-500/30">

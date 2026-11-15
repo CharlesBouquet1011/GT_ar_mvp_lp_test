@@ -102,9 +102,9 @@ const HeaderRibbon: React.FC<{ phaseIndex: number }> = React.memo(({ phaseIndex 
           return (
             <div
               key={p.number}
-              className={`h-full flex-1 transition-all duration-300 rounded-full ${
+              className={`h-full flex-1 rounded-full ${
                 isCurrent
-                  ? 'bg-gold-400 shadow-[0_0_10px_#B59449]'
+                  ? 'bg-gold-400'
                   : isPassed
                   ? 'bg-gold-600/70'
                   : 'bg-slate-800'
@@ -123,10 +123,10 @@ const ActivePhaseCard: React.FC<{ phaseIndex: number }> = React.memo(({ phaseInd
   const { t } = useLanguage();
   return (
     <div className="pointer-events-auto">
-      <div className="glass-panel relative overflow-hidden rounded-3xl border border-white/10 p-4 shadow-xl backdrop-blur-2xl transition-all duration-300 sm:p-6">
+      <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-6 sm:p-8">
         {/* Top Accent line */}
         <div 
-          className="absolute top-0 left-0 right-0 h-1 transition-colors duration-500"
+          className="absolute top-0 left-0 right-0 h-1"
           style={{ backgroundColor: currentPhase.color }}
         />
 
@@ -189,10 +189,10 @@ const PhaseShortcuts: React.FC<{ phaseIndex: number }> = React.memo(({ phaseInde
           return (
             <div
               key={phase.step}
-              className={`p-2.5 rounded-xl transition-all cursor-default flex items-center justify-between ${
+              className={`p-2.5 rounded-xl cursor-default flex items-center justify-between ${
                 isActive
-                  ? 'bg-midnight-800/90 border border-gold-500/50 shadow-gold-glow'
-                  : 'bg-midnight-950/40 border border-slate-800/60 opacity-60'
+                  ? 'bg-[#1D1D1F] border border-white/[0.08]'
+                    : 'bg-black border border-white/[0.08] opacity-60'
               }`}
             >
               <div className="flex items-center gap-2.5">
@@ -236,45 +236,19 @@ export const ScrollShowcase: React.FC = () => {
       if (!containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
       const windowH = window.innerHeight;
-      const totalScrollable = containerRef.current.offsetHeight - windowH;
-      
-      if (totalScrollable <= 0) return;
+      const sectionTop = rect.top + window.scrollY;
+      const sectionHeight = containerRef.current.offsetHeight;
+      const scrollDistance = sectionHeight - windowH;
+      if (scrollDistance <= 0) return;
 
-      // Fast bailout when completely above viewport
-      if (rect.top > windowH) {
-        if (lastProgressRef.current !== 0) {
-          lastProgressRef.current = 0;
-          setScrollProgress(0);
-        }
-        if (lastPhaseRef.current !== 0) {
-          lastPhaseRef.current = 0;
-          setActivePhaseIndex(0);
-        }
-        return;
-      }
+      const rawProgress = Math.min(
+        Math.max((window.scrollY - sectionTop) / scrollDistance, 0),
+        1
+      );
 
-      // Fast bailout when completely below viewport
-      if (rect.bottom < 0) {
-        if (lastProgressRef.current !== 1) {
-          lastProgressRef.current = 1;
-          setScrollProgress(1);
-        }
-        if (lastPhaseRef.current !== 3) {
-          lastPhaseRef.current = 3;
-          setActivePhaseIndex(3);
-        }
-        return;
-      }
-
-      // Current progress inside this section (from 0 to 1)
-      const currentScroll = -rect.top;
-      const rawProgress = Math.min(Math.max(currentScroll / totalScrollable, 0), 1);
-      // Quantize to 500 steps (0.002 precision) to eliminate jitter and sub-pixel main-thread saturation
-      const roundedProgress = Math.round(rawProgress * 500) / 500;
-
-      if (Math.abs(roundedProgress - lastProgressRef.current) >= 0.002) {
-        lastProgressRef.current = roundedProgress;
-        setScrollProgress(roundedProgress);
+      if (rawProgress !== lastProgressRef.current) {
+        lastProgressRef.current = rawProgress;
+        setScrollProgress(rawProgress);
       }
 
       // Determine active phase (0, 1, 2, 3) — update ONLY when phase integer changes
@@ -317,7 +291,7 @@ export const ScrollShowcase: React.FC = () => {
         <HeaderRibbon phaseIndex={activePhaseIndex} />
 
         <div className="mx-auto grid min-h-0 w-full max-w-7xl flex-1 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] items-stretch gap-3 lg:grid-cols-12 lg:grid-rows-1 lg:items-start lg:gap-8">
-          <div className="relative aspect-video min-h-[190px] w-full overflow-hidden rounded-3xl border border-white/10 bg-[#08080a] shadow-2xl lg:col-span-7 lg:aspect-auto lg:h-full lg:min-h-0">
+          <div className="relative aspect-video min-h-[190px] w-full overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] lg:col-span-7 lg:aspect-auto lg:h-full lg:min-h-0">
             <ARTableSimulation progress={scrollProgress} />
           </div>
 
@@ -330,7 +304,7 @@ export const ScrollShowcase: React.FC = () => {
         </div>
 
         <div
-          className={`pointer-events-none flex shrink-0 flex-col items-center gap-0.5 text-[10px] font-mono text-slate-400 transition-opacity duration-300 sm:text-[11px] ${
+          className={`pointer-events-none flex shrink-0 flex-col items-center gap-0.5 text-[10px] font-mono text-slate-400 sm:text-[11px] ${
             scrollProgress > 0.05 ? 'opacity-0' : 'animate-bounce opacity-100'
           }`}
         >

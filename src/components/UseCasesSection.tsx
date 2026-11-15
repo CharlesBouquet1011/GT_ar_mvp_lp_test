@@ -177,11 +177,7 @@ export const UseCasesSection: React.FC = () => {
   };
 
   return (
-    <section id="use-cases" className="relative overflow-hidden border-t border-black/[0.06] bg-[#FBFBFD] py-28">
-      
-      {/* Background spatial glow */}
-      <div className="absolute top-1/4 -left-48 w-96 h-96 bg-gold-600/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
+    <section id="use-cases" className="relative overflow-hidden border-t border-white/[0.08] bg-black py-28">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -214,8 +210,8 @@ export const UseCasesSection: React.FC = () => {
                   onClick={() => handleSelectCase(uc)}
                   className={`w-full text-left p-4 sm:p-5 rounded-2xl transition-all flex items-start gap-4 border cursor-pointer ${
                     isSelected
-                      ? 'bg-midnight-800/90 border-gold-500/60 shadow-gold-glow translate-x-1'
-                      : 'bg-midnight-900/40 border-slate-800/60 hover:bg-midnight-900/70 hover:border-slate-700'
+                      ? 'bg-[#1D1D1F] border-white/[0.08]'
+                        : 'bg-black border-white/[0.08] hover:bg-[#1D1D1F]'
                   }`}
                 >
                   <div
@@ -257,7 +253,7 @@ export const UseCasesSection: React.FC = () => {
 
           {/* Right Column: Detailed View & Simulated HUD */}
           <div className="lg:col-span-7">
-            <div className="glass-panel rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-2xl relative overflow-hidden">
+            <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 sm:p-10">
               
               {/* Header */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-6 border-b border-slate-800">
@@ -302,7 +298,7 @@ export const UseCasesSection: React.FC = () => {
               </div>
 
               {/* Simulated Headset HUD / Telemetry Card */}
-              <div className="rounded-2xl bg-midnight-950/90 border border-gold-500/30 p-5 relative overflow-hidden shadow-inner">
+              <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-black p-6">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800/80">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -318,7 +314,7 @@ export const UseCasesSection: React.FC = () => {
                 {/* Metrics */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
                   {activeUseCase.mockHud.metrics.map((m, mIdx) => (
-                    <div key={mIdx} className="p-3 rounded-xl bg-midnight-900/80 border border-slate-800">
+                    <div key={mIdx} className="rounded-2xl border border-white/[0.08] bg-[#1D1D1F] p-4">
                       <p className="text-[11px] text-slate-400 font-mono">{t(m.name)}</p>
                       <p className="text-sm font-bold text-white font-serif mt-1 text-gold-200">
                         {t(m.val)}

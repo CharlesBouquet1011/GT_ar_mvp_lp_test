@@ -108,7 +108,7 @@ export const ComingSoonPage: React.FC = () => {
         </div>
 
         {/* Selected Plan Summary Card */}
-        <div className="glass-panel rounded-2xl p-6 border border-gold-500/30 mb-8 bg-midnight-900/60 shadow-lg">
+        <div className="mb-8 rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             
             <div className="flex items-center gap-4">
@@ -137,11 +137,11 @@ export const ComingSoonPage: React.FC = () => {
             </div>
 
             {/* Plan switcher */}
-            <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1.5 bg-midnight-950 p-1.5 rounded-xl border border-slate-800 shrink-0 text-xs font-medium">
+            <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-black p-1.5 shrink-0 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => handlePlanChange('school')}
-                className={`px-3 py-2 sm:py-1.5 rounded-lg transition-all text-center justify-center flex items-center ${
+                className={`rounded-full px-3 py-2 text-center justify-center flex items-center transition-colors sm:py-1.5 ${
                   selectedPlan === 'school'
                     ? 'bg-gold-500 text-midnight-950 font-bold'
                     : 'text-slate-400 hover:text-white'
@@ -152,7 +152,7 @@ export const ComingSoonPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handlePlanChange('individual')}
-                className={`px-3 py-2 sm:py-1.5 rounded-lg transition-all text-center justify-center flex items-center ${
+                className={`rounded-full px-3 py-2 text-center justify-center flex items-center transition-colors sm:py-1.5 ${
                   selectedPlan === 'individual'
                     ? 'bg-gold-500 text-midnight-950 font-bold'
                     : 'text-slate-400 hover:text-white'
@@ -167,7 +167,7 @@ export const ComingSoonPage: React.FC = () => {
 
         {/* Form or Confirmation Card */}
         {!isSubmitted ? (
-          <div className="glass-panel rounded-3xl p-8 sm:p-10 border border-gold-500/30 shadow-2xl relative bg-midnight-900/80">
+          <div className="relative rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 sm:p-10">
             
             <div className="mb-8">
               <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mb-2">
@@ -196,7 +196,7 @@ export const ComingSoonPage: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t('directeur.pedagogique@ecole-hoteliere.com')}
-                    className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-white placeholder-slate-500 transition-all outline-none"
+                    className="w-full rounded-2xl border border-white/[0.08] bg-black py-3.5 pl-11 pr-4 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-[#0071E3] focus:ring-1 focus:ring-[#0071E3]"
                   />
                 </div>
               </div>
@@ -219,7 +219,7 @@ export const ComingSoonPage: React.FC = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t('Jean-Marc Valmont')}
-                      className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-white placeholder-slate-500 transition-all outline-none"
+                      className="w-full rounded-2xl border border-white/[0.08] bg-black py-3.5 pl-11 pr-4 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-[#0071E3] focus:ring-1 focus:ring-[#0071E3]"
                     />
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export const ComingSoonPage: React.FC = () => {
                       value={schoolName}
                       onChange={(e) => setSchoolName(e.target.value)}
                       placeholder={t('Institut Paul Bocuse / EHL / Ferrandi...')}
-                      className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-white placeholder-slate-500 transition-all outline-none"
+                      className="w-full rounded-2xl border border-white/[0.08] bg-black py-3.5 pl-11 pr-4 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-[#0071E3] focus:ring-1 focus:ring-[#0071E3]"
                     />
                   </div>
                 </div>
@@ -255,7 +255,7 @@ export const ComingSoonPage: React.FC = () => {
                   id="role"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  className="w-full px-4 py-3.5 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-slate-200 transition-all outline-none"
+                  className="w-full rounded-2xl border border-white/[0.08] bg-black px-4 py-3.5 text-sm text-slate-200 outline-none transition-colors focus:border-[#0071E3] focus:ring-1 focus:ring-[#0071E3]"
                 >
                   <option value="">{t('Sélectionnez votre rôle...')}</option>
                   <option value="directeur">{t("Directeur(trice) Pédagogique / Directeur d'École")}</option>
@@ -277,7 +277,7 @@ export const ComingSoonPage: React.FC = () => {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={t('Ex : Nous prévoyons une flotte de 4 Apple Vision Pro pour la rentrée de septembre...')}
-                  className="w-full px-4 py-3 rounded-xl bg-midnight-950/90 border border-slate-700 focus:border-gold-500 focus:ring-1 focus:ring-gold-500 text-sm text-white placeholder-slate-500 transition-all outline-none"
+                  className="w-full rounded-2xl border border-white/[0.08] bg-black px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-slate-500 focus:border-[#0071E3] focus:ring-1 focus:ring-[#0071E3]"
                 />
               </div>
 
@@ -286,7 +286,7 @@ export const ComingSoonPage: React.FC = () => {
                 data-testid="submit-waitlist"
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-gold group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full py-4 text-base font-semibold shadow-gold-glow"
+                className="group flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0071E3] py-4 text-base font-medium tracking-tight text-white transition-colors hover:bg-[#0077ED]"
               >
                 {isSubmitting ? (
                   <span>{t('Enregistrement en cours...')}</span>
@@ -316,9 +316,9 @@ export const ComingSoonPage: React.FC = () => {
           /* ========================================================= */
           /* CONFIRMATION / SUCCESS VIEW */
           /* ========================================================= */
-          <div className="glass-panel rounded-3xl p-8 sm:p-12 border-2 border-emerald-500/50 shadow-2xl text-center bg-midnight-900/90 animate-in fade-in duration-300">
+          <div className="rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 text-center sm:p-12">
             
-            <div className="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto mb-6 shadow-[0_0_30px_rgba(16,185,129,0.3)]">
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
@@ -362,7 +362,7 @@ export const ComingSoonPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/"
-                className="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold shadow-gold-glow"
+                className="rounded-full bg-white/[0.1] px-8 py-3.5 text-sm font-medium tracking-tight text-white transition-colors hover:bg-white/[0.16]"
               >
                 {t("Retour à l'accueil")}
               </Link>

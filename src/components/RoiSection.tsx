@@ -62,7 +62,7 @@ export const RoiSection: React.FC = () => {
             return (
               <div
                 key={idx}
-                className="glass-panel p-6 rounded-2xl border border-gold-500/20 glass-card-hover flex flex-col justify-between"
+                className="rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center mb-4 text-gold-400">
@@ -88,14 +88,14 @@ export const RoiSection: React.FC = () => {
         </div>
 
         {/* Institutional Testimonials Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-midnight-900/90 via-midnight-800/80 to-midnight-900/90 border border-gold-500/30 p-8 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#1D1D1F] p-8 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <span className="text-xs font-mono uppercase tracking-widest text-gold-400 font-bold">
                 {t('Témoignage Déploiement Pilote')}
               </span>
               <blockquote className="text-lg sm:text-xl font-serif italic text-slate-100 leading-relaxed">
-                {t('« En réalité mixte sur Apple Vision Pro, nos élèves ont visualisé les axes de symétrie et les distances en 3D. Le jour où ils ont dressé leur première vraie table pour le dîner de gala, nous avons gagné 40 minutes de briefing et zéro verre de cristal n’a été ébréché. »')}
+                {t('« VirtuoHost est né d’une ambition simple : permettre aux étudiants de répéter les gestes exigeants des arts de la table sans mobiliser une salle ni risquer le matériel. La réalité mixte leur donne le droit d’apprendre par l’essai, avant de servir de vrais convives. »')}
               </blockquote>
               <div className="flex items-center gap-3 pt-2">
                 <div className="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center font-serif font-bold text-gold-300">
@@ -103,7 +103,7 @@ export const RoiSection: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white">{t('Henri de Pascal')}</p>
-                  <p className="text-xs text-slate-400">{t('Directeur de l’Enseignement Pratique, Académie Hôtelière Internationale')}</p>
+                  <p className="text-xs text-slate-400">{t('Fondateur & PDG de VirtuoHost')}</p>
                 </div>
               </div>
             </div>
@@ -112,7 +112,7 @@ export const RoiSection: React.FC = () => {
               <Link
                 to="/plans"
                 onClick={() => analytics.trackClickGetNow('roi_banner')}
-                className="btn-gold inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3.5 text-center text-sm font-semibold shadow-gold-glow"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0071E3] px-6 py-3.5 text-center text-sm font-medium tracking-tight text-white transition-colors hover:bg-[#0077ED]"
               >
                 <span>{t("Découvrir l'Offre Institutionnelle")}</span>
               </Link>
