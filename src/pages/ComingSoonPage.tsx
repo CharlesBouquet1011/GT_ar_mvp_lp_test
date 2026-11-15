@@ -276,6 +276,7 @@ export const ComingSoonPage: React.FC = () => {
 
               {/* Submit CTA */}
               <button
+                data-testid="submit-waitlist"
                 type="submit"
                 disabled={isSubmitting}
                 className="btn-gold w-full py-4 rounded-xl text-base font-bold flex items-center justify-center gap-2 group cursor-pointer shadow-gold-glow"

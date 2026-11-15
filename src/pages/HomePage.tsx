@@ -65,6 +65,7 @@ export const HomePage: React.FC = () => {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-12">
               <button
+                data-testid="hero-get-now"
                 onClick={() => handleGetNow('hero_primary')}
                 className="btn-gold w-full sm:w-auto px-8 py-4 rounded-xl text-base font-bold flex items-center justify-center gap-3 shadow-gold-glow cursor-pointer group"
               >

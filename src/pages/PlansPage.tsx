@@ -130,6 +130,7 @@ export const PlansPage: React.FC = () => {
             {/* CTA */}
             <div>
               <button
+                data-testid="select-plan-individual"
                 onClick={() => handleSelectPlan('individual')}
                 className="w-full py-4 rounded-xl text-sm font-bold text-slate-200 bg-midnight-800 hover:bg-midnight-700 hover:text-white border border-slate-700 hover:border-gold-500/50 transition-all flex items-center justify-center gap-2 group cursor-pointer"
               >
@@ -209,6 +210,7 @@ export const PlansPage: React.FC = () => {
             {/* CTA */}
             <div>
               <button
+                data-testid="select-plan-school"
                 onClick={() => handleSelectPlan('school')}
                 className="btn-gold w-full py-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 group cursor-pointer shadow-gold-glow"
               >
