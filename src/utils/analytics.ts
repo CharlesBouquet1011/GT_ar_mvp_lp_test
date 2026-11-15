@@ -3,16 +3,9 @@ import { AnalyticsEvent, AnalyticsEventType, FunnelStats, PlanType, WaitlistLead
 
 const STORAGE_KEY_EVENTS = 'virtuohost_analytics_events_v1';
 const STORAGE_KEY_LEADS = 'virtuohost_leads_v1';
-const STORAGE_KEY_SESSION = 'virtuohost_session_id';
 
-// Initialize session ID
 function getSessionId(): string {
-  let sessionId = localStorage.getItem(STORAGE_KEY_SESSION);
-  if (!sessionId) {
-    sessionId = 'sess_' + Math.random().toString(36).substring(2, 9) + '_' + Date.now();
-    localStorage.setItem(STORAGE_KEY_SESSION, sessionId);
-  }
-  return sessionId;
+  return 'sess_' + Math.random().toString(36).substring(2, 9) + '_' + Date.now();
 }
 
 // Initialize PostHog — guarded against StrictMode / HMR double-execution
@@ -35,9 +28,12 @@ if (typeof window !== 'undefined') {
         posthog.init(posthogKey, {
           api_host: '/ingest',
           ui_host: 'https://eu.posthog.com',
-          person_profiles: 'always',
+          persistence: 'memory',
+          person_profiles: 'identified_only',
+          ip: false,
           autocapture: false,
           capture_pageview: false,
+          disable_session_recording: true,
         });
         win.__VIRTUOHOST_POSTHOG_INITIALIZED__ = true;
         posthogReady = true;
@@ -187,8 +183,14 @@ class AnalyticsService {
   private saveEventLocally(event: AnalyticsEvent) {
     if (typeof window === 'undefined') return;
     try {
-      const existing = this.getEvents();
-      existing.unshift(event);
+      const localEvent = (storedEvent: AnalyticsEvent) => {
+        const eventWithoutSessionId = { ...storedEvent, properties: { ...storedEvent.properties } };
+        delete eventWithoutSessionId.properties.sessionId;
+        return eventWithoutSessionId;
+      };
+
+      const existing = this.getEvents().map(localEvent);
+      existing.unshift(localEvent(event));
       // Keep up to 500 events
       const trimmed = existing.slice(0, 500);
       localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(trimmed));

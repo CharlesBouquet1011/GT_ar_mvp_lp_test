@@ -298,6 +298,10 @@ export const ComingSoonPage: React.FC = () => {
                 )}
               </button>
 
+              <p className="text-center text-xs leading-relaxed text-slate-400">
+                {t("En vous inscrivant, vous acceptez d'être recontacté au sujet du pilote Aurelia XR. Vos données ne sont ni cédées ni revendues à des tiers.")}
+              </p>
+
               <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 pt-2 font-mono">
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />

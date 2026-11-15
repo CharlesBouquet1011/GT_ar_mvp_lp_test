@@ -176,6 +176,7 @@ const en: TranslationDictionary = {
   'Enregistrement en cours...': 'Submitting...',
   'Rejoindre la Liste Prioritaire': 'Join the priority waitlist',
   'Aucune donnée revendue': 'Your data is never sold',
+  "En vous inscrivant, vous acceptez d'être recontacté au sujet du pilote Aurelia XR. Vos données ne sont ni cédées ni revendues à des tiers.": 'By signing up, you agree to be contacted regarding the Aurelia XR pilot. Your data is never sold or shared with third parties.',
   'Démarrage des pilotes : Septembre': 'Pilot programmes start in September',
   'Demande Validée avec Succès': 'Request successfully submitted',
   'Vous êtes sur la liste prioritaire !': 'You’re on the priority waitlist!',
