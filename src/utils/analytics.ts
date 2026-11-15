@@ -1,3 +1,4 @@
+import posthog from 'posthog-js';
 import { AnalyticsEvent, AnalyticsEventType, FunnelStats, PlanType, WaitlistLead } from '../types';
 
 const STORAGE_KEY_EVENTS = 'virtuohost_analytics_events_v1';
@@ -14,33 +15,22 @@ function getSessionId(): string {
   return sessionId;
 }
 
-// Check PostHog readiness
+// Initialize PostHog if API key is provided in environment
 const posthogKey = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
-const posthogHost = (import.meta.env.VITE_POSTHOG_HOST as string) || 'https://app.posthog.com';
 
-let posthogInitialized = false;
-function initPostHogIfNeeded() {
-  if (posthogKey && !posthogInitialized && typeof window !== 'undefined') {
-    try {
-      // Lazy load PostHog script if key is provided
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `${posthogHost}/static/array.js`;
-      script.onload = () => {
-        if ((window as any).posthog) {
-          (window as any).posthog.init(posthogKey, {
-            api_host: posthogHost,
-            autocapture: false,
-            capture_pageview: false,
-          });
-          posthogInitialized = true;
-          console.info('[Analytics] PostHog initialized successfully');
-        }
-      };
-      document.head.appendChild(script);
-    } catch (err) {
-      console.warn('[Analytics] Failed to initialize PostHog', err);
-    }
+let posthogReady = false;
+if (typeof window !== 'undefined' && posthogKey) {
+  try {
+    posthog.init(posthogKey, {
+      api_host: 'https://eu.i.posthog.com',
+      person_profiles: 'always',
+      autocapture: false,
+      capture_pageview: false,
+    });
+    posthogReady = true;
+    console.info('[Analytics] PostHog initialized with eu.i.posthog.com');
+  } catch (err) {
+    console.warn('[Analytics] Failed to initialize PostHog:', err);
   }
 }
 
@@ -50,11 +40,11 @@ class AnalyticsService {
 
   constructor() {
     this.sessionId = typeof window !== 'undefined' ? getSessionId() : 'ssr';
-    initPostHogIfNeeded();
   }
 
   /**
-   * Main tracking method
+   * Main tracking method:
+   * Dispatches event simultaneously to PostHog and localStorage
    */
   public track(name: AnalyticsEventType, properties: Record<string, any> = {}): AnalyticsEvent {
     const event: AnalyticsEvent = {
@@ -69,13 +59,13 @@ class AnalyticsService {
       userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : '',
     };
 
-    // 1. Local Storage persistence
+    // 1. Local Storage persistence (for /stats dashboard)
     this.saveEventLocally(event);
 
-    // 2. PostHog forwarding if available
-    if (typeof window !== 'undefined' && (window as any).posthog) {
+    // 2. PostHog forwarding if key is configured
+    if (posthogReady) {
       try {
-        (window as any).posthog.capture(name, event.properties);
+        posthog.capture(name, event.properties);
       } catch (err) {
         console.warn('[Analytics] PostHog capture error:', err);
       }
@@ -90,7 +80,7 @@ class AnalyticsService {
       );
     }
 
-    // Dispatch event for UI listeners (e.g. /stats page real-time refresh)
+    // 4. Dispatch event for UI listeners (e.g. /stats page real-time refresh)
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('virtuohost_analytics_event', { detail: event }));
     }
@@ -138,11 +128,29 @@ class AnalyticsService {
 
   public trackSubmitWaitlist(lead: WaitlistLead) {
     this.saveLead(lead);
+
+    // If PostHog is initialized, identify the lead
+    if (posthogReady && lead.email) {
+      try {
+        posthog.identify(lead.email, {
+          email: lead.email,
+          name: lead.name,
+          school: lead.schoolName,
+          role: lead.role,
+          plan: lead.plan,
+        });
+      } catch (e) {
+        console.warn('[Analytics] PostHog identify error:', e);
+      }
+    }
+
     return this.track('submit_waitlist', {
       plan_type: lead.plan,
       has_school_name: Boolean(lead.schoolName),
       has_role: Boolean(lead.role),
       lead_id: lead.id,
+      email: lead.email,
+      school_name: lead.schoolName,
     });
   }
 
@@ -218,7 +226,7 @@ class AnalyticsService {
         if (plan === 'individual') plansSelected.individual++;
         if (plan === 'school') plansSelected.school++;
       } else if (evt.name === 'submit_waitlist') {
-        // counted also via leads, ensure consistency
+        // counted also via leads
       }
     }
 
@@ -312,7 +320,7 @@ class AnalyticsService {
       {
         id: 'evt_init_4',
         name: 'scroll_milestone',
-        properties: { milestone: '70%' },
+        properties: { milestone: '75%' },
         path: '/',
         timestamp: new Date(Date.now() - 3600000 * 27).toISOString(),
       },
