@@ -22,13 +22,14 @@ let posthogReady = false;
 if (typeof window !== 'undefined' && posthogKey) {
   try {
     posthog.init(posthogKey, {
-      api_host: 'https://eu.i.posthog.com',
+      api_host: '/ingest',
+      ui_host: 'https://eu.posthog.com',
       person_profiles: 'always',
       autocapture: false,
       capture_pageview: false,
     });
     posthogReady = true;
-    console.info('[Analytics] PostHog initialized with eu.i.posthog.com');
+    console.info('[Analytics] PostHog initialized via reverse proxy (/ingest)');
   } catch (err) {
     console.warn('[Analytics] Failed to initialize PostHog:', err);
   }
