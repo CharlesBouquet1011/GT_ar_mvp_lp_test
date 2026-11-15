@@ -138,7 +138,7 @@ export const HomePage: React.FC = () => {
               {t('Pourquoi le cycle « 4 phases » surpasse la méthode classique')}
             </h2>
             <p className="text-slate-300 text-sm sm:text-base">
-              {t("L'apprentissage pratique traditionnel mobilise des salles coûteuses pour des tâches répétitives élémentaires. VirtuoHost libère vos professeurs pour l'essentiel : le raffinement et l'excellence.")}
+              {t("L'apprentissage pratique traditionnel mobilise des salles coûteuses pour des tâches répétitives élémentaires. Aurelia XR libère vos professeurs pour l'essentiel : le raffinement et l'excellence.")}
             </p>
           </div>
 

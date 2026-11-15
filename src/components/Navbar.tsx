@@ -53,7 +53,7 @@ export const Navbar: React.FC = () => {
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-xl font-semibold tracking-tight text-[#1D1D1F]">
-                  Virtuo<span className="text-[#0071E3]">Host</span>
+                  Aurelia <span className="text-[#0071E3]">XR</span>
                 </span>
                 <span className="hidden rounded-full border border-black/[0.08] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#6E6E73] sm:inline-block">
                   {t('XR Suite')}

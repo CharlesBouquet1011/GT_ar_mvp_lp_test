@@ -68,7 +68,7 @@ async function runE2ETest() {
     
     const pageTitle = await page.title();
     console.log(`Titre de page: "${pageTitle}"`);
-    if (!pageTitle.includes('VirtuoHost')) {
+    if (!pageTitle.includes('Aurelia XR')) {
       throw new Error(`Titre incorrect: ${pageTitle}`);
     }
 

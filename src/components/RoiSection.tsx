@@ -95,7 +95,7 @@ export const RoiSection: React.FC = () => {
                 {t('Témoignage Déploiement Pilote')}
               </span>
               <blockquote className="text-lg sm:text-xl font-serif italic text-slate-100 leading-relaxed">
-                {t('« VirtuoHost est né d’une ambition simple : permettre aux étudiants de répéter les gestes exigeants des arts de la table sans mobiliser une salle ni risquer le matériel. La réalité mixte leur donne le droit d’apprendre par l’essai, avant de servir de vrais convives. »')}
+                {t('« Aurelia XR est né d’une ambition simple : permettre aux étudiants de répéter les gestes exigeants des arts de la table sans mobiliser une salle ni risquer le matériel. La réalité mixte leur donne le droit d’apprendre par l’essai, avant de servir de vrais convives. »')}
               </blockquote>
               <div className="flex items-center gap-3 pt-2">
                 <div className="w-10 h-10 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center font-serif font-bold text-gold-300">
@@ -103,7 +103,7 @@ export const RoiSection: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-white">{t('Henri de Pascal')}</p>
-                  <p className="text-xs text-slate-400">{t('Fondateur & PDG de VirtuoHost')}</p>
+                  <p className="text-xs text-slate-400">{t('Fondateur & PDG d’Aurelia XR')}</p>
                 </div>
               </div>
             </div>

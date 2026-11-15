@@ -99,7 +99,7 @@ export const ComingSoonPage: React.FC = () => {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-serif font-black text-white mb-4">
-            {t("L'accès anticipé VirtuoHost arrive pour la rentrée")}
+            {t("L'accès anticipé Aurelia XR arrive pour la rentrée")}
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">

@@ -37,10 +37,10 @@ export const LanguageProvider: React.FC<React.PropsWithChildren> = ({ children }
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = translations[language]['VirtuoHost | Spatial Learning for Luxury Hospitality'];
+    document.title = translations[language]['Aurelia XR | Spatial Learning for Luxury Hospitality'];
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) {
-      description.content = translations[language]['Mixed reality training and assessment for hospitality schools. Practice table arts and service with VirtuoHost.'];
+      description.content = translations[language]['Mixed reality training and assessment for hospitality schools. Practice table arts and service with Aurelia XR.'];
     }
   }, [language]);
 

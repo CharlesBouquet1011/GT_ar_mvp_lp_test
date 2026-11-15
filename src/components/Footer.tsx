@@ -18,7 +18,7 @@ export const Footer: React.FC = () => {
                 <Eye className="w-5 h-5 text-gold-400" />
               </div>
               <span className="font-serif text-xl font-bold tracking-wide text-white">
-                Virtuo<span className="text-gold-400">Host</span>
+                Aurelia <span className="text-gold-400">XR</span>
               </span>
             </div>
             <p className="text-slate-300 max-w-md leading-relaxed text-sm">
@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                {t("Grilles d'évaluation conformes standards MOF / Meilleurs Ouvriers")}
+                {t("Grilles d'évaluation conformes aux référentiels MOF (Meilleurs Ouvriers de France)")}
               </span>
             </div>
           </div>
@@ -99,7 +99,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© {new Date().getFullYear()} VirtuoHost Technologies Inc. {t('Tous droits réservés.')}</p>
+          <p>{t("© 2026 Aurelia XR — Initiative étudiante d'innovation pédagogique. Tous droits réservés.")}</p>
           <div className="flex items-center gap-6">
             <span>{t('Confidentialité Pédagogique')}</span>
             <span>{t("Conditions d'Expérimentation Pilote")}</span>
