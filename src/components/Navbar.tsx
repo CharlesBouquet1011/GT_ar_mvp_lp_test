@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, ArrowRight, Menu, X, BarChart3, Sparkles } from 'lucide-react';
+import { Eye, ArrowRight, Menu, X, Sparkles } from 'lucide-react';
 import { analytics } from '../utils/analytics';
 import { Language, useLanguage } from '../contexts/LanguageContext';
 
@@ -81,14 +81,6 @@ export const Navbar: React.FC = () => {
           </nav>
 
           <div className="hidden items-center gap-3 lg:flex">
-            <Link
-              to="/stats"
-              title={t('Console Debug / Stats de conversion en direct')}
-              className="flex items-center gap-1.5 rounded-full px-2 py-2 text-xs text-[#6E6E73] transition-colors hover:text-[#0071E3]"
-            >
-              <BarChart3 className="h-4 w-4 text-emerald-500" />
-              <span className="hidden xl:inline">{t('Live Funnel')}</span>
-            </Link>
             {languageSwitch}
             <button
               onClick={() => handleGetNow('navbar')}
@@ -100,9 +92,6 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <Link to="/stats" className="rounded-full p-2 text-[#6E6E73] hover:text-[#0071E3]" title={t('Statistics')}>
-              <BarChart3 className="h-5 w-5 text-emerald-500" />
-            </Link>
             {languageSwitch}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

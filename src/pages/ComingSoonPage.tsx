@@ -366,12 +366,6 @@ export const ComingSoonPage: React.FC = () => {
               >
                 {t("Retour à l'accueil")}
               </Link>
-              <Link
-                to="/stats"
-                className="px-6 py-3.5 rounded-xl text-xs font-mono text-slate-300 bg-midnight-950 hover:bg-slate-900 border border-slate-800 hover:border-gold-500/40 transition-colors"
-              >
-                {t('Consulter les statistiques du test (/stats)')}
-              </Link>
             </div>
 
           </div>

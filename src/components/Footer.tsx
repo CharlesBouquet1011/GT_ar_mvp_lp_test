@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, ShieldCheck, Cpu, ArrowUpRight, Activity } from 'lucide-react';
+import { Eye, ShieldCheck, Cpu, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export const Footer: React.FC = () => {
@@ -90,15 +90,6 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/coming-soon" className="hover:text-gold-300 transition-colors">
                   {t("Liste d'attente Rentrée 2026/2027")}
-                </Link>
-              </li>
-              <li className="pt-2">
-                <Link
-                  to="/stats"
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-emerald-400 transition-colors font-mono py-1 px-2 rounded bg-slate-900/60 border border-slate-800"
-                >
-                  <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>{t('Stats Smoke Test (Local Admin)')}</span>
                 </Link>
               </li>
             </ul>
