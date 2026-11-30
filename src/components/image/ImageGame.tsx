@@ -308,7 +308,7 @@ export function ImageGame({ onExit }: ImageGameProps) {
   const accuracy = totalClicks === 0 ? 0 : Math.round((totalFound / totalClicks) * 100);
 
   return (
-    <div className="dark-section relative flex h-full w-full flex-col bg-midnight-950 text-white">
+    <div className="relative flex h-full w-full flex-col bg-midnight-950 text-white">
       {/* ── Top bar ─────────────────────────────────────────────────────── */}
       <div
         className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-3 py-2 sm:px-5"
