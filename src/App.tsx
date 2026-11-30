@@ -7,6 +7,7 @@ import { PlansPage } from './pages/PlansPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 import { StatsPage } from './pages/StatsPage';
 import { PrivacyPage } from './pages/PrivacyPage';
+import { DemoPage } from './pages/DemoPage';
 import { analytics } from './utils/analytics';
 import { LanguageProvider } from './contexts/LanguageContext';
 
@@ -27,25 +28,43 @@ function ScrollToTop() {
   return null;
 }
 
+/** Layout standard avec Navbar + Footer */
+function StandardLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col min-h-screen bg-midnight-950 font-sans selection:bg-gold-500/30 selection:text-white">
+      <Navbar />
+      <main className="flex-1">{children}</main>
+      <Footer />
+    </div>
+  );
+}
+
 export function App() {
   return (
     <LanguageProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="flex flex-col min-h-screen bg-midnight-950 font-sans selection:bg-gold-500/30 selection:text-white">
-          <Navbar />
-          <main className="flex-1">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/plans" element={<PlansPage />} />
-              <Route path="/coming-soon" element={<ComingSoonPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/stats" element={<StatsPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
+        <Routes>
+          {/* Route plein-écran sans Navbar/Footer */}
+          <Route path="/demo" element={<DemoPage />} />
+
+          {/* Routes avec layout standard */}
+          <Route
+            path="/*"
+            element={
+              <StandardLayout>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/plans" element={<PlansPage />} />
+                  <Route path="/coming-soon" element={<ComingSoonPage />} />
+                  <Route path="/privacy" element={<PrivacyPage />} />
+                  <Route path="/stats" element={<StatsPage />} />
+                  <Route path="*" element={<HomePage />} />
+                </Routes>
+              </StandardLayout>
+            }
+          />
+        </Routes>
       </BrowserRouter>
     </LanguageProvider>
   );

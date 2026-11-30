@@ -7,12 +7,14 @@ import {
   Play, 
   Zap,
   Building2,
-  Users
+  Users,
+  Sparkles
 } from 'lucide-react';
 import { ScrollShowcase } from '../components/ScrollShowcase';
 import { UseCasesSection } from '../components/UseCasesSection';
 import { RoiSection } from '../components/RoiSection';
 import { analytics } from '../utils/analytics';
+import { vrAnalytics } from '../utils/vrAnalytics';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export const HomePage: React.FC = () => {
@@ -22,6 +24,11 @@ export const HomePage: React.FC = () => {
   const handleGetNow = (source: string) => {
     analytics.trackClickGetNow(source);
     navigate('/plans');
+  };
+
+  const handleTryDemo = () => {
+    vrAnalytics.demoTryNowClicked();
+    navigate('/demo');
   };
 
   return (
@@ -69,6 +76,17 @@ export const HomePage: React.FC = () => {
               >
                 <span>{t('Get Now — Réserver un Accès Pilote')}</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
+              </button>
+
+              {/* ✨ Bouton Tester la démo (VR) */}
+              <button
+                data-testid="hero-try-demo"
+                onClick={handleTryDemo}
+                className="group flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-gold-500/10 border border-gold-500/40 px-7 py-4 text-sm font-medium tracking-tight text-gold-300 transition-all hover:bg-gold-500/20 hover:border-gold-500/70 hover:text-gold-200 sm:w-auto"
+              >
+                <Glasses className="w-4 h-4" />
+                <span>{t('Tester la démo VR')}</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform opacity-60" />
               </button>
 
               <a

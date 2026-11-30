@@ -24,13 +24,16 @@ export default defineConfig({
     },
   },
   build: {
-    chunkSizeWarningLimit: 800,
+    chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-posthog': ['posthog-js'],
           'vendor-icons': ['lucide-react'],
+          // Three.js et l'écosystème R3F dans un chunk vendor séparé
+          'vendor-three': ['three'],
+          'vendor-r3f': ['@react-three/fiber', '@react-three/drei', '@react-three/xr'],
         },
       },
     },

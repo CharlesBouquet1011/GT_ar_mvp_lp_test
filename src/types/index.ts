@@ -8,7 +8,15 @@ export type AnalyticsEventType =
   | 'submit_waitlist'
   | 'view_use_case'
   | 'explore_phase'
-  | 'change_language';
+  | 'change_language'
+  // ── VR Demo events ──────────────────────────────────────────────────
+  | 'demo_try_now_clicked'
+  | 'demo_mode_selected'
+  | 'vr_session_started'
+  | 'vr_session_ended'
+  | 'vr_error_found'
+  | 'vr_false_click'
+  | 'vr_demo_completed';
 
 export interface AnalyticsEvent {
   id: string;
