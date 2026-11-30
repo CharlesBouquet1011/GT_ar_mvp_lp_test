@@ -1,19 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/api/xr-state/static/:path*",
-      "destination": "https://eu-assets.i.posthog.com/static/:path*"
-    },
-    {
-      "source": "/api/xr-state/:path*/",
-      "destination": "https://eu.i.posthog.com/:path*/"
-    },
-    {
-      "source": "/api/xr-state/:path*",
-      "destination": "https://eu.i.posthog.com/:path*"
-    },
-    {
-      "source": "/((?!api/xr-state(?:/|$)).*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ]

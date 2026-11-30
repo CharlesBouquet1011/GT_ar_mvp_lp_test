@@ -1,4 +1,3 @@
-import posthog from 'posthog-js';
 import { AnalyticsEvent, AnalyticsEventType, FunnelStats, PlanType, WaitlistLead } from '../types';
 
 const LEGACY_TRACKING_STORAGE_KEYS = [
@@ -21,50 +20,43 @@ function getSessionId(): string {
   return 'sess_' + Math.random().toString(36).substring(2, 9) + '_' + Date.now();
 }
 
-// Initialize PostHog — guarded against StrictMode / HMR double-execution
-const rawPosthogKey = import.meta.env.VITE_POSTHOG_KEY as string | undefined;
-const posthogKey =
-  rawPosthogKey &&
-  typeof rawPosthogKey === 'string' &&
-  rawPosthogKey.trim() !== '' &&
-  rawPosthogKey.trim() !== 'phc_votre_cle_ici'
-    ? rawPosthogKey.trim()
-    : undefined;
+function createVisitorId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes);
+  } else {
+    bytes.forEach((_, index) => {
+      bytes[index] = Math.floor(Math.random() * 256);
+    });
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 
-let posthogReady = false;
-
-if (typeof window !== 'undefined') {
-  const win = window as any;
-  if (posthogKey) {
-    if (!win.__VIRTUOHOST_POSTHOG_INITIALIZED__ && !(posthog as any).__loaded) {
-      try {
-        posthog.init(posthogKey, {
-          api_host: '/api/xr-state',
-          ui_host: 'https://eu.posthog.com',
-          persistence: 'memory',
-          person_profiles: 'identified_only',
-          ip: false,
-          autocapture: false,
-          capture_pageview: false,
-          capture_dead_clicks: false,
-          capture_performance: false,
-          disable_external_dependency_loading: true,
-          disable_session_recording: true,
-        });
-        win.__VIRTUOHOST_POSTHOG_INITIALIZED__ = true;
-        posthogReady = true;
-        console.info('[Analytics] PostHog initialized via reverse proxy (/api/xr-state)');
-      } catch (err) {
-        console.warn('[Analytics] Failed to initialize PostHog:', err);
-      }
-    } else {
-      posthogReady = true;
+function getDistinctId(): string {
+  const key = 'aurelia_visitor_id';
+  try {
+    const storedId = window.localStorage.getItem(key);
+    if (storedId) return storedId;
+    const distinctId = createVisitorId();
+    window.localStorage.setItem(key, distinctId);
+    return distinctId;
+  } catch (error) {
+    if (import.meta.env.DEV) {
+      console.warn('[Analytics] Could not persist visitor ID:', error);
     }
+    return createVisitorId();
   }
 }
 
 class AnalyticsService {
   private sessionId: string;
+  private distinctId: string | null = null;
   private milestoneReached: Set<number> = new Set();
   private events: AnalyticsEvent[] = [];
   private leads: WaitlistLead[] = [];
@@ -92,13 +84,7 @@ class AnalyticsService {
 
     this.addEventInMemory(event);
 
-    if (posthogReady) {
-      try {
-        posthog.capture(name, event.properties);
-      } catch (err) {
-        console.warn('[Analytics] PostHog capture error:', err);
-      }
-    }
+    this.sendToApi(name, event.properties ?? {}, event.timestamp);
 
     if (import.meta.env.DEV) {
       console.log(
@@ -118,14 +104,11 @@ class AnalyticsService {
   public trackPageView(path?: string, extra: Record<string, any> = {}) {
     const resolvedPath = path || (typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/');
 
-    // Fire the standard PostHog $pageview so it appears natively in dashboards
-    if (posthogReady) {
-      try {
-        posthog.capture('$pageview', {
-          $current_url: typeof window !== 'undefined' ? window.location.origin + resolvedPath : resolvedPath,
-        });
-      } catch (_) { /* swallow */ }
-    }
+    this.sendToApi('$pageview', {
+      $current_url: typeof window !== 'undefined'
+        ? window.location.origin + resolvedPath
+        : resolvedPath,
+    }, new Date().toISOString());
 
     return this.track('page_view', {
       url: resolvedPath,
@@ -248,6 +231,37 @@ class AnalyticsService {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('virtuohost_analytics_event'));
     }
+  }
+
+  private sendToApi(event: string, properties: Record<string, unknown>, timestamp: string) {
+    if (typeof window === 'undefined') return;
+    this.distinctId ??= getDistinctId();
+
+    const payload = {
+      event,
+      distinct_id: this.distinctId,
+      properties,
+      timestamp,
+    };
+
+    void fetch('/api/xr-state', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).then((response) => {
+      if (response.status === 404 && import.meta.env.DEV) {
+        console.info('[Analytics] Vercel function unavailable in Vite dev; event:', payload);
+        return;
+      }
+      if (!response.ok && import.meta.env.DEV) {
+        console.warn(`[Analytics] Event endpoint returned ${response.status}:`, payload);
+      }
+    }).catch((error: unknown) => {
+      if (import.meta.env.DEV) {
+        console.warn('[Analytics] Event request failed:', error, payload);
+      }
+    });
   }
 
   public seedDemoData() {
