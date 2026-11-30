@@ -6,20 +6,20 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      '/api/telemetry/static': {
+      '/api/xr-state/static': {
         target: 'https://eu-assets.i.posthog.com',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/telemetry/, ''),
+        rewrite: (path) => path.replace(/^\/api\/xr-state/, ''),
       },
-      '/api/telemetry/decide': {
+      '/api/xr-state/decide': {
         target: 'https://eu.i.posthog.com',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/telemetry/, ''),
+        rewrite: (path) => path.replace(/^\/api\/xr-state/, ''),
       },
-      '/api/telemetry': {
+      '/api/xr-state': {
         target: 'https://eu.i.posthog.com',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api\/telemetry/, ''),
+        rewrite: (path) => path.replace(/^\/api\/xr-state/, ''),
       },
     },
   },

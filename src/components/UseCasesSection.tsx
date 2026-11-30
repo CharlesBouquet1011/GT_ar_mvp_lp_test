@@ -297,7 +297,7 @@ export const UseCasesSection: React.FC = () => {
                 ))}
               </div>
 
-              {/* Simulated Headset HUD / Telemetry Card */}
+              {/* Simulated headset HUD status card */}
               <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-black p-6">
                 <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800/80">
                   <div className="flex items-center gap-2">

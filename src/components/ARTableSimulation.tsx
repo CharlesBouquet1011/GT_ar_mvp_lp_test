@@ -461,7 +461,7 @@ export const ARTableSimulation: React.FC<ARTableSimulationProps> = React.memo(({
       {/* HTML / TAILWIND HUD WIDGETS OVERLAY */}
       {/* ========================================================= */}
 
-      {/* Top Left Headset Telemetry Pill (Safely positioned below header on mobile) */}
+      {/* Top-left headset status pill, positioned below the mobile header */}
       <div className="absolute top-16 sm:top-5 left-4 right-auto z-20 flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-[#1D1D1F] px-3.5 py-1.5 text-[10px] font-mono text-slate-300 backdrop-blur-md overflow-hidden sm:py-2 sm:text-xs">
         <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
         <span className="font-bold text-gold-400 shrink-0">{t('Réalité étendue :')}</span>

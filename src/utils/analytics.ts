@@ -39,18 +39,21 @@ if (typeof window !== 'undefined') {
     if (!win.__VIRTUOHOST_POSTHOG_INITIALIZED__ && !(posthog as any).__loaded) {
       try {
         posthog.init(posthogKey, {
-          api_host: '/api/telemetry',
+          api_host: '/api/xr-state',
           ui_host: 'https://eu.posthog.com',
           persistence: 'memory',
           person_profiles: 'identified_only',
           ip: false,
           autocapture: false,
           capture_pageview: false,
+          capture_dead_clicks: false,
+          capture_performance: false,
+          disable_external_dependency_loading: true,
           disable_session_recording: true,
         });
         win.__VIRTUOHOST_POSTHOG_INITIALIZED__ = true;
         posthogReady = true;
-        console.info('[Analytics] PostHog initialized via reverse proxy (/api/telemetry)');
+        console.info('[Analytics] PostHog initialized via reverse proxy (/api/xr-state)');
       } catch (err) {
         console.warn('[Analytics] Failed to initialize PostHog:', err);
       }
