@@ -4,8 +4,8 @@
     {
       "id": "round1_silence_cloth",
       "type": "yes_no_question",
-      "image": "round1_question_silence-cloth-before-tablecloth.jpg",
-      "correct_image": "round1_correct_tablecloth-on-top.jpg",
+      "image": "round1_question_tablecloth-laid-first.jpg",
+      "correct_image": "round1_correct_silence-cloth-goes-first.jpg",
       "question": "Is the tablecloth the first thing you put on the table?",
       "answer": "no",
       "explanation": "No. The silence cloth (molleton) goes on first. It protects the table from wine stains, stops the tablecloth from slipping and muffles the noise of plates and glasses. The tablecloth goes on top."
@@ -53,14 +53,9 @@
           "description": "The water glass sits right above the tip of the main knife. The other glasses are lined up from there.",
           "positions": [
             {
-              "x": 60,
-              "y": 47.5,
-              "r": 9
-            },
-            {
-              "x": 61.7,
-              "y": 63,
-              "r": 6
+              "x": 67,
+              "y": 58.5,
+              "r": 10
             }
           ]
         }
@@ -106,9 +101,9 @@
           "description": "Salt and pepper go in the center of the table, within reach of every guest.",
           "positions": [
             {
-              "x": 52.5,
-              "y": 69.4,
-              "r": 8.5
+              "x": 49.6,
+              "y": 58.8,
+              "r": 13
             }
           ]
         }
@@ -127,9 +122,9 @@
           "description": "A bottle coaster goes in the center of the table so the wine bottle never stains the tablecloth.",
           "positions": [
             {
-              "x": 52,
-              "y": 59,
-              "r": 15
+              "x": 50.7,
+              "y": 60.4,
+              "r": 16
             }
           ]
         }

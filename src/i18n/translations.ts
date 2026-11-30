@@ -474,6 +474,7 @@ const en: TranslationDictionary = {
   'Précision': 'Accuracy',
   'Temps': 'Time',
   'Mode calibrage : zones visibles, statistiques désactivées (touche H)': 'Calibration mode: zones visible, analytics off (press H)',
+  'Vous êtes très proche ! 🙂': 'You’re very close! 🙂',
 };
 
 const fr: TranslationDictionary = Object.keys(en).reduce<TranslationDictionary>((dictionary, sourceText) => {

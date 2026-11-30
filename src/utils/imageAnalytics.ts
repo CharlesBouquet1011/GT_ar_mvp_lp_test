@@ -35,11 +35,13 @@ export const imageAnalytics = {
     roundId: string,
     negativeClickNumber: number,
     clickPercent: { x: number; y: number },
+    nearMiss: boolean,
     timeSinceStartSec: number,
   ) {
     analytics.track('image_negative_click', {
       round_id: roundId,
       negative_click_number: negativeClickNumber,
+      near_miss: nearMiss,
       click_x_percent: Number(clickPercent.x.toFixed(1)),
       click_y_percent: Number(clickPercent.y.toFixed(1)),
       time_since_start_sec: Math.round(timeSinceStartSec),

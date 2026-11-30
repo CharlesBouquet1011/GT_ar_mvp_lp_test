@@ -8,7 +8,7 @@ import {
   type HitZone,
   type ImageMistake,
 } from '../../data/imageGame';
-import { useLanguage } from '../../contexts/LanguageContext';
+import { translations } from '../../i18n/translations';
 import { imageAnalytics } from '../../utils/imageAnalytics';
 
 interface ImageGameProps {
@@ -28,6 +28,16 @@ function isInsideZone(zone: HitZone, xPct: number, yPct: number, width: number, 
   const dy = ((yPct - zone.y) / 100) * height;
   return Math.hypot(dx, dy) <= (zone.r / 100) * width;
 }
+
+/** Ring around each valid zone: a click there gets a friendly "very close" hint. */
+function isNearZone(zone: HitZone, xPct: number, yPct: number, width: number, height: number) {
+  const nearRadius = zone.r + Math.max(4, zone.r * 0.5);
+  return isInsideZone({ ...zone, r: nearRadius }, xPct, yPct, width, height);
+}
+
+// The image mode is always displayed in English, whatever the site language switch says.
+const language = 'en' as const;
+const t = (text: string) => translations.en[text] ?? text;
 
 function formatDuration(totalSeconds: number) {
   const seconds = Math.max(0, Math.round(totalSeconds));
@@ -52,8 +62,6 @@ function ZoneCircle({ zone, className }: { zone: HitZone; className: string }) {
 }
 
 export function ImageGame({ onExit }: ImageGameProps) {
-  const { language, t } = useLanguage();
-
   const [roundIndex, setRoundIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('playing');
   const [foundIds, setFoundIds] = useState<Set<string>>(new Set());
@@ -61,6 +69,7 @@ export function ImageGame({ onExit }: ImageGameProps) {
   const [showCorrect, setShowCorrect] = useState(false);
   const [lastFound, setLastFound] = useState<ImageMistake | null>(null);
   const [missMarker, setMissMarker] = useState<MissMarker | null>(null);
+  const [nearMiss, setNearMiss] = useState(false);
   const [falseClicks, setFalseClicks] = useState(0);
   const [totalFound, setTotalFound] = useState(0);
   const [yesNoCorrect, setYesNoCorrect] = useState(0);
@@ -158,6 +167,8 @@ export function ImageGame({ onExit }: ImageGameProps) {
         (Date.now() - roundStartedAtRef.current) / 1000,
       );
     }
+    // Show the correct setup right away; the button lets the player go back to the original photo.
+    setShowCorrect(Boolean(round.correctImage));
     setPhase('review');
   };
 
@@ -173,9 +184,19 @@ export function ImageGame({ onExit }: ImageGameProps) {
       return;
     }
 
-    const hits = round.mistakes.filter((mistake) =>
-      mistake.zones.some((zone) => isInsideZone(zone, xPct, yPct, rect.width, rect.height)),
-    );
+    // When zones overlap, the zone whose center is closest to the click wins.
+    const hits = round.mistakes
+      .map((mistake) => ({
+        mistake,
+        distance: Math.min(
+          ...mistake.zones
+            .filter((zone) => isInsideZone(zone, xPct, yPct, rect.width, rect.height))
+            .map((zone) => Math.hypot(((xPct - zone.x) / 100) * rect.width, ((yPct - zone.y) / 100) * rect.height)),
+        ),
+      }))
+      .filter((hit) => Number.isFinite(hit.distance))
+      .sort((first, second) => first.distance - second.distance)
+      .map((hit) => hit.mistake);
     const newHit = hits.find((mistake) => !foundIdsRef.current.has(mistake.id));
     const timeSinceStartSec = (Date.now() - startedAtRef.current) / 1000;
 
@@ -203,14 +224,22 @@ export function ImageGame({ onExit }: ImageGameProps) {
       return;
     }
 
+    // Close to a mistake not found yet → friendly hint. Further away → no message.
+    const isNear = round.mistakes.some(
+      (mistake) =>
+        !foundIdsRef.current.has(mistake.id) &&
+        mistake.zones.some((zone) => isNearZone(zone, xPct, yPct, rect.width, rect.height)),
+    );
+
     falseClicksRef.current += 1;
     roundFalseClicksRef.current += 1;
     setFalseClicks(falseClicksRef.current);
-    imageAnalytics.negativeClick(round.id, falseClicksRef.current, { x: xPct, y: yPct }, timeSinceStartSec);
+    imageAnalytics.negativeClick(round.id, falseClicksRef.current, { x: xPct, y: yPct }, isNear, timeSinceStartSec);
 
     const key = Date.now();
     setMissMarker({ x: xPct, y: yPct, key });
-    later(() => setMissMarker((current) => (current?.key === key ? null : current)), 1200);
+    setNearMiss(isNear);
+    later(() => setMissMarker((current) => (current?.key === key ? null : current)), 1500);
   };
 
   const handleYesNo = (answer: boolean) => {
@@ -393,10 +422,10 @@ export function ImageGame({ onExit }: ImageGameProps) {
         </div>
       )}
 
-      {missMarker && phase === 'playing' && (
+      {missMarker && nearMiss && phase === 'playing' && (
         <div className="pointer-events-none absolute left-1/2 top-28 z-20 -translate-x-1/2">
-          <div className="whitespace-nowrap rounded-full bg-red-500/80 px-4 py-2 text-sm font-medium shadow-lg">
-            {t("Pas d'erreur ici…")}
+          <div className="whitespace-nowrap rounded-full bg-amber-500/90 px-4 py-2 text-sm font-medium shadow-lg">
+            {t('Vous êtes très proche ! 🙂')}
           </div>
         </div>
       )}
