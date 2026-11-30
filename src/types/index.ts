@@ -19,7 +19,15 @@ export type AnalyticsEventType =
   | 'vr_demo_completed'
   | 'vr_positive_click'
   | 'vr_negative_click'
-  | 'vr_session_summary';
+  | 'vr_session_summary'
+  // ── Image Demo events ───────────────────────────────────────────────
+  | 'image_session_started'
+  | 'image_session_ended'
+  | 'image_positive_click'
+  | 'image_negative_click'
+  | 'image_yesno_answered'
+  | 'image_round_completed'
+  | 'image_session_summary';
 
 export interface AnalyticsEvent {
   id: string;
