@@ -1,0 +1,134 @@
+{
+  "description": "Labels for the image mode of the demo. Positions are in % of the photo: x from the left, y from the top, r = radius in % of the width.",
+  "rounds": [
+    {
+      "id": "round1_silence_cloth",
+      "type": "yes_no_question",
+      "image": "round1_question_tablecloth-laid-first.jpg",
+      "correct_image": "round1_correct_silence-cloth-goes-first.jpg",
+      "question": "Is the tablecloth the first thing you put on the table?",
+      "answer": "no",
+      "explanation": "No. The silence cloth (molleton) goes on first. It protects the table from wine stains, stops the tablecloth from slipping and muffles the noise of plates and glasses. The tablecloth goes on top."
+    },
+    {
+      "id": "round2_tray",
+      "type": "yes_no_question",
+      "image": "round2_error_tray-held-with-two-hands-by-edges.jpg",
+      "correct_image": "round2_correct_tray-on-fingertips-centered.jpg",
+      "question": "Is this tray being carried correctly?",
+      "answer": "no",
+      "explanation": "No. A tray is never held with two hands by the edges. Carry it with one hand only, flat under its center on your fingertips, arm bent. Your other hand stays free to serve and open doors."
+    },
+    {
+      "id": "round3_bread_plate",
+      "type": "spot_the_mistake",
+      "image": "round3_error_missing-bread-plate-left.jpg",
+      "correct_image": "round3-4_correct_full-place-setting.jpg",
+      "prompt": "Something is missing from the place setting in front of you. Click where it should be.",
+      "mistakes": [
+        {
+          "id": "missing_bread_plate_left",
+          "error": "Missing bread plate",
+          "description": "The bread plate goes on the left, above the forks. Rule of thumb: solids on the left (bread, forks), liquids on the right (glasses). The plate you see on the right belongs to the next guest.",
+          "positions": [
+            {
+              "x": 9,
+              "y": 53,
+              "r": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "round4_water_glass",
+      "type": "spot_the_mistake",
+      "image": "round4_error_water-glass-not-above-knife-tip.jpg",
+      "correct_image": "round3-4_correct_full-place-setting.jpg",
+      "prompt": "Find the mistake on the place setting in front of you.",
+      "mistakes": [
+        {
+          "id": "water_glass_not_above_knife_tip",
+          "error": "Water glass not lined up with the knife tip",
+          "description": "The water glass sits right above the tip of the main knife. The other glasses are lined up from there.",
+          "positions": [
+            {
+              "x": 67,
+              "y": 58.5,
+              "r": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "round5_glasses_salt_pepper",
+      "type": "spot_the_mistake",
+      "image": "round5_error_missing-water-glasses_missing-salt-pepper.jpg",
+      "correct_image": "round5_correct_water-glasses-and-salt-pepper.jpg",
+      "prompt": "This table has 2 mistakes: 2 things are missing. Click where they should be.",
+      "mistakes": [
+        {
+          "id": "missing_water_glasses",
+          "error": "Missing water glasses",
+          "description": "Every place needs a water glass, set above the tip of the knife.",
+          "positions": [
+            {
+              "x": 38.7,
+              "y": 71.25,
+              "r": 4.5
+            },
+            {
+              "x": 25,
+              "y": 58.75,
+              "r": 4.5
+            },
+            {
+              "x": 52.5,
+              "y": 53.75,
+              "r": 4.5
+            },
+            {
+              "x": 70,
+              "y": 60.6,
+              "r": 4.5
+            }
+          ]
+        },
+        {
+          "id": "missing_salt_and_pepper",
+          "error": "Missing salt and pepper",
+          "description": "Salt and pepper go in the center of the table, within reach of every guest.",
+          "positions": [
+            {
+              "x": 49.6,
+              "y": 58.8,
+              "r": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "round6_bottle_coaster",
+      "type": "spot_the_mistake",
+      "image": "round6_error_missing-bottle-coaster.jpg",
+      "correct_image": "round6_correct_bottle-coaster-in-center.jpg",
+      "prompt": "Something is missing on this table.",
+      "mistakes": [
+        {
+          "id": "missing_bottle_coaster",
+          "error": "Missing bottle coaster",
+          "description": "A bottle coaster goes in the center of the table so the wine bottle never stains the tablecloth.",
+          "positions": [
+            {
+              "x": 50.7,
+              "y": 60.4,
+              "r": 16
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -453,6 +453,28 @@ const en: TranslationDictionary = {
   'Zéro faux clic — performance parfaite !': 'Zero missed clicks — perfect score!',
   'Rejouer': 'Play again',
   'Quitter': 'Exit',
+  // ── Image mode ───────────────────────────────────────────────────────
+  'Inspectez une table dressée et repérez les erreurs de service cachées.': 'Inspect a set table and spot the hidden service mistakes.',
+  '6 photos réelles': '6 real photos',
+  'Chargement des photos…': 'Loading the photos…',
+  'Photo': 'Photo',
+  'Oui': 'Yes',
+  'Non': 'No',
+  'Erreur trouvée !': 'Mistake found!',
+  'Bonne réponse !': 'Correct!',
+  'Mauvaise réponse': 'Not quite',
+  'Toutes les erreurs de cette photo sont trouvées.': 'You found every mistake in this photo.',
+  'Voir la bonne version': 'Show the correct setup',
+  'Voir la photo d’origine': 'Show the original photo',
+  'Bonne version': 'Correct setup',
+  'Photo suivante': 'Next photo',
+  'Voir mon score': 'See my score',
+  'Bilan de la partie': 'Your results',
+  'Réponses Oui / Non': 'Yes / No answers',
+  'Précision': 'Accuracy',
+  'Temps': 'Time',
+  'Mode calibrage : zones visibles, statistiques désactivées (touche H)': 'Calibration mode: zones visible, analytics off (press H)',
+  'Vous êtes très proche ! 🙂': 'You’re very close! 🙂',
 };
 
 const fr: TranslationDictionary = Object.keys(en).reduce<TranslationDictionary>((dictionary, sourceText) => {
