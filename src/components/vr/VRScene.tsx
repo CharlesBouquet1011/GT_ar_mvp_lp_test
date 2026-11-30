@@ -11,9 +11,9 @@ import { vrAnalytics } from '../../utils/vrAnalytics';
 // ─────────────────────────────────────────────────────────────────────────────
 interface HitZoneProps {
   error: VRError;
+  position: [number, number, number];
   isFound: boolean;
   debugHitboxes: boolean;
-  hitbox: THREE.Box3 | undefined;
   onHit: (error: VRError) => void;
   onInspect: (error: VRError | null) => void;
 }
@@ -26,15 +26,14 @@ interface SceneProps {
   debugHitboxes: boolean;
 }
 
+type HitboxPositions = Map<string, [number, number, number]>;
+
 // ─────────────────────────────────────────────────────────────────────────────
-// Hitzone invisible pour chaque erreur (sphère ou boîte englobante)
+// Hitbox indépendante définie par les coordonnées de configuration.
 // ─────────────────────────────────────────────────────────────────────────────
-function HitZone({ error, isFound, debugHitboxes, hitbox, onHit, onInspect }: HitZoneProps) {
+function HitZone({ error, position, isFound, debugHitboxes, onHit, onInspect }: HitZoneProps) {
   const [flash, setFlash] = useState<'found' | null>(null);
   const { gl } = useThree();
-  const isSphere = error.hitbox === 'sphere';
-  const hitboxCenter = hitbox?.getCenter(new THREE.Vector3());
-  const hitboxSize = hitbox?.getSize(new THREE.Vector3());
 
   const handleClick = useCallback((event: { stopPropagation: () => void }) => {
     event.stopPropagation();
@@ -50,11 +49,10 @@ function HitZone({ error, isFound, debugHitboxes, hitbox, onHit, onInspect }: Hi
   const color = isFound ? '#22c55e' : 'transparent';
   const opacity = isFound ? 0.35 : 0;
 
-  if (!isSphere && (!hitboxCenter || !hitboxSize)) return null;
-
   return (
     <mesh
-      position={isSphere ? error.position : hitboxCenter!.toArray()}
+      position={position}
+      raycast={debugHitboxes ? () => {} : THREE.Mesh.prototype.raycast}
       userData={{ isHitZone: true }}
       onClick={handleClick}
       onPointerOver={(event) => {
@@ -73,11 +71,7 @@ function HitZone({ error, isFound, debugHitboxes, hitbox, onHit, onInspect }: Hi
         }
       }}
     >
-      {isSphere ? (
-        <sphereGeometry args={[error.radius, 16, 16]} />
-      ) : (
-        <boxGeometry args={hitboxSize!.toArray()} />
-      )}
+      <boxGeometry args={error.size} />
       <meshStandardMaterial
         color={debugHitboxes ? '#ff0000' : flash === 'found' ? '#22c55e' : color}
         transparent
@@ -88,17 +82,13 @@ function HitZone({ error, isFound, debugHitboxes, hitbox, onHit, onInspect }: Hi
       {/* Halo de validation visible */}
       {isFound && !debugHitboxes && (
         <mesh>
-          {isSphere ? (
-            <sphereGeometry args={[error.radius + 0.015, 16, 16]} />
-          ) : (
-            <boxGeometry
-              args={[
-                hitboxSize!.x + 0.03,
-                hitboxSize!.y + 0.03,
-                hitboxSize!.z + 0.03,
-              ]}
-            />
-          )}
+          <boxGeometry
+            args={[
+              error.size[0] + 0.03,
+              error.size[1] + 0.03,
+              error.size[2] + 0.03,
+            ]}
+          />
           <meshStandardMaterial
             color="#22c55e"
             transparent
@@ -112,72 +102,124 @@ function HitZone({ error, isFound, debugHitboxes, hitbox, onHit, onInspect }: Hi
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Modèle 3D .glb
+// Modèle 3D .glb : le raycasting n'est activé que pour calibrer en mode debug.
 // ─────────────────────────────────────────────────────────────────────────────
 function TableModel({
-  onHitboxesReady,
+  debugHitboxes,
+  onCalibrated,
 }: {
-  onHitboxesReady: (hitboxes: Map<string, THREE.Box3>) => void;
+  debugHitboxes: boolean;
+  onCalibrated: (positions: HitboxPositions) => void;
 }) {
   const { scene } = useGLTF('/models/table_setup.glb');
 
   useEffect(() => {
     scene.updateMatrixWorld(true);
-    const meshes: THREE.Mesh[] = [];
-    // Active les ombres sur tous les meshes
+    const candidates: Array<{
+      center: THREE.Vector3;
+      size: THREE.Vector3;
+    }> = [];
+
     scene.traverse((child) => {
       if ((child as THREE.Mesh).isMesh) {
-        meshes.push(child as THREE.Mesh);
-        const worldPosition = child.getWorldPosition(new THREE.Vector3());
+        const mesh = child as THREE.Mesh;
+        const worldPosition = mesh.getWorldPosition(new THREE.Vector3());
         console.log('Mesh:', child.name, 'World position:', worldPosition);
-        child.castShadow = true;
-        child.receiveShadow = true;
+        const bounds = new THREE.Box3().setFromObject(mesh);
+        if (!bounds.isEmpty()) {
+          const size = bounds.getSize(new THREE.Vector3());
+          if (size.x < 0.5 && size.y < 0.5 && size.z < 0.5) {
+            candidates.push({
+              center: bounds.getCenter(new THREE.Vector3()),
+              size,
+            });
+          }
+        }
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
       }
     });
 
-    const hitboxes = new Map<string, THREE.Box3>();
+    const offsets: THREE.Vector3[] = [];
+
     VR_ERRORS.forEach((error) => {
-      if (error.hitbox === 'sphere') return;
+      if (!error.hasMesh) return;
+      const target = new THREE.Vector3(
+        error.position[0],
+        error.position[1] + error.offsetY,
+        error.position[2],
+      );
+      let closest: (typeof candidates)[number] | undefined;
+      let closestDistance = 0.15;
 
-      const meshName = error.meshName;
-      const candidates = meshName
-        ? meshes.filter(
-            (mesh) => mesh.name === meshName || mesh.name.startsWith(meshName),
-          )
-        : meshes;
-      const target = new THREE.Vector3(...error.position);
-      let closestBox: THREE.Box3 | undefined;
-      let closestDistance = Infinity;
-
-      candidates.forEach((mesh) => {
-        const bounds = new THREE.Box3().setFromObject(mesh);
-        if (bounds.isEmpty()) return;
-
-        const center = bounds.getCenter(new THREE.Vector3());
-        const distance = center.distanceToSquared(target);
+      candidates.forEach((candidate) => {
+        const distance = candidate.center.distanceTo(target);
         if (distance < closestDistance) {
+          closest = candidate;
           closestDistance = distance;
-          closestBox = bounds;
         }
       });
 
-      if (closestBox) {
-        const paddedBox = closestBox.clone().expandByScalar(error.padding ?? 0.012);
-        if (error.maxHitboxSize) {
-          const center = paddedBox.getCenter(new THREE.Vector3());
-          const size = paddedBox
-            .getSize(new THREE.Vector3())
-            .min(new THREE.Vector3(...error.maxHitboxSize));
-          paddedBox.setFromCenterAndSize(center, size);
-        }
-        hitboxes.set(error.id, paddedBox);
-      } else {
-        console.warn(`No mesh found for VR error "${error.id}".`);
+      if (closest) {
+        offsets.push(closest.center.clone().sub(target));
       }
     });
 
-    onHitboxesReady(hitboxes);
-  }, [scene, onHitboxesReady]);
+    const globalOffset = offsets.length
+      ? offsets.reduce((sum, offset) => sum.add(offset), new THREE.Vector3())
+          .multiplyScalar(1 / offsets.length)
+      : new THREE.Vector3();
+    const calibratedPositions: HitboxPositions = new Map();
+
+    VR_ERRORS.forEach((error) => {
+      const adjustedTarget = new THREE.Vector3(
+        error.position[0],
+        error.position[1] + error.offsetY,
+        error.position[2],
+      ).add(globalOffset);
+      let individualMesh: (typeof candidates)[number] | undefined;
+      let individualMeshDistance = 0.1;
+
+      if (error.hasMesh) {
+        candidates.forEach((candidate) => {
+          if (Math.max(candidate.size.x, candidate.size.z) >= 0.4) return;
+          const distance = candidate.center.distanceTo(adjustedTarget);
+          if (distance < individualMeshDistance) {
+            individualMesh = candidate;
+            individualMeshDistance = distance;
+          }
+        });
+      }
+
+      const finalPosition: [number, number, number] = individualMesh
+        ? [
+            individualMesh.center.x,
+            error.position[1] + globalOffset.y + error.offsetY,
+            individualMesh.center.z,
+          ]
+        : [
+            adjustedTarget.x,
+            adjustedTarget.y,
+            adjustedTarget.z,
+          ];
+      calibratedPositions.set(error.id, finalPosition);
+      console.log(
+        error.id,
+        individualMesh ? 'snapped_to_mesh' : 'calculated_from_offset',
+        finalPosition,
+      );
+    });
+
+    onCalibrated(calibratedPositions);
+  }, [scene, onCalibrated]);
+
+  useEffect(() => {
+    scene.traverse((child) => {
+      if (!(child as THREE.Mesh).isMesh) return;
+      const mesh = child as THREE.Mesh;
+      mesh.raycast = debugHitboxes ? THREE.Mesh.prototype.raycast : () => null;
+    });
+  }, [scene, debugHitboxes]);
 
   return <primitive object={scene} />;
 }
@@ -254,13 +296,22 @@ function FalseClickDetector({
 
       if (intersects.length > 0) {
         if (debugHitboxes) {
-          const { x, y, z } = intersects[0].point;
-          console.log([x, y, z]);
+          const target = intersects.find(
+            (intersection) => !intersection.object.userData?.isHitZone,
+          );
+          if (target) {
+            const point = target.point;
+            console.log('Target coords:', [
+              point.x.toFixed(4),
+              point.y.toFixed(4),
+              point.z.toFixed(4),
+            ]);
+          }
         }
         const hitZoneHit = intersects.some(
           (intersection) => intersection.object.userData?.isHitZone,
         );
-        if (!hitZoneHit) {
+        if (!hitZoneHit && !debugHitboxes) {
           onFalseClick(intersects[0].point);
         }
       }
@@ -289,7 +340,22 @@ function FalseClickDetector({
 // Scène principale
 // ─────────────────────────────────────────────────────────────────────────────
 function Scene({ onErrorFound, onFalseClick, onInspect, foundIds, debugHitboxes }: SceneProps) {
-  const [hitboxes, setHitboxes] = useState<Map<string, THREE.Box3>>();
+  const [hitboxPositions, setHitboxPositions] = useState<HitboxPositions>(
+    () => new Map(
+      VR_ERRORS.map((error) => [
+        error.id,
+        [
+          error.position[0],
+          error.position[1] + error.offsetY,
+          error.position[2],
+        ],
+      ]),
+    ),
+  );
+
+  useEffect(() => {
+    console.log('Total hitboxes:', VR_ERRORS.length);
+  }, []);
 
   return (
     <>
@@ -305,7 +371,10 @@ function Scene({ onErrorFound, onFalseClick, onInspect, foundIds, debugHitboxes 
 
       {/* Modèle de table */}
       <Suspense fallback={null}>
-        <TableModel onHitboxesReady={setHitboxes} />
+        <TableModel
+          debugHitboxes={debugHitboxes}
+          onCalibrated={setHitboxPositions}
+        />
       </Suspense>
 
       {/* Zones de collision pour chaque erreur */}
@@ -313,9 +382,13 @@ function Scene({ onErrorFound, onFalseClick, onInspect, foundIds, debugHitboxes 
         <HitZone
           key={err.id}
           error={err}
+          position={hitboxPositions.get(err.id) ?? [
+            err.position[0],
+            err.position[1] + err.offsetY,
+            err.position[2],
+          ]}
           isFound={foundIds.has(err.id)}
           debugHitboxes={debugHitboxes}
-          hitbox={hitboxes?.get(err.id)}
           onHit={onErrorFound}
           onInspect={onInspect}
         />

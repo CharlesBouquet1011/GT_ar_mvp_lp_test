@@ -1,14 +1,7 @@
 /**
  * Configuration des 8 erreurs de dressage à détecter dans la scène VR.
  *
- * AXES Three.js vs Blender :
- *   Blender  →  Three.js
- *   X        →  X  (inchangé)
- *   Y        →  Z  (profondeur)
- *   Z        →  Y  (hauteur)
- *
- * Les coordonnées ci-dessous sont déjà en repère Three.js (Y-up).
- * Les marges et dimensions maximales des hitboxes sont exprimées en mètres.
+ * Positions and hitboxes are defined directly in the Three.js Y-up coordinate system.
  */
 
 export type LocalizedText = Record<'fr' | 'en', string>;
@@ -23,16 +16,12 @@ export interface VRError {
   analyticsName: string;
   /** Position [x, y, z] en repère Three.js (Y-up) */
   position: [number, number, number];
-  /** Type de hitbox ; les erreurs mesh sont utilisées par défaut. */
-  hitbox?: 'mesh' | 'sphere';
-  /** Rayon de la hitbox sphérique en mètres */
-  radius: number;
-  /** Marge ajoutée à chaque côté de la Box3 du mesh */
-  padding?: number;
-  /** Dimensions maximales de la hitbox [x, y, z] */
-  maxHitboxSize?: [number, number, number];
-  /** Nom de mesh à privilégier lors de la recherche dans le modèle */
-  meshName?: string;
+  /** Dimensions fixes de la hitbox [largeur, hauteur, profondeur], en mètres */
+  size: [number, number, number];
+  /** Décalage vertical du centre de la hitbox, en mètres */
+  offsetY: number;
+  /** Whether this error corresponds to an object expected in the model */
+  hasMesh: boolean;
   /** Indice affiché dans le HUD (1-based) */
   index: number;
 }
@@ -50,9 +39,10 @@ export const VR_ERRORS: VRError[] = [
       en: 'The bread plate is missing from its place to the left of the main plate.',
     },
     analyticsName: 'Missing bread plate',
-    hitbox: 'sphere',
-    position: [0.504842, -0.121325, 0.785407],
-    radius: 0.1,
+    position: [0.5048, 0.7694, 0.1213],
+    size: [0.18, 0.06, 0.18],
+    offsetY: 0.02,
+    hasMesh: false,
     index: 1,
   },
   {
@@ -67,11 +57,10 @@ export const VR_ERRORS: VRError[] = [
       en: 'The meat knife on the right side of the plate is facing the wrong way.',
     },
     analyticsName: 'Meat knife facing the wrong way',
-    position: [0.584425, 0.081668, 0.770997],
-    meshName: 'Finnish_knife_1',
-    padding: 0.012,
-    maxHitboxSize: [0.26, 0.08, 0.08],
-    radius: 0.09,
+    position: [0.5844, 0.7550, -0.0817],
+    size: [0.25, 0.05, 0.06],
+    offsetY: 0.02,
+    hasMesh: true,
     index: 2,
   },
   {
@@ -86,11 +75,10 @@ export const VR_ERRORS: VRError[] = [
       en: 'The meat knife is positioned too low relative to the plate.',
     },
     analyticsName: 'Meat knife positioned too low',
-    position: [-0.591144, -0.082056, 0.770997],
-    meshName: 'Finnish_knife_3',
-    padding: 0.012,
-    maxHitboxSize: [0.26, 0.08, 0.08],
-    radius: 0.09,
+    position: [-0.5911, 0.7550, 0.0821],
+    size: [0.25, 0.05, 0.06],
+    offsetY: 0.02,
+    hasMesh: true,
     index: 3,
   },
   {
@@ -105,11 +93,10 @@ export const VR_ERRORS: VRError[] = [
       en: 'The napkin beside this place setting is facing the wrong way.',
     },
     analyticsName: 'Napkin facing the wrong way (1/2)',
-    position: [-0.591144, 0.005137, 0.770997],
-    meshName: 'napkin_Baked001',
-    padding: 0.012,
-    maxHitboxSize: [0.26, 0.08, 0.08],
-    radius: 0.1,
+    position: [-0.5911, 0.7550, -0.0051],
+    size: [0.26, 0.06, 0.10],
+    offsetY: 0.02,
+    hasMesh: true,
     index: 4,
   },
   {
@@ -124,11 +111,10 @@ export const VR_ERRORS: VRError[] = [
       en: 'The napkin beside this place setting is facing the wrong way.',
     },
     analyticsName: 'Napkin facing the wrong way (2/2)',
-    position: [0.00374, 0.602481, 0.770997],
-    meshName: 'napkin_Baked',
-    padding: 0.012,
-    maxHitboxSize: [0.18, 0.08, 0.26],
-    radius: 0.1,
+    position: [0.0037, 0.7550, -0.6025],
+    size: [0.10, 0.06, 0.26],
+    offsetY: 0.02,
+    hasMesh: true,
     index: 5,
   },
   {
@@ -143,11 +129,10 @@ export const VR_ERRORS: VRError[] = [
       en: 'The water glass is too far out instead of being aligned with the place setting.',
     },
     analyticsName: 'Water glass too far out',
-    position: [-0.46021, -0.190881, 0.770997],
-    meshName: 'SM_Glass_2',
-    padding: 0.02,
-    maxHitboxSize: [0.15, 0.26, 0.15],
-    radius: 0.09,
+    position: [-0.4602, 0.7550, 0.1909],
+    size: [0.11, 0.22, 0.11],
+    offsetY: 0.11,
+    hasMesh: true,
     index: 6,
   },
   {
@@ -162,11 +147,10 @@ export const VR_ERRORS: VRError[] = [
       en: 'The dessert fork is positioned too far inside the place setting.',
     },
     analyticsName: 'Dessert fork too far in',
-    position: [0.006946, -0.517196, 0.770997],
-    meshName: 'fork_3',
-    padding: 0.012,
-    maxHitboxSize: [0.18, 0.06, 0.08],
-    radius: 0.09,
+    position: [0.0069, 0.7550, 0.5172],
+    size: [0.22, 0.05, 0.05],
+    offsetY: 0.02,
+    hasMesh: true,
     index: 7,
   },
   {
@@ -181,11 +165,10 @@ export const VR_ERRORS: VRError[] = [
       en: 'The centerpiece is offset from the center of the table.',
     },
     analyticsName: 'Off-center centerpiece',
-    position: [0.0, 0.0, 0.770997],
-    meshName: 'Leaf_',
-    padding: 0.02,
-    maxHitboxSize: [0.16, 0.16, 0.16],
-    radius: 0.15,
+    position: [0.0, 0.770997, 0.0],
+    size: [0.18, 0.20, 0.18],
+    offsetY: 0.10,
+    hasMesh: true,
     index: 8,
   },
 ];
