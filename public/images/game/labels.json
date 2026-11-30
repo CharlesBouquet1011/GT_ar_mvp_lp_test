@@ -114,7 +114,7 @@
       "type": "spot_the_mistake",
       "image": "round6_error_missing-bottle-coaster.jpg",
       "correct_image": "round6_correct_bottle-coaster-in-center.jpg",
-      "prompt": "Something is missing in the center of this table. Click where it should be.",
+      "prompt": "Something is missing on this table.",
       "mistakes": [
         {
           "id": "missing_bottle_coaster",

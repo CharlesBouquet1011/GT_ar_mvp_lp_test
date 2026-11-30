@@ -8,7 +8,7 @@ import {
   type HitZone,
   type ImageMistake,
 } from '../../data/imageGame';
-import { translations } from '../../i18n/translations';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { imageAnalytics } from '../../utils/imageAnalytics';
 
 interface ImageGameProps {
@@ -35,10 +35,6 @@ function isNearZone(zone: HitZone, xPct: number, yPct: number, width: number, he
   return isInsideZone({ ...zone, r: nearRadius }, xPct, yPct, width, height);
 }
 
-// The image mode is always displayed in English, whatever the site language switch says.
-const language = 'en' as const;
-const t = (text: string) => translations.en[text] ?? text;
-
 function formatDuration(totalSeconds: number) {
   const seconds = Math.max(0, Math.round(totalSeconds));
   const minutes = Math.floor(seconds / 60);
@@ -62,6 +58,9 @@ function ZoneCircle({ zone, className }: { zone: HitZone; className: string }) {
 }
 
 export function ImageGame({ onExit }: ImageGameProps) {
+  // Follows the site FR / EN switch, like the rest of the site.
+  const { language, t } = useLanguage();
+
   const [roundIndex, setRoundIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('playing');
   const [foundIds, setFoundIds] = useState<Set<string>>(new Set());
@@ -309,7 +308,7 @@ export function ImageGame({ onExit }: ImageGameProps) {
   const accuracy = totalClicks === 0 ? 0 : Math.round((totalFound / totalClicks) * 100);
 
   return (
-    <div className="relative flex h-full w-full flex-col bg-midnight-950 text-white">
+    <div className="dark-section relative flex h-full w-full flex-col bg-midnight-950 text-white">
       {/* ── Top bar ─────────────────────────────────────────────────────── */}
       <div
         className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 px-3 py-2 sm:px-5"
@@ -350,10 +349,10 @@ export function ImageGame({ onExit }: ImageGameProps) {
         </p>
       )}
 
-      {/* ── Photo ──────────────────────────────────────────────────────── */}
-      <div className="flex min-h-0 flex-1 items-start justify-center px-2 pb-2 sm:px-4">
+      {/* ── Photo + answer panel (side by side on desktop, stacked on mobile) ── */}
+      <div className="flex min-h-0 flex-1 flex-col items-center gap-3 overflow-y-auto px-2 pb-3 sm:px-4 lg:flex-row lg:items-center lg:justify-center lg:gap-6">
         <div
-          className={`relative select-none ${round.kind === 'spot' && phase === 'playing' ? 'cursor-crosshair' : ''}`}
+          className={`relative shrink-0 select-none ${round.kind === 'spot' && phase === 'playing' ? 'cursor-crosshair' : ''}`}
           style={{ lineHeight: 0 }}
           onClick={handlePhotoClick}
         >
@@ -361,7 +360,13 @@ export function ImageGame({ onExit }: ImageGameProps) {
             src={photoSrc}
             alt=""
             draggable={false}
-            className="block h-auto max-h-[calc(100svh-150px)] w-auto max-w-full rounded-2xl"
+            className={`block h-auto w-auto max-w-full rounded-2xl lg:max-w-[60vw] ${
+              phase === 'review'
+                ? 'max-h-[40svh] lg:max-h-[calc(100svh-150px)]'
+                : round.kind === 'yesno'
+                  ? 'max-h-[calc(100svh-230px)] lg:max-h-[calc(100svh-150px)]'
+                  : 'max-h-[calc(100svh-150px)]'
+            }`}
           />
 
           {showCorrect && (
@@ -407,57 +412,31 @@ export function ImageGame({ onExit }: ImageGameProps) {
             </>
           )}
         </div>
-      </div>
 
-      {/* ── Toasts ─────────────────────────────────────────────────────── */}
-      {lastFound && phase === 'playing' && (
-        <div className="pointer-events-none absolute left-1/2 top-28 z-20 w-[calc(100%-1rem)] -translate-x-1/2 sm:w-auto sm:max-w-lg">
-          <div className="flex items-start gap-2 rounded-2xl bg-emerald-500/90 px-4 py-2.5 text-sm shadow-lg">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
-            <div>
-              <p className="font-semibold">{t('Erreur trouvée !')}</p>
-              <p>{lastFound.name[language]}</p>
-            </div>
+        {/* ── Yes / No buttons ── */}
+        {round.kind === 'yesno' && phase === 'playing' && (
+          <div className="flex shrink-0 justify-center gap-4 lg:flex-col">
+            <button
+              onClick={() => handleYesNo(true)}
+              className="min-w-32 rounded-full bg-emerald-500 px-8 py-3 text-base font-semibold shadow-xl transition-colors hover:bg-emerald-400"
+            >
+              {t('Oui')}
+            </button>
+            <button
+              onClick={() => handleYesNo(false)}
+              className="min-w-32 rounded-full bg-red-500 px-8 py-3 text-base font-semibold shadow-xl transition-colors hover:bg-red-400"
+            >
+              {t('Non')}
+            </button>
           </div>
-        </div>
-      )}
+        )}
 
-      {missMarker && nearMiss && phase === 'playing' && (
-        <div className="pointer-events-none absolute left-1/2 top-28 z-20 -translate-x-1/2">
-          <div className="whitespace-nowrap rounded-full bg-amber-500/90 px-4 py-2 text-sm font-medium shadow-lg">
-            {t('Vous êtes très proche ! 🙂')}
-          </div>
-        </div>
-      )}
-
-      {/* ── Yes / No buttons ───────────────────────────────────────────── */}
-      {round.kind === 'yesno' && phase === 'playing' && (
-        <div
-          className="absolute inset-x-0 bottom-0 z-20 flex justify-center gap-4 p-4"
-          style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
-        >
-          <button
-            onClick={() => handleYesNo(true)}
-            className="min-w-32 rounded-full bg-emerald-500 px-8 py-3 text-base font-semibold shadow-xl transition-colors hover:bg-emerald-400"
+        {/* ── Round review: explanation + correct photo + next ── */}
+        {phase === 'review' && (
+          <div
+            className="w-full max-w-xl shrink-0 rounded-3xl border border-gold-500/40 bg-midnight-900/95 p-5 shadow-2xl lg:w-[400px]"
+            style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
           >
-            {t('Oui')}
-          </button>
-          <button
-            onClick={() => handleYesNo(false)}
-            className="min-w-32 rounded-full bg-red-500 px-8 py-3 text-base font-semibold shadow-xl transition-colors hover:bg-red-400"
-          >
-            {t('Non')}
-          </button>
-        </div>
-      )}
-
-      {/* ── Round review: explanation + correct photo + next ─────────────── */}
-      {phase === 'review' && (
-        <div
-          className="absolute inset-x-0 bottom-0 z-20 flex justify-center p-3"
-          style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
-        >
-          <div className="max-h-[45svh] w-full max-w-xl overflow-y-auto rounded-3xl border border-gold-500/40 bg-midnight-900/95 p-5 shadow-2xl backdrop-blur">
             {round.kind === 'yesno' ? (
               <div className="mb-3 flex items-start gap-2">
                 {yesNoAnswer === round.answer ? (
@@ -502,6 +481,27 @@ export function ImageGame({ onExit }: ImageGameProps) {
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
+          </div>
+        )}
+      </div>
+
+      {/* ── Toasts ─────────────────────────────────────────────────────── */}
+      {lastFound && phase === 'playing' && (
+        <div className="pointer-events-none absolute left-1/2 top-28 z-20 w-[calc(100%-1rem)] -translate-x-1/2 sm:w-auto sm:max-w-lg">
+          <div className="flex items-start gap-2 rounded-2xl bg-emerald-500/90 px-4 py-2.5 text-sm shadow-lg">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              <p className="font-semibold">{t('Erreur trouvée !')}</p>
+              <p>{lastFound.name[language]}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {missMarker && nearMiss && phase === 'playing' && (
+        <div className="pointer-events-none absolute left-1/2 top-28 z-20 -translate-x-1/2">
+          <div className="whitespace-nowrap rounded-full bg-amber-500/90 px-4 py-2 text-sm font-medium shadow-lg">
+            {t('Vous êtes très proche ! 🙂')}
           </div>
         </div>
       )}

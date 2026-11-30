@@ -188,8 +188,8 @@ export const IMAGE_ROUNDS: ImageRound[] = [
     image: `${DIR}/round6_error_missing-bottle-coaster.jpg`,
     correctImage: `${DIR}/round6_correct_bottle-coaster-in-center.jpg`,
     prompt: {
-      en: 'Something is missing in the center of this table. Click where it should be.',
-      fr: 'Il manque quelque chose au centre de cette table. Cliquez là où il devrait être.',
+      en: 'Something is missing on this table.',
+      fr: 'Il manque quelque chose sur cette table.',
     },
     mistakes: [
       {
