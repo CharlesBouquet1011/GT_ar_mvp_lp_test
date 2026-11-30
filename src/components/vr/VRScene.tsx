@@ -20,7 +20,7 @@ interface HitZoneProps {
 
 interface SceneProps {
   onErrorFound: (error: VRError) => void;
-  onFalseClick: (position: THREE.Vector3) => void;
+  onFalseClick: (position: THREE.Vector3 | undefined) => void;
   onInspect: (error: VRError | null) => void;
   foundIds: Set<string>;
   debugHitboxes: boolean;
@@ -228,12 +228,10 @@ function TableModel({
 // Raycaster pour faux clics (clic dans le vide)
 // ─────────────────────────────────────────────────────────────────────────────
 function FalseClickDetector({
-  foundIds,
   onFalseClick,
   debugHitboxes,
 }: {
-  foundIds: Set<string>;
-  onFalseClick: (pos: THREE.Vector3) => void;
+  onFalseClick: (pos: THREE.Vector3 | undefined) => void;
   debugHitboxes: boolean;
 }) {
   const { gl, camera, scene } = useThree();
@@ -294,27 +292,27 @@ function FalseClickDetector({
       raycaster.current.setFromCamera(new THREE.Vector2(x, y), camera);
       const intersects = raycaster.current.intersectObjects(scene.children, true);
 
-      if (intersects.length > 0) {
-        if (debugHitboxes) {
-          const target = intersects.find(
-            (intersection) => !intersection.object.userData?.isHitZone,
-          );
-          if (target) {
-            const point = target.point;
-            console.log('Target coords:', [
-              point.x.toFixed(4),
-              point.y.toFixed(4),
-              point.z.toFixed(4),
-            ]);
-          }
-        }
-        const hitZoneHit = intersects.some(
-          (intersection) => intersection.object.userData?.isHitZone,
+      if (debugHitboxes) {
+        const target = intersects.find(
+          (intersection) => !intersection.object.userData?.isHitZone,
         );
-        if (!hitZoneHit && !debugHitboxes) {
-          onFalseClick(intersects[0].point);
+        if (target) {
+          const point = target.point;
+          console.log('Target coords:', [
+            point.x.toFixed(4),
+            point.y.toFixed(4),
+            point.z.toFixed(4),
+          ]);
         }
+        return;
       }
+
+      const hitZoneHit = intersects.some(
+        (intersection) => intersection.object.userData?.isHitZone,
+      );
+      if (hitZoneHit) return;
+
+      onFalseClick(intersects[0]?.point);
     };
 
     gl.domElement.addEventListener('pointerdown', handlePointerDown, true);
@@ -396,7 +394,6 @@ function Scene({ onErrorFound, onFalseClick, onInspect, foundIds, debugHitboxes 
 
       {/* Détecteur de faux clics */}
       <FalseClickDetector
-        foundIds={foundIds}
         onFalseClick={onFalseClick}
         debugHitboxes={debugHitboxes}
       />
@@ -558,6 +555,27 @@ export function VRScene({ onExit }: VRSceneProps) {
   const [lastFalseClick, setLastFalseClick] = useState(false);
   const [isCompleted, setIsCompleted] = useState(false);
   const startedAtRef = useRef<number>(Date.now());
+  const foundIdsRef = useRef(foundIds);
+  const positiveClicksRef = useRef(0);
+  const negativeClicksRef = useRef(0);
+  const completedRef = useRef(false);
+  const summarySentRef = useRef(false);
+  const debugHitboxesRef = useRef(debugHitboxes);
+  const lifecycleRef = useRef(0);
+  const sessionInitializedRef = useRef(false);
+  debugHitboxesRef.current = debugHitboxes;
+
+  const sendSessionSummary = useCallback((completed: boolean) => {
+    if (summarySentRef.current || debugHitboxesRef.current) return;
+    summarySentRef.current = true;
+    const durationSec = Math.max(0, (Date.now() - startedAtRef.current) / 1000);
+    vrAnalytics.vrSessionSummary(
+      Math.min(positiveClicksRef.current, TOTAL_ERRORS),
+      negativeClicksRef.current,
+      completed,
+      durationSec,
+    );
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -570,59 +588,100 @@ export function VRScene({ onExit }: VRSceneProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Démarre la session au montage
+  // Démarre la session au montage et envoie un résumé unique à sa fin.
   useEffect(() => {
-    startedAtRef.current = Date.now();
-    vrAnalytics.vrSessionStarted();
+    lifecycleRef.current += 1;
+    if (!sessionInitializedRef.current) {
+      sessionInitializedRef.current = true;
+      startedAtRef.current = Date.now();
+      if (!debugHitboxesRef.current) {
+        vrAnalytics.vrSessionStarted();
+      }
+    }
+
     return () => {
-      // Fin de session au démontage
-      const duration = (Date.now() - startedAtRef.current) / 1000;
-      vrAnalytics.vrSessionEnded(duration);
+      const cleanupLifecycle = lifecycleRef.current;
+      void Promise.resolve().then(() => {
+        if (lifecycleRef.current !== cleanupLifecycle) return;
+        sendSessionSummary(completedRef.current);
+        const duration = (Date.now() - startedAtRef.current) / 1000;
+        if (!debugHitboxesRef.current) {
+          vrAnalytics.vrSessionEnded(duration);
+        }
+      });
     };
-  }, []);
+  }, [sendSessionSummary]);
 
   const handleErrorFound = useCallback((error: VRError) => {
-    setFoundIds((prev) => {
-      if (prev.has(error.id)) return prev;
-      const next = new Set(prev);
-      next.add(error.id);
+    if (debugHitboxesRef.current || foundIdsRef.current.has(error.id)) return;
+    const next = new Set(foundIdsRef.current);
+    next.add(error.id);
+    foundIdsRef.current = next;
+    setFoundIds(next);
 
-      // Tracking
-      vrAnalytics.vrErrorFound(error.analyticsId, error.analyticsName, startedAtRef.current);
+    positiveClicksRef.current = Math.min(positiveClicksRef.current + 1, TOTAL_ERRORS);
+    const timeSinceStartSec = Math.max(0, (Date.now() - startedAtRef.current) / 1000);
+    vrAnalytics.vrPositiveClick(
+      error.analyticsId,
+      next.size,
+      negativeClicksRef.current,
+      timeSinceStartSec,
+    );
+    vrAnalytics.vrErrorFound(error.analyticsId, error.analyticsName, startedAtRef.current);
 
-      // Toast
-      setLastFound(error);
-      setTimeout(() => setLastFound(null), 2000);
+    setLastFound(error);
+    setTimeout(() => setLastFound(null), 2000);
 
-      // Complétion ?
-      if (next.size === TOTAL_ERRORS) {
-        setIsCompleted(true);
-        vrAnalytics.vrDemoCompleted(TOTAL_ERRORS, falseClickCount, startedAtRef.current);
-      }
-
-      return next;
-    });
-  }, [falseClickCount]);
+    if (next.size === TOTAL_ERRORS) {
+      completedRef.current = true;
+      setIsCompleted(true);
+      vrAnalytics.vrDemoCompleted(TOTAL_ERRORS, negativeClicksRef.current, startedAtRef.current);
+      sendSessionSummary(true);
+    }
+  }, [sendSessionSummary]);
 
   const handleInspect = useCallback((error: VRError | null) => {
     setInspectedError(error);
   }, []);
 
-  const handleFalseClick = useCallback((pos: THREE.Vector3) => {
-    setFalseClickCount((c) => c + 1);
-    vrAnalytics.vrFalseClick(pos.x, pos.y, pos.z);
+  const handleFalseClick = useCallback((pos: THREE.Vector3 | undefined) => {
+    if (debugHitboxesRef.current) return;
+    negativeClicksRef.current += 1;
+    setFalseClickCount(negativeClicksRef.current);
+    const timeSinceStartSec = Math.max(0, (Date.now() - startedAtRef.current) / 1000);
+    const clickCoords: [number, number, number] | undefined = pos
+      ? [pos.x, pos.y, pos.z]
+      : undefined;
+    vrAnalytics.vrNegativeClick(
+      negativeClicksRef.current,
+      foundIdsRef.current.size,
+      clickCoords,
+      timeSinceStartSec,
+    );
+    if (pos) {
+      vrAnalytics.vrFalseClick(pos.x, pos.y, pos.z);
+    }
     setLastFalseClick(true);
     setTimeout(() => setLastFalseClick(false), 1200);
   }, []);
 
   const handleRestart = () => {
-    setFoundIds(new Set());
+    const emptyFoundIds = new Set<string>();
+    foundIdsRef.current = emptyFoundIds;
+    setFoundIds(emptyFoundIds);
     setFalseClickCount(0);
+    positiveClicksRef.current = 0;
+    negativeClicksRef.current = 0;
+    summarySentRef.current = false;
+    completedRef.current = false;
     setIsCompleted(false);
     setLastFound(null);
     setInspectedError(null);
+    setLastFalseClick(false);
     startedAtRef.current = Date.now();
-    vrAnalytics.vrSessionStarted();
+    if (!debugHitboxesRef.current) {
+      vrAnalytics.vrSessionStarted();
+    }
   };
 
   return (

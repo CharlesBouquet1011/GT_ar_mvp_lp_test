@@ -52,4 +52,49 @@ export const vrAnalytics = {
       total_duration_seconds: totalSeconds,
     });
   },
+
+  vrPositiveClick(
+    errorId: string,
+    foundCount: number,
+    negativeClicksSoFar: number,
+    timeSinceStartSec: number,
+  ) {
+    analytics.track('vr_positive_click', {
+      error_id: errorId,
+      found_count: foundCount,
+      negative_clicks_so_far: negativeClicksSoFar,
+      time_since_start_sec: timeSinceStartSec,
+    });
+  },
+
+  vrNegativeClick(
+    negativeClickNumber: number,
+    foundCount: number,
+    clickCoords: [number, number, number] | undefined,
+    timeSinceStartSec: number,
+  ) {
+    analytics.track('vr_negative_click', {
+      negative_click_number: negativeClickNumber,
+      found_count: foundCount,
+      ...(clickCoords ? { click_coords: clickCoords } : {}),
+      time_since_start_sec: timeSinceStartSec,
+    });
+  },
+
+  vrSessionSummary(
+    positiveClicks: number,
+    negativeClicks: number,
+    completed: boolean,
+    durationSec: number,
+  ) {
+    const totalClicks = positiveClicks + negativeClicks;
+    analytics.track('vr_session_summary', {
+      positive_clicks: positiveClicks,
+      negative_clicks: negativeClicks,
+      total_clicks: totalClicks,
+      accuracy_rate: totalClicks === 0 ? 0 : positiveClicks / totalClicks,
+      completed,
+      duration_sec: durationSec,
+    });
+  },
 };
